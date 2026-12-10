@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <base target="_blank"> 
+    <base target="_blank">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mon Tableau de Bord</title>
     <style>
@@ -21,8 +21,8 @@
         header {
             width: 100%;
             text-align: center;
-            margin-bottom: 40px;
-            padding-top: 20px;
+            margin-bottom: 30px;
+            padding-top: 10px;
         }
 
         h1 {
@@ -37,10 +37,10 @@
         .button-grid {
             display: grid;
             /* Crée automatiquement autant de colonnes que possible avec une largeur min de 150px */
-            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
             width: 100%;
-            max-width: 1200px; /* Largeur max pour ne pas trop étaler sur grands écrans */
+            max-width: 1400px; /* Largeur max pour ne pas trop étaler sur grands écrans */
             padding-bottom: 50px;
         }
 
@@ -49,7 +49,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 80px;
+            height: 70px;
             text-decoration: none;
             color: white;
             font-weight: bold;
@@ -58,7 +58,7 @@
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
             transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
             text-align: center;
-            padding: 10px;
+            padding: 8px;
             box-sizing: border-box;
             word-wrap: break-word; /* Permet au texte de passer à la ligne si trop long */
         }
@@ -67,6 +67,30 @@
             transform: translateY(-5px);
             box-shadow: 0 8px 12px rgba(0,0,0,0.2);
             filter: brightness(1.1);
+        }
+
+        /* --- EMPLACEMENTS LIBRES --- */
+        /* Un bouton dont le lien est encore "#" est masqué automatiquement.
+           Il apparaît dès que vous remplacez # par une vraie adresse. */
+        .nav-btn[href="#"] { display: none; }
+
+        /* --- AFFICHAGE TÉLÉPHONE (écran étroit) --- */
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            header { margin-bottom: 15px; padding-top: 5px; }
+            h1 { font-size: 1.5rem; letter-spacing: 1px; }
+            .button-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+                gap: 10px;
+                padding-bottom: 20px;
+            }
+            .nav-btn {
+                height: 56px;
+                font-size: 0.9rem;
+                padding: 6px;
+                border-radius: 8px;
+            }
+            .nav-btn:hover { transform: none; } /* pas d'effet de survol au doigt */
         }
 
         /* --- COULEURS PAR DÉFAUT (Modifiables individuellement plus bas) --- */
@@ -80,6 +104,11 @@
         .color-8 { background-color: #1abc9c; } /* Turquoise */
         .color-9 { background-color: #95a5a6; } /* Gris */
         .color-10 { background-color: #d35400; } /* Citrouille */
+        .color-11 { background-color: #e84393; } /* Rose */
+        .color-12 { background-color: #27ae60; } /* Vert foncé */
+        .color-13 { background-color: #8e5a3c; } /* Marron */
+        .color-14 { background-color: #3f51b5; } /* Indigo */
+        .color-15 { background-color: #00a8cc; } /* Bleu ciel */
 
     </style>
 </head>
@@ -90,13 +119,15 @@
         <h1>Mon Portail de Liens</h1>
     </header>
 
-    <!-- GRILLE DES 20 BOUTONS -->
+    <!-- GRILLE DES 40 BOUTONS -->
     <div class="button-grid">
 
         <!-- INSTRUCTIONS POUR MODIFIER :
              1. href="#" -> Remplacez # par votre lien (ex: href="https://google.com")
-             2. class="nav-btn color-1" -> Changez le numéro (color-1 à color-10) pour changer la couleur
+                Tant que le lien reste "#", le bouton est invisible : c'est un emplacement libre.
+             2. class="nav-btn color-1" -> Changez le numéro (color-1 à color-15) pour changer la couleur
              3. Le texte entre > et < est le nom du bouton
+             4. Besoin de plus de 40 ? Copiez une ligne <a ...>...</a> et collez-la avant </div>
         -->
 
         <!-- Bouton 1 -->
@@ -139,6 +170,49 @@
         <a href="https://angeteyssier-jpg.github.io/BasseChromAlain/bassechromalain.html" class="nav-btn color-3">Basse Chroma Alain</a>
         <!-- Bouton 20 -->
         <a href="https://angeteyssier-jpg.github.io/nyckelharpa/nyckelharpa.html" class="nav-btn color-2">Nyckelharpa</a>
+
+        <!-- ===== EMPLACEMENTS LIBRES (invisibles tant que le lien est "#") ===== -->
+
+        <!-- Bouton 21 -->
+        <a href="#" class="nav-btn color-11">Bouton 21</a>
+        <!-- Bouton 22 -->
+        <a href="#" class="nav-btn color-14">Bouton 22</a>
+        <!-- Bouton 23 -->
+        <a href="#" class="nav-btn color-7">Bouton 23</a>
+        <!-- Bouton 24 -->
+        <a href="#" class="nav-btn color-12">Bouton 24</a>
+        <!-- Bouton 25 -->
+        <a href="#" class="nav-btn color-15">Bouton 25</a>
+        <!-- Bouton 26 -->
+        <a href="#" class="nav-btn color-13">Bouton 26</a>
+        <!-- Bouton 27 -->
+        <a href="#" class="nav-btn color-1">Bouton 27</a>
+        <!-- Bouton 28 -->
+        <a href="#" class="nav-btn color-2">Bouton 28</a>
+        <!-- Bouton 29 -->
+        <a href="#" class="nav-btn color-3">Bouton 29</a>
+        <!-- Bouton 30 -->
+        <a href="#" class="nav-btn color-4">Bouton 30</a>
+        <!-- Bouton 31 -->
+        <a href="#" class="nav-btn color-5">Bouton 31</a>
+        <!-- Bouton 32 -->
+        <a href="#" class="nav-btn color-6">Bouton 32</a>
+        <!-- Bouton 33 -->
+        <a href="#" class="nav-btn color-8">Bouton 33</a>
+        <!-- Bouton 34 -->
+        <a href="#" class="nav-btn color-9">Bouton 34</a>
+        <!-- Bouton 35 -->
+        <a href="#" class="nav-btn color-10">Bouton 35</a>
+        <!-- Bouton 36 -->
+        <a href="#" class="nav-btn color-11">Bouton 36</a>
+        <!-- Bouton 37 -->
+        <a href="#" class="nav-btn color-12">Bouton 37</a>
+        <!-- Bouton 38 -->
+        <a href="#" class="nav-btn color-13">Bouton 38</a>
+        <!-- Bouton 39 -->
+        <a href="#" class="nav-btn color-14">Bouton 39</a>
+        <!-- Bouton 40 -->
+        <a href="#" class="nav-btn color-15">Bouton 40</a>
 
     </div>
 
