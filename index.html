@@ -5,6 +5,10 @@
     <base target="_blank">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mon Tableau de Bord</title>
+    <meta name="theme-color" content="#C7B57F">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon-192.png">
     <style>
         /* --- STYLE GÉNÉRAL --- */
         body {
@@ -216,5 +220,16 @@
 
     </div>
 
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then((reg) => {
+                        reg.update();
+                    })
+                    .catch((err) => console.error('Erreur Service Worker :', err));
+            });
+        }
+    </script>
 </body>
 </html>
