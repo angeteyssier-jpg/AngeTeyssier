@@ -1246,6 +1246,44 @@
     #hearts .card.dame.recu { box-shadow: inset 0 0 0 2px #8e24aa, 0 0 0 2px #1e88e5; }
     #ht-hand .card.sel.dame { box-shadow: inset 0 0 0 2px #8e24aa, 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); }
     .htsheet td, .htsheet th { padding: 3px 5px; }
+    /* ===================== GONG ZHU ===================== */
+    #gongzhu { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 58px; --ch: 84px; --tw: 48px; --th: 69px; --cg: 98px; }
+    #gongzhu[hidden] { display: none; }
+    #gongzhu .chip.tchip { background: #ffd54f; color: #222; }
+    #gz-info { display: flex; align-items: center; justify-content: center; gap: 6px; height: 34px; flex-shrink: 0; font-size: 13px; white-space: nowrap; background: rgba(0,0,0,0.2); padding: 0 8px; }
+    #gz-info .v { background: rgba(255,255,255,0.14); border-radius: 8px; padding: 1px 6px; } #gz-info .v.x2 { background: #ffd54f; color: #222; font-weight: 800; } #gz-info .v.pris { opacity: 0.45; text-decoration: line-through; }
+    #gz-tab { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--cg) minmax(0, 1fr) var(--cg); align-content: center; justify-items: center; align-items: center; gap: 6px; padding: 6px; }
+    .gzcase { box-sizing: border-box; width: 100%; height: 88px; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 3px 4px; text-align: center; font-size: 12px; line-height: 18px; overflow: hidden; }
+    .gzcase b.n { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .gzcase.turn { background: #ffd54f; color: #222; } .gzcase .d { font-weight: 800; }
+    .gzcase .l { display: block; height: 18px; white-space: nowrap; }
+    .gzpr { font-size: 13px; letter-spacing: -0.5px; } .gzmo { display: inline-block; background: #fff; color: #222; border-radius: 5px; padding: 0 4px; margin: 0 1px; font-weight: 800; font-size: 11.5px; line-height: 16px; } .gzmo.r { color: #d32f2f; }
+    .n4 .p2 { grid-area: 1 / 1 / 2 / 4; width: 210px; height: 52px; position: relative; } .n4 .p1 { grid-area: 2 / 1; } .n4 .p3 { grid-area: 2 / 3; }
+    .n4 .p2 .l { display: inline-block; margin: 0 4px; } 
+    .n5 .p2 { grid-area: 1 / 1; } .n5 .p3 { grid-area: 1 / 3; } .n5 .p1 { grid-area: 2 / 1; } .n5 .p4 { grid-area: 2 / 3; }
+    #gz-pli { display: grid; justify-content: center; } .n4 #gz-pli { grid-area: 2 / 2; grid-template-areas: ". s2 ." "s1 . s3" ". s0 ."; gap: 0 2px; } .n5 #gz-pli { grid-area: 1 / 2 / 3 / 3; grid-template-areas: ". . s2 s2 s3 s3" "s1 s1 s0 s0 s4 s4"; gap: 10px 0; }
+    .gz0 { grid-area: s0; } .gz1 { grid-area: s1; } .gz2 { grid-area: s2; } .gz3 { grid-area: s3; } .gz4 { grid-area: s4; }
+    .n4 .gz1, .n4 .gz3 { margin: calc(var(--th) * -0.32) 0; } .n5 #gz-pli { grid-template-areas: "s2 s2 s2 s3 s3 s3" "s1 s1 s0 s0 s4 s4"; justify-items: center; gap: 10px 1px; }
+    .gzslot { width: var(--tw); height: var(--th); } .gzslot .card { width: var(--tw); height: var(--th); --w: var(--tw); }
+    .gzslot .gzvide { width: 100%; height: 100%; border: 2px dashed rgba(255,255,255,0.18); border-radius: 7px; box-sizing: border-box; }
+    .gzslot.fini .card { opacity: 0.72; } .gzslot.fini.win .card { opacity: 1; box-shadow: 0 0 0 4px #ffd54f, 0 4px 12px rgba(0,0,0,0.5); } .gzslot.maitre .card { box-shadow: 0 0 0 3px rgba(255,213,79,0.9); }
+    #gongzhu .card.gzx { background: #fff3c4; } #gongzhu .card .gzi { position: absolute; right: 1px; bottom: 1px; font-size: calc(var(--w, var(--cw)) * 0.26); line-height: 1.15; }
+    #gz-bas { flex-shrink: 0; display: flex; flex-direction: column; }
+    #gz-msg { text-align: center; font-size: 14px; line-height: 1.3; padding: 2px 12px; height: 5.3em; display: flex; flex-direction: column; justify-content: center; overflow: hidden; } #gz-msg.err { color: #ffe082; } #gz-msg .r { color: #ff8a80; }
+    #gz-msg.petit { font-size: 12.5px; height: calc(14px * 5.3); line-height: 1.22; }
+    #gz-acts { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 2px 8px; height: 42px; } #gz-acts .act { padding: 8px 12px; font-size: 14px; white-space: nowrap; } #gz-acts .act.go { background: #ffd54f; color: #222; }
+    #gz-me { display: block; width: max-content; max-width: 96%; margin: 4px auto 0; white-space: nowrap; }
+    #gz-hand { display: flex; justify-content: center; padding: 20px 6px calc(10px + env(safe-area-inset-bottom)); height: var(--ch); box-sizing: content-box; }
+    #gz-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; } #gz-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); } #gz-hand .card.no { filter: brightness(0.64) saturate(1.4); }
+    .gzpl { padding: 5px 0; border-bottom: 1px solid #e3e3e3; font-size: 14px; } .gzpl .r, .gzres .r, .gzval .r { color: #c62828; } .gzpl small { color: #666; } .gzres { font-size: 13px; line-height: 1.5; } .gzres td { vertical-align: top; }
+    @media (min-width: 390px) and (min-height: 760px) { #gongzhu { --tw: 58px; --th: 84px; --cg: 104px; --cw: 62px; --ch: 90px; } }
+    @media (max-width: 345px), (max-height: 600px) { #gongzhu { --tw: 40px; --th: 58px; --cg: 90px; --cw: 48px; --ch: 69px; } .gzcase { height: 82px; font-size: 11.5px; line-height: 17px; } .gzcase .l { height: 17px; } #gz-msg { font-size: 13px; height: 5.4em; } #gz-msg.petit { font-size: 12px; height: calc(13px * 5.4); } #gz-hand { padding: 17px 6px 6px; } #gz-tab { gap: 4px; padding: 4px; } #gz-info { font-size: 12px; gap: 4px; } }
+    @media (min-width: 700px) and (min-height: 700px) { #gongzhu { --tw: 78px; --th: 112px; --cg: 180px; --cw: 80px; --ch: 115px; } #gz-tab { grid-template-columns: var(--cg) 330px var(--cg); justify-content: center; } }
+    /* téléphone couché : la table à gauche, ta main à droite */
+    @media (min-width: 560px) and (max-height: 500px) {
+        #gongzhu { display: grid; grid-template-columns: 1fr 46%; grid-template-rows: auto auto minmax(0, 1fr); --tw: 38px; --th: 55px; --cg: 88px; --cw: 48px; --ch: 69px; } #gongzhu[hidden] { display: none; }
+        #gongzhu header, #gz-info { grid-column: 1 / 3; } #gz-bas { align-self: center; } #gz-tab { padding: 2px 4px; gap: 3px; } .gzcase { height: 80px; font-size: 11.5px; line-height: 17px; } .gzcase .l { height: 17px; } .n4 .p2 { height: 46px; }
+    }
+    @media (min-width: 560px) and (max-height: 350px) { #gz-msg { height: 5.9em; line-height: 1.2; padding: 0 6px; } #gz-msg.petit { font-size: 11.5px; height: calc(13px * 5.9); line-height: 1.15; } #gz-me { font-size: 12px; padding-left: 7px; padding-right: 7px; } }
     /* ===================== SKAT ===================== */
     #skat { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #skat[hidden] { display: none; }
@@ -4009,6 +4047,23 @@
     <span id="ht-me" class="pname t0"></span>
     <div id="ht-hand"></div>
 </div>
+<div id="gongzhu" hidden>
+    <header>
+        <button class="top-btn" id="gz-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">Gong Zhu</span>
+        <div id="gz-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="gz-hint" title="Indice">💡</button>
+        <button class="top-btn" id="gz-rules" title="Règles">?</button>
+    </header>
+    <div id="gz-info"></div>
+    <div id="gz-tab"></div>
+    <div id="gz-bas">
+        <div id="gz-msg"></div>
+        <div id="gz-acts"></div>
+        <span id="gz-me" class="pname t0"></span>
+        <div id="gz-hand"></div>
+    </div>
+</div>
 <div id="skat" hidden>
     <header>
         <button class="top-btn" id="sk-menu" title="Menu : valeurs des jeux, feuille de marque, écran de départ">☰</button>
@@ -4815,7 +4870,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.59';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.60';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -18364,6 +18419,476 @@ declareJeu({
     lancer: o => htStart({ but: o.htBut, passe: o.htPasse, premier: o.htPremier, lune: o.htLune, dameCasse: o.htDame, omnibus: o.htOmni }),
     regles: o => avecTemp(HT, { but: o.htBut, passe: o.htPasse, premier: o.htPremier, lune: o.htLune, dameCasse: o.htDame, omnibus: o.htOmni }, htRulesHTML),
     test: T => htStart({ but: T.but || 100, passe: T.passe || 'cycle', premier: T.premier !== false, lune: T.lune, dameCasse: !!T.dameCasse, omnibus: !!T.omnibus }),
+});
+// =====================================================================
+// LE GONG ZHU (拱猪, « chasser le cochon », Chine) : 52 cartes, des plis sans atout, chacun pour soi, à 4 ou 5. Une cousine de la Dame de pique.
+// Le cochon (Dame de pique) −100, les cœurs −200 en tout, le mouton (Valet de carreau) +100, et le 10 de trèfle double le reste.
+// Avant de jouer, on peut montrer l'une de ces cartes (ou l'As de cœur) : elle compte double.
+// Places : 0 toi, puis 1, 2, 3 (4) de gauche à droite ; on joue vers la droite : 0 → n-1 → … → 1 → 0. À 4 : Ouest, Nord, Est.
+// Cartes : un nombre de 0 à 51 : couleur × 13 + (force − 2) ; couleurs 0 ♠, 1 ♥, 2 ♦, 3 ♣ ; force 2 à 14 (l'As).
+// =====================================================================
+const GZ = { active: false, S: null, n: 4, O: { but: 1000, montre: true, grand: 'normal', haut: false }, J: [], premier: -1, donne: 0, history: [], over: false, sel: null, msel: [], occupe: false, gen: 0, errs: [] };
+const GZ_COCHON = 10, GZ_AS = 25, GZ_MOUTON = 35, GZ_DIX = 47, GZ_MONTRABLES = [GZ_COCHON, GZ_AS, GZ_MOUTON, GZ_DIX];
+const gzS = c => (c / 13) | 0, gzV = c => c % 13 + 2, gzCoul = c => 'SHDC'[gzS(c)];
+const gzL = c => ({ 11: 'V', 12: 'D', 13: 'R', 14: 'A' })[gzV(c)] || String(gzV(c));
+const GZ_COEUR = [0, 0, 0, 10, 10, 10, 10, 10, 10, 20, 30, 40, 50];                    // ce que coûte chaque cœur, du 2 à l'As : 200 en tout
+const gzNext = (p, n = GZ.n) => (p + n - 1) % n;
+const gzName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, GZ.n === 4 ? PLACES[p] : 'Ordi ' + p));
+const gzArt = c => `${({ 11: 'le Valet', 12: 'la Dame', 13: 'le Roi', 14: 'l\'As' })[gzV(c)] || 'le ' + gzV(c)} de ${SUIT_NAME[gzCoul(c)]}`;
+const gzDeck = n => Array.from({ length: 52 }, (_, c) => c).filter(c => !(n === 5 && (c === 26 || c === 39)));      // à 5 : sans le 2 de carreau ni le 2 de trèfle
+
+function gzNouvelle(n, premier, rnd = Math.random) {
+    const d = gzDeck(n);
+    for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+    const hands = Array.from({ length: n }, () => []);
+    d.forEach((c, i) => hands[(n - i % n) % n].push(c));
+    const t = premier >= 0 ? premier : hands.findIndex(h => h.includes(0));              // première donne : celui qui a le 2 de pique ; ensuite, celui qui a pris le cochon
+    return { n, hands, dist: hands.map(h => h.slice()), ph: 'montre', ex: {}, turn: t, lead: t, trick: [], neuve: true, menee: [0, 0, 0, 0], last: null, log: [], pris: Array.from({ length: n }, () => []), over: false };
+}
+// les cartes montrées : ex[carte] = le joueur qui l'a montrée. Tout le monde décide en même temps.
+const gzMontrables = (S, p) => S.hands[p].filter(c => GZ_MONTRABLES.includes(c));
+function gzMontre(S, L) {                                                                 // L[p] : les cartes que p montre
+    if (S.ph !== 'montre' || L.some((x, p) => x.some(c => !gzMontrables(S, p).includes(c)))) return false;
+    L.forEach((x, p) => x.forEach(c => { S.ex[c] = p; }));
+    S.ph = 'joue';
+    return true;
+}
+// Fournir si on peut ; une carte montrée ne se joue pas la première fois que sa couleur est demandée, sauf si on n'a qu'elle dans cette couleur.
+function gzLegales(S, p) {
+    const H = S.hands[p], bloquee = c => S.ex[c] !== undefined && H.some(x => x !== c && gzS(x) === gzS(c));
+    if (!S.trick.length) return H.filter(c => S.menee[gzS(c)] || !bloquee(c));
+    const s = gzS(S.trick[0].c), F = H.filter(c => gzS(c) === s);
+    if (!F.length) return H;
+    return S.neuve ? F.filter(c => !bloquee(c)) : F;
+}
+const gzMaitre = T => T.reduce((w, x) => (!w || (gzS(x.c) === gzS(w.c) && x.c > w.c) ? x : w), null);
+function gzPose(S, p, c) {                                                                // sans vérifier : l'ordinateur s'en sert aussi pour imaginer la suite
+    const H = S.hands[p]; H.splice(H.indexOf(c), 1);
+    if (!S.trick.length) { S.neuve = !S.menee[gzS(c)]; S.menee[gzS(c)]++; }
+    S.trick.push({ p, c });
+    if (S.trick.length < S.n) { S.turn = (p + S.n - 1) % S.n; return -1; }
+    const w = gzMaitre(S.trick).p;
+    for (const x of S.trick) if (gzS(x.c) === 1 || x.c === GZ_COCHON || x.c === GZ_MOUTON || x.c === GZ_DIX) S.pris[w].push(x.c);
+    S.turn = S.lead = w;
+    return w;
+}
+function gzJoue(S, p, c) {
+    if (S.over || S.ph !== 'joue' || S.turn !== p || !S.hands[p].includes(c) || !gzLegales(S, p).includes(c)) return null;
+    const w = gzPose(S, p, c), r = { p, c };
+    if (w < 0) return r;
+    r.w = w; r.pris = S.trick.map(x => x.c).filter(x => S.pris[w].includes(x));
+    S.last = { trick: S.trick, w }; S.log.push(S.last); S.trick = [];
+    if (!S.hands[0].length) { S.over = true; r.fin = true; }
+    return r;
+}
+// les points d'un joueur, d'après les cartes qui comptent qu'il a prises
+function gzPts(L, ex, O) {
+    let h = 0, nh = 0, co = 0, mo = 0, dx = 0;
+    for (const c of L) { if (c === GZ_COCHON) co = 1; else if (c === GZ_MOUTON) mo = 1; else if (c === GZ_DIX) dx = 1; else { nh++; h += GZ_COEUR[c - 13]; } }
+    const tous = nh === 13;
+    if (tous && co && mo && dx && O.grand === 'mille') return 1000;
+    let t = (tous ? 200 : -h) * (ex[GZ_AS] !== undefined ? 2 : 1);                          // tous les cœurs : ils rapportent au lieu de coûter
+    if (co) t += (tous && (O.grand !== 'mouton' || mo) ? 100 : -100) * (ex[GZ_COCHON] !== undefined ? 2 : 1);
+    if (mo) t += 100 * (ex[GZ_MOUTON] !== undefined ? 2 : 1);
+    const k = ex[GZ_DIX] !== undefined ? 2 : 1;
+    if (dx) t = nh + co + mo ? t * 2 * k : 50 * k;                                          // le 2, le 3 et le 4 de cœur ne valent rien, mais ils comptent ici
+    return t;
+}
+
+// --- L'ordinateur ---
+// Il ne connaît que sa main, les cartes montrées et ce qui a été joué. Il imagine les mains cachées, joue la donne jusqu'au bout avec des règles simples, et garde la carte qui donne le meilleur résultat.
+function gzVides(S) {                                                                      // vide[q][couleur] : q n'a pas fourni
+    const V = S.hands.map(() => [false, false, false, false]);
+    for (const T of S.log.map(x => x.trick).concat([S.trick])) for (const x of T) if (gzS(x.c) !== gzS(T[0].c)) V[x.p][gzS(T[0].c)] = true;
+    return V;
+}
+function gzVues(S) { const v = new Uint8Array(52); for (const T of S.log.map(x => x.trick).concat([S.trick])) for (const x of T) v[x.c] = 1; return v; }
+function gzMonde(S, p, vues, V, rnd = Math.random) {
+    const H = S.hands.map((h, q) => (q === p ? h.slice() : [])), R = [];
+    for (const c of gzDeck(S.n)) { if (vues[c] || H[p].includes(c)) continue; if (S.ph === 'joue' && S.ex[c] !== undefined) H[S.ex[c]].push(c); else R.push(c); }
+    for (let i = R.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [R[i], R[j]] = [R[j], R[i]]; }
+    const nv = s => V.filter((v, q) => q !== p && v[s]).length; R.sort((a, b) => nv(gzS(b)) - nv(gzS(a)));      // d'abord les couleurs qui ont le moins de place
+    let essais = 0;
+    const place = i => {
+        if (i === R.length) return true;
+        if (++essais > 3000) return false;
+        const Q = []; for (let q = 0; q < S.n; q++) if (q !== p && !V[q][gzS(R[i])]) for (let k = S.hands[q].length - H[q].length; k > 0; k--) Q.push(q);      // plus il lui manque de cartes, plus il a de chances
+        const vu = new Set();
+        while (Q.length) { const q = Q.splice(Math.floor(rnd() * Q.length), 1)[0]; if (vu.has(q)) continue; vu.add(q); H[q].push(R[i]); if (place(i + 1)) return true; H[q].pop(); }
+        return false;
+    };
+    return place(0) ? H : null;
+}
+const gzCopie = (S, H) => ({ n: S.n, hands: H.map(h => h.slice()), ex: S.ex, turn: S.turn, lead: S.lead, trick: S.trick.slice(), neuve: S.neuve, menee: S.menee.slice(), pris: S.pris.map(x => x.slice()) });
+const gzPoids = (ex, c) => (gzS(c) === 1 ? -GZ_COEUR[c - 13] * (ex[GZ_AS] !== undefined ? 2 : 1) - 1 : c === GZ_COCHON ? (ex[c] !== undefined ? -200 : -100) : c === GZ_MOUTON ? (ex[c] !== undefined ? 200 : 100) : c === GZ_DIX ? (ex[c] !== undefined ? -40 : -20) : 0);
+function gzSimple(W, p, L, vues) {                                                        // un joueur raisonnable, sans calcul
+    if (L.length === 1) return L[0];
+    const H = W.hands[p], T = W.trick, coDehors = !vues[GZ_COCHON] && !H.includes(GZ_COCHON), moDehors = !vues[GZ_MOUTON] && !H.includes(GZ_MOUTON);
+    let best = L[0], bs = Infinity;
+    if (!T.length) {
+        for (const c of L) {
+            const s = gzS(c), v = gzV(c); let hi = 0, lo = 0;
+            for (let x = s * 13; x < s * 13 + 13; x++) if (!vues[x] && !H.includes(x)) { if (x > c) hi++; else lo++; }
+            let z = v - 2 * hi;
+            if (!(hi + lo)) z = 40 + v; else if (!hi) z = 25 + v;
+            if (c === GZ_COCHON) z += 200;
+            if (s === 0 && c > GZ_COCHON && coDehors) z += 80;
+            if (s === 0 && c < GZ_COCHON && coDehors) z -= 8;
+            if (c === GZ_MOUTON) z += hi ? 60 : -90;
+            if (s === 2 && c > GZ_MOUTON && moDehors) z -= 28;
+            if (c === GZ_DIX) z += 15;
+            if (z < bs) { bs = z; best = c; }
+        }
+        return best;
+    }
+    const s = gzS(T[0].c), m = gzMaitre(T), der = T.length === W.n - 1;
+    let tv = 0; for (const x of T) tv += gzPoids(W.ex, x.c);
+    if (gzS(L[0]) !== s) {                                                                 // défausse
+        const a = q => W.pris[q].filter(c => gzS(c) === 1).length, rafle = a(m.p) >= 6 && W.pris.every((x, q) => q === m.p || !a(q));
+        for (const c of L) {
+            const t = gzS(c); let z = c === GZ_COCHON ? 1000 : c === GZ_MOUTON ? -900 : c === GZ_DIX ? (W.pris[m.p].length || tv < 0 ? 160 : 20) : t === 1 ? (rafle ? -200 : 100 + 3 * GZ_COEUR[c - 13] + gzV(c)) : t === 0 && c > GZ_COCHON && coDehors ? 400 + c : gzV(c) * 4 + (H.filter(x => gzS(x) === t).length < 3 ? 12 : 0);
+            if (-z < bs) { bs = -z; best = c; }
+        }
+        return best;
+    }
+    const F = L.slice().sort((a, b) => a - b), sous = F.filter(c => c < m.c), sur = F.filter(c => c > m.c), sain = A => A.filter(c => c !== GZ_COCHON && c !== GZ_MOUTON && c !== GZ_DIX);
+    if (s === 2 && F.includes(GZ_MOUTON) && GZ_MOUTON > m.c && tv > -100) {                   // mon mouton passe : je le garde pour moi
+        let hi = 0; for (let x = GZ_MOUTON + 1; x < 39; x++) if (!vues[x] && !H.includes(x)) hi++;
+        if (der || !hi) return GZ_MOUTON;
+    }
+    if (tv > 0 && sur.length) { const A = sain(sur); if (A.length) return der ? A[0] : A[A.length - 1]; }
+    if (sous.includes(GZ_COCHON)) return GZ_COCHON;
+    if (sous.length) {
+        if (der && tv >= 0 && sur.length && !(s === 0 && coDehors)) { const A = sain(sur); if (A.length && gzV(A[A.length - 1]) > 9) return A[A.length - 1]; }
+        const A = sous.filter(c => c !== GZ_MOUTON); if (A.length) return A[A.length - 1];
+    }
+    const A = sain(sur);
+    if (A.length) return der || (tv >= 0 && !(s === 0 && coDehors)) ? A[A.length - 1] : A[0];
+    return F.find(c => c !== GZ_COCHON && c !== GZ_MOUTON) || F[0];
+}
+function gzFinit(W, vues) {                                                               // la donne jusqu'au bout, avec des joueurs raisonnables
+    while (W.hands[W.turn].length) { const p = W.turn, c = gzSimple(W, p, gzLegales(W, p), vues); vues[c] = 1; if (gzPose(W, p, c) >= 0) W.trick = []; }
+    return W.pris.map(L => gzPts(L, W.ex, GZ.O));
+}
+const gzEcart = (P, p) => P[p] - (P.reduce((a, b) => a + b, 0) - P[p]) / (P.length - 1);
+function gzAi(p, o = {}) {
+    const S = GZ.S, L = gzLegales(S, p), vues = gzVues(S);
+    if (L.length === 1) return L[0];
+    const simple = TEST && TEST.gzSimple && TEST.gzSimple.includes(p);
+    if (simple) return gzSimple(S, p, L, vues);
+    const V = gzVides(S), som = L.map(() => 0), N = o.essais || (TEST && TEST.gzEssais) || 60, t0 = Date.now();
+    for (let k = 0; k < N && (k < 10 || Date.now() - t0 < 450); k++) {
+        const H = gzMonde(S, p, vues, V);
+        if (!H) continue;
+        L.forEach((c, i) => { const W = gzCopie(S, H), v = vues.slice(); v[c] = 1; if (gzPose(W, p, c) >= 0) W.trick = []; som[i] += gzEcart(gzFinit(W, v), p); });
+    }
+    return L[som.indexOf(Math.max(...som))];
+}
+// que montrer ? Il joue la donne en imagination avec et sans, et ne montre que si ça lui rapporte nettement.
+// Une seule carte à la fois : essayé sur 700 donnes, en montrer deux semble faire perdre (les autres se battent pour les prendre)
+function gzAiMontre(p) {
+    const S = GZ.S, E = gzMontrables(S, p);
+    if (!GZ.O.montre || !E.length || (TEST && TEST.gzSimple && TEST.gzSimple.includes(p))) return [];
+    const C = [[]].concat(E.map(c => [c])), som = C.map(() => 0), vues = new Uint8Array(52), V = S.hands.map(() => [false, false, false, false]);
+    const N = (TEST && TEST.gzEssais) || 60, t0 = Date.now(); let nb = 0;
+    for (let k = 0; k < N && (k < 12 || Date.now() - t0 < 450); k++, nb++) {
+        const H = gzMonde(S, p, vues, V);
+        C.forEach((M, i) => { const W = gzCopie(S, H); W.ex = {}; M.forEach(c => { W.ex[c] = p; }); som[i] += gzEcart(gzFinit(W, new Uint8Array(52)), p); });
+    }
+    const b = som.indexOf(Math.max(...som));
+    return b && (som[b] - som[0]) / nb > (C[b][0] === GZ_MOUTON ? 60 : 25) ? C[b] : [];
+}
+// --- Affichage ---
+const GZ_IC = { [GZ_COCHON]: '🐷', [GZ_AS]: '♥', [GZ_MOUTON]: '🐑', [GZ_DIX]: '✖️' };
+const gzRouge = c => gzS(c) === 1 || gzS(c) === 2;
+const gzCourt = c => `<span class="${gzRouge(c) ? 'r' : ''}">${gzL(c)}${SYM[gzCoul(c)]}</span>`;
+const gzSg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
+const gzPtsT = v => `${gzSg(v)} point${Math.abs(v) > 1 ? 's' : ''}`;
+const gzHumain = p => p === 0 && !(TEST && TEST.gzBots);
+const gzPeut = () => GZ.active && GZ.S && !GZ.S.over && !GZ.occupe && (GZ.S.ph === 'montre' ? gzHumain(0) : gzHumain(GZ.S.turn));
+const gzTrie = H => H.slice().sort((a, b) => [0, 1, 3, 2].indexOf(gzS(a)) - [0, 1, 3, 2].indexOf(gzS(b)) || b - a);      // ♠ ♥ ♣ ♦ : couleurs alternées
+function gzCardEl(c, cls = '') {
+    const d = document.createElement('div'), s = gzCoul(c), x = GZ.S.ex[c] !== undefined;
+    d.className = `card ${RED[s] ? 'red' : ''} ${x ? 'gzx' : ''} ${cls}`; d.dataset.id = c;
+    d.innerHTML = `<div class="rk">${gzL(c)}<span>${SUI(s)}</span></div><div class="mid">${SUI(s)}</div>` + (c === GZ_COCHON || c === GZ_MOUTON || c === GZ_DIX ? `<span class="gzi">${GZ_IC[c]}</span>` : '');
+    return d;
+}
+function gzSlot(p) {
+    const S = GZ.S, viv = S.trick.length, T = viv ? S.trick : S.last ? S.last.trick : [], x = T.find(y => y.p === p), d = document.createElement('div');
+    d.className = `gzslot gz${p}` + (viv ? (gzMaitre(S.trick).p === p ? ' maitre' : '') : S.last ? ' fini' + (S.last.w === p ? ' win' : '') : '');
+    d.appendChild(x ? gzCardEl(x.c) : Object.assign(document.createElement('div'), { className: 'gzvide' }));
+    return d;
+}
+const gzPris = L => [GZ_COCHON, GZ_MOUTON, GZ_DIX].filter(c => L.includes(c)).map(c => GZ_IC[c]).join('') + (n => (n ? ` ♥${n}` : ''))(L.filter(c => gzS(c) === 1).length);
+const gzMontrees = p => GZ_MONTRABLES.filter(c => GZ.S.ex[c] === p && GZ.S.hands[p].includes(c));
+function gzRender() {
+    const S = GZ.S, n = GZ.n;
+    if (!GZ.active || !S) return;
+    const moi = !S.over && S.ph === 'joue' && S.turn === 0, pts = S.pris.map(L => gzPts(L, S.ex, GZ.O));
+    $('gz-stats').innerHTML = `<span class="chip${moi ? ' tchip' : ''}">Toi <b>${gzSg(GZ.J[0]) || 0}</b></span><span class="chip">à −${GZ.O.but}</span>`;
+    const parti = c => S.log.some(t => t.trick.some(x => x.c === c)) || S.trick.some(x => x.c === c), v = (c, t) => `<span class="v${S.ex[c] !== undefined ? ' x2' : ''}${c !== GZ_AS && parti(c) ? ' pris' : ''}">${t}</span>`, k = c => (S.ex[c] !== undefined ? 2 : 1);
+    $('gz-info').innerHTML = v(GZ_COCHON, `🐷 −${100 * k(GZ_COCHON)}`) + v(GZ_MOUTON, `🐑 +${100 * k(GZ_MOUTON)}`) + v(GZ_AS, `♥ −${200 * k(GZ_AS)}`) + v(GZ_DIX, `10♣ ×${2 * k(GZ_DIX)}`) + infoBtn('gz-i');
+    const T = $('gz-tab');
+    T.className = 'n' + n; T.innerHTML = '';
+    for (let p = 1; p < n; p++) {
+        const d = document.createElement('div'), mo = gzMontrees(p);
+        d.className = `gzcase p${p}${moi || S.over || S.ph !== 'joue' || S.turn !== p ? '' : ' turn'}`;
+        d.innerHTML = `<b class="n">${gzName(p)} <small>${gzSg(GZ.J[p]) || 0}</small></b><span class="l">donne <span class="d">${gzSg(pts[p]) || 0}</span></span><span class="l gzpr">${gzPris(S.pris[p])}</span><span class="l">${mo.map(c => `<span class="gzmo${gzRouge(c) ? ' r' : ''}">${gzL(c)}${SYM[gzCoul(c)]}</span>`).join('')}</span>`;
+        T.appendChild(d);
+    }
+    const c = document.createElement('div'); c.id = 'gz-pli';
+    for (let p = 0; p < n; p++) c.appendChild(gzSlot(p));
+    T.appendChild(c);
+    const A = $('gz-acts'), can = gzPeut(), b = (t, d, cls = '') => A.insertAdjacentHTML('beforeend', `<button class="act ${cls}" data-gz="${d}">${t}</button>`);
+    A.innerHTML = '';
+    if (can && S.ph === 'montre') b(GZ.msel.length ? `Montrer ${GZ.msel.map(x => gzL(x) + SYM[gzCoul(x)]).join(' ')}` : gzMontrables(S, 0).length ? 'Ne rien montrer' : 'Commencer', 'montre', 'go');
+    else if (can && GZ.sel !== null) b(`Jouer ${gzArt(GZ.sel)}`, 'joue', 'go');
+    $('gz-hint').disabled = !can;
+    const me = $('gz-me'), pr = gzPris(S.pris[0]);
+    me.className = 'pname t0' + (moi ? ' turn' : '');
+    me.innerHTML = `${gzName(0)} · donne <b>${gzSg(pts[0]) || 0}</b>${pr ? ' · ' + pr : ''} · total <b>${gzSg(GZ.J[0]) || 0}</b>`;
+    const h = $('gz-hand'), L = can ? (S.ph === 'montre' ? gzMontrables(S, 0) : gzLegales(S, 0)) : null;
+    h.innerHTML = '';
+    gzTrie(S.hands[0]).forEach(x => h.appendChild(gzCardEl(x, (GZ.sel === x || GZ.msel.includes(x) ? 'sel ' : '') + (L && !L.includes(x) ? 'no' : ''))));
+    const w = h.firstChild ? h.firstChild.offsetWidth : 50, W = h.clientWidth - 12, k2 = h.children.length, pas = k2 > 1 ? Math.min(w + 4, (W - w) / (k2 - 1)) : w;
+    [...h.children].forEach((e, i) => { e.style.marginLeft = i ? pas - w + 'px' : 0; });
+}
+function gzMsg(t, err = false) { const m = $('gz-msg'); m.innerHTML = `<div>${t}</div>`; m.className = err ? 'err' : ''; if (m.firstChild.offsetHeight > m.clientHeight) m.classList.add('petit'); }
+const gzQ = p => (p === 0 ? 'Tu' : gzName(p));
+function gzDire(r) {
+    const S = GZ.S;
+    if (r.w === undefined) return `${gzQ(r.p)} joue${r.p ? '' : 's'} ${gzArt(r.c)}.`;
+    const I = r.pris.filter(c => c === GZ_COCHON || c === GZ_MOUTON || c === GZ_DIX).map(c => ({ [GZ_COCHON]: '🐷 le cochon', [GZ_MOUTON]: '🐑 le mouton', [GZ_DIX]: 'le 10 de trèfle' })[c]), nh = r.pris.filter(c => gzS(c) === 1).length;
+    if (nh) I.push(`${nh} cœur${nh > 1 ? 's' : ''}`);
+    return `<b>${gzQ(r.w)} ramasse${r.w ? '' : 's'} le pli</b> avec ${gzArt(S.last.trick.find(x => x.p === r.w).c)}${I.length ? ` : ${I.join(', ')} !` : ', sans rien dedans.'}`;
+}
+const gzATon = () => (GZ.S.trick.length ? `À toi : on demande ${SUIT_NAME[gzCoul(GZ.S.trick[0].c)]}.` : 'À toi d\'entamer.');
+const gzVit = () => ({ 'très lente': 1900, lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
+function gzSuite(m, pause) {
+    const S = GZ.S;
+    GZ.sel = null; gzSave(); gzRender();
+    if (S.over) { gzMsg(m); GZ.occupe = true; const g = GZ.gen; setTimeout(() => { if (!HALTED && g === GZ.gen) { GZ.occupe = false; gzTermine(); } }, ms(1600)); return; }
+    if (gzHumain(S.turn)) { gzMsg(m + `<br><b>${gzATon()}</b>`); return; }
+    gzMsg(m); gzOrdi(pause);
+}
+async function gzOrdi(pause) {
+    const g = GZ.gen, S = GZ.S, p = S.turn, t0 = Date.now();
+    GZ.occupe = true; gzRender();
+    await sleep(40); if (HALTED || !GZ.active || g !== GZ.gen) return;
+    const c = gzAi(p);
+    await sleep(Math.max(0, gzVit() * (pause ? 2 : 1) - (Date.now() - t0)));
+    if (HALTED || !GZ.active || g !== GZ.gen) return;
+    const r = gzJoue(S, p, c);
+    GZ.occupe = false;
+    if (!r) { GZ.errs.push('coup refusé'); return; }
+    hook('onGzCoup', r, GZ);
+    gzSuite(gzDire(r), r.w !== undefined);
+}
+
+// --- Avant le jeu : montrer des cartes ---
+function gzDonne() {
+    GZ.gen++; GZ.donne++; GZ.sel = null; GZ.msel = []; GZ.occupe = false;
+    const seed = TEST && TEST.seed !== undefined ? TEST.seed * 1000 + (GZ.k = (GZ.k || 0) + 1) : undefined;
+    const S = GZ.S = gzNouvelle(GZ.n, GZ.premier, seed === undefined ? Math.random : solRng(seed));
+    if (!GZ.O.montre) { gzMontre(S, S.hands.map(() => [])); hook('onGzMontre', S, GZ); gzSuite(gzDebut(), true); return; }
+    gzSave(); gzRender();
+    if (!gzHumain(0)) { gzMontrer(gzAiMontre(0)); return; }
+    gzMsg(gzInvite());
+}
+const gzInvite = () => { const E = gzMontrables(GZ.S, 0); return `<b>Donne ${GZ.donne}.</b> ${E.length ? `Tu as ${E.map(gzArt).join(', ')} : montre ${E.length > 1 ? 'celles que tu veux' : 'cette carte si tu veux'}, ${E.length > 1 ? 'elles compteront' : 'elle comptera'} double. Les autres décident en même temps.` : 'Tu n\'as aucune des quatre cartes qu\'on peut montrer.'}`; };
+const gzDebut = () => { const S = GZ.S, t = S.lead; return GZ.premier < 0 ? `${t ? gzName(t) + ' a' : 'Tu as'} le 2 de pique : ${t ? 'il entame' : 'tu entames'}.` : `${t ? gzName(t) + ' avait pris' : 'Tu avais pris'} le cochon : ${t ? 'il entame' : 'tu entames'}.`; };
+function gzMontrer(moi) {
+    const S = GZ.S, L = S.hands.map((_, p) => (p ? gzAiMontre(p) : moi));
+    if (!gzMontre(S, L)) { GZ.errs.push('montre refusée'); return; }
+    hook('onGzMontre', S, GZ);
+    GZ.msel = [];
+    const M = L.map((x, p) => (x.length ? `${p ? gzName(p) + ' montre' : 'Tu montres'} ${x.map(gzArt).join(' et ')}` : '')).filter(Boolean);
+    gzSuite(`${M.length ? `<b>${M.join('. ')}</b> : ça compte double !` : 'Personne ne montre de carte.'} ${gzDebut()}`, true);
+}
+
+// --- Fin de la donne, de la partie ---
+function gzTermine() {
+    const S = GZ.S;
+    if (!S.fini) {
+        const pts = S.pris.map(L => gzPts(L, S.ex, GZ.O)), avant = GZ.J.slice();
+        GZ.J = GZ.J.map((x, p) => x + pts[p]); GZ.premier = S.pris.findIndex(L => L.includes(GZ_COCHON));
+        const lo = Math.min(...GZ.J), hi = Math.max(...GZ.J);
+        GZ.over = lo <= -GZ.O.but || (GZ.O.haut && hi >= GZ.O.but);
+        S.fini = { pts, avant, cochons: GZ.over ? GZ.J.map((x, p) => (x === lo ? p : -1)).filter(p => p >= 0) : [], rois: GZ.over ? GZ.J.map((x, p) => (x === hi ? p : -1)).filter(p => p >= 0) : [] };
+        GZ.history.push({ d: GZ.donne, pts, J: GZ.J.slice() });
+        if (gzHumain(0)) gzStat(s => { s.manches++; if (pts[0] === Math.max(...pts)) s.gagnees++; if (GZ.over) { s.parties++; if (S.fini.rois.includes(0)) s.partiesGagnees++; if (S.fini.cochons.includes(0)) s.cochon++; } });
+        gzSave(); gzRender();
+    }
+    hook('onGzDonne', S, GZ);
+    if (!gzHumain(0)) { setTimeout(() => { if (!(TEST.stop && TEST.stop())) (GZ.over ? gzPartie() : gzDonne()); }, 0); return; }
+    gzResultat();
+}
+function gzDetail(L) {                                                                     // d'où viennent les points d'un joueur, en clair
+    const S = GZ.S, ex = c => S.ex[c] !== undefined, H = L.filter(c => gzS(c) === 1), t = [], O = GZ.O, k = ex(GZ_AS) ? 2 : 1;
+    if (H.length === 13 && O.grand === 'mille' && [GZ_COCHON, GZ_MOUTON, GZ_DIX].every(c => L.includes(c))) return 'toutes les cartes qui comptent : +1000 !';
+    if (H.length === 13) t.push(`tous les cœurs +${200 * k}`); else if (H.length) t.push(`${H.length} cœur${H.length > 1 ? 's' : ''} ${gzSg(-k * H.reduce((a, c) => a + GZ_COEUR[c - 13], 0)) || 0}`);
+    if (L.includes(GZ_COCHON)) t.push(`🐷 ${gzSg((H.length === 13 && (O.grand !== 'mouton' || L.includes(GZ_MOUTON)) ? 100 : -100) * (ex(GZ_COCHON) ? 2 : 1))}`);
+    if (L.includes(GZ_MOUTON)) t.push(`🐑 +${ex(GZ_MOUTON) ? 200 : 100}`);
+    if (L.includes(GZ_DIX)) t.push(t.length ? `10♣ : le tout ×${ex(GZ_DIX) ? 4 : 2}` : `10♣ seul +${ex(GZ_DIX) ? 100 : 50}`);
+    return t.join(', ') || 'rien pris';
+}
+function gzResultat() {
+    const S = GZ.S, F = S.fini, me = F.pts[0], rg = [...F.pts.keys()].sort((a, b) => GZ.J[b] - GZ.J[a]), liste = A => A.map(p => (p ? gzName(p) : 'toi')).join(' et ');
+    const tete = !GZ.over ? (me > 0 ? `Tu gagnes ${me} points` : me < 0 ? `Tu perds ${-me} points` : 'Zéro point pour toi') : F.cochons.includes(0) ? 'Tu es le cochon ! 🐷' : F.rois.includes(0) ? 'Tu gagnes la partie !' : `${gzName(F.cochons[0])} est le cochon !`;
+    const fin = GZ.over ? `<div class="winner">🐷 Le cochon : ${liste(F.cochons)}. 🏆 Le meilleur total : ${liste(F.rois)}.</div>` : `<div class="next">La partie s'arrête quand quelqu'un tombe à −${GZ.O.but}${GZ.O.haut ? ` ou monte à +${GZ.O.but}` : ''}. ${GZ.premier ? gzName(GZ.premier) + ' a' : 'Tu as'} pris le cochon : ${GZ.premier ? 'il entame' : 'tu entames'} la prochaine donne.</div>`;
+    const g = GZ.gen, mo = Object.keys(S.ex).map(Number);
+    modal(`<div class="endgame"><div class="trophy">${GZ.over ? (F.cochons.includes(0) ? '🐷' : F.rois.includes(0) ? '🏆' : '🐷') : me > 0 ? '🐑' : me < 0 ? '🐷' : '🃏'}</div><h3>${tete}</h3>
+        <table class="sheet gzres"><tr><th></th><th>Pris</th><th>Donne</th><th>Total</th></tr>${rg.map(p => `<tr><td style="text-align:left">${GZ.over && F.cochons.includes(p) ? '🐷 ' : GZ.over && F.rois.includes(p) ? '🏆 ' : ''}<b>${gzName(p)}</b></td><td>${gzDetail(S.pris[p])}</td><td><b>${gzSg(F.pts[p]) || 0}</b></td><td><b>${gzSg(GZ.J[p]) || 0}</b></td></tr>`).join('')}</table>
+        ${mo.length ? `<p style="font-size:12.5px;color:#555;margin:6px 0 0">Montrées, donc doublées : ${mo.map(c => `${gzArt(c)} (${gzName(S.ex[c])})`).join(', ')}.</p>` : ''}${fin}</div>`,
+    [GZ.over ? { label: 'Nouvelle partie', value: 'new' } : { label: 'Donne suivante', value: 'next' }, { label: 'Voir les plis', sec: true, action: gzPlis }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (g !== GZ.gen) return;
+        if (v === 'next') gzDonne(); else if (v === 'new') gzPartie(); else { gzSave(); location.reload(); }
+    });
+}
+function gzPlis() {
+    const S = GZ.S;
+    modal('<h3>Les plis de la donne</h3>' + (S.log.length ? S.log.map((t, i) => `<div class="gzpl"><b>${i + 1}.</b> ${t.trick.map(x => `${x.p === t.w ? '<b>' : ''}${gzName(x.p)} ${gzCourt(x.c)}${x.p === t.w ? '</b>' : ''}`).join(', ')} <small>→ ${gzName(t.w)}</small></div>`).join('') : '<p>Aucun pli pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 3);
+}
+const gzValeurs = () => { const S = GZ.S, k = c => (S && S.ex[c] !== undefined ? 2 : 1), a = k(GZ_AS); return `<ul class="gzval"><li>🐷 <b>Dame de pique</b>, le cochon : −${100 * k(GZ_COCHON)}</li><li><span class="r">♥</span> <b>Cœurs</b> : As −${50 * a}, Roi −${40 * a}, Dame −${30 * a}, Valet −${20 * a}, du 10 au 5 −${10 * a} chacun ; le 4, le 3 et le 2 : 0</li><li>🐑 <b>Valet de carreau</b>, le mouton : +${100 * k(GZ_MOUTON)}</li><li>✖️ <b>10 de trèfle</b> : multiplie le reste par ${2 * k(GZ_DIX)}, en bien ou en mal ; tout seul, +${50 * k(GZ_DIX)}</li></ul>`; };
+function gzInfo() {
+    const S = GZ.S, vues = new Set(S.log.flatMap(t => t.trick).concat(S.trick).map(x => x.c)), mine = new Set(S.hands[0]), D = gzDeck(S.n);
+    infoPage('Gong Zhu', [
+        { h: 'Ce que valent les cartes, cette donne', html: gzValeurs() },
+        { h: 'Les cartes', html: [0, 1, 2, 3].map(s => infoRow(`<span class="${s === 1 || s === 2 ? 'r' : ''}" style="${s === 1 || s === 2 ? 'color:#c62828' : ''}">${SYM['SHDC'[s]]}</span>`, infoSuit(D.filter(c => gzS(c) === s).reverse().map(c => ({ id: c })), vues, mine, x => gzL(x.id)))).join('') + INFO_LEG },
+        { h: 'Montrées', html: `<p>${Object.keys(S.ex).length ? Object.keys(S.ex).map(c => `${gzArt(+c)} par ${gzName(S.ex[c])}`).join(', ') + '.' : 'Aucune carte montrée.'}</p>` },
+        S.last && { h: 'Le dernier pli', html: infoTrick(S.last.trick.map(x => ({ who: gzName(x.p), h: gzCourt(x.c), w: x.p === S.last.w })), `Pour ${gzName(S.last.w)}.`) },
+    ]);
+}
+
+// --- Le joueur ---
+function gzPourquoi(c) {
+    const S = GZ.S, s = S.trick.length ? gzS(S.trick[0].c) : -1;
+    if (s >= 0 && gzS(c) !== s) return `Il faut fournir à ${SUIT_NAME['SHDC'[s]]} : tu en as.`;
+    return `Tu as montré ${gzArt(c)} : on ne peut pas la jouer la première fois que sa couleur sort, tant qu'on a une autre carte de cette couleur.`;
+}
+function gzTouche(c) {
+    const S = GZ.S;
+    if (!gzPeut() || !S.hands[0].includes(c)) return;
+    if (S.ph === 'montre') {
+        if (!gzMontrables(S, 0).includes(c)) { gzMsg('❌ On ne peut montrer que la Dame de pique, l\'As de cœur, le Valet de carreau et le 10 de trèfle.', true); return; }
+        GZ.msel = GZ.msel.includes(c) ? GZ.msel.filter(x => x !== c) : GZ.msel.concat(c); gzRender();
+        const t = { [GZ_COCHON]: '🐷 −200 pour qui le prend', [GZ_AS]: '♥ tous les cœurs comptent double', [GZ_MOUTON]: '🐑 +200 pour qui le prend', [GZ_DIX]: '10♣ ×4 au lieu de ×2' };
+        gzMsg(GZ.msel.length ? `<b>${GZ.msel.map(x => t[x]).join(' · ')}</b>.<br><small>Une carte montrée ne se joue pas au premier tour de sa couleur, si tu en as d'autres.</small>` : gzInvite());
+        return;
+    }
+    if (!gzLegales(S, 0).includes(c)) { gzMsg('❌ ' + gzPourquoi(c), true); return; }
+    GZ.sel = GZ.sel === c ? null : c; gzRender(); gzMsg(`<b>${gzATon()}</b>`);
+}
+function gzIndice() {
+    if (!gzPeut()) return;
+    const S = GZ.S;
+    if (S.ph === 'montre') { GZ.msel = gzAiMontre(0); gzRender(); gzMsg(GZ.msel.length ? `💡 Montre ${GZ.msel.map(gzArt).join(' et ')} : avec ta main, ça devrait te profiter.` : '💡 Ne montre rien : avec cette main, doubler serait plutôt risqué.'); return; }
+    const c = gzAi(0, { essais: 120 }), m = S.trick.length ? gzMaitre(S.trick) : null, suit = m && gzS(c) === gzS(m.c);
+    GZ.sel = c; gzRender();
+    const pq = !m ? (c === GZ_MOUTON ? 'personne ne peut plus le prendre' : gzS(c) === 0 && c < GZ_COCHON ? 'les petits piques font sortir le cochon' : 'c\'est l\'entame qui te réussit le mieux en moyenne')
+        : !suit ? (c === GZ_COCHON ? 'débarrasse-toi du cochon !' : gzS(c) === 1 ? 'un cœur de moins pour toi' : 'c\'est le moment de jeter une carte gênante') : c > m.c ? (S.trick.some(x => x.c === GZ_MOUTON) || c === GZ_MOUTON ? 'le mouton vaut le coup' : 'prendre ce pli ne te coûte pas cher') : 'tu passes dessous';
+    gzMsg(`💡 Joue ${gzArt(c)} : ${pq}.`);
+}
+
+// --- Démarrage, enregistrement ---
+function gzPartie() { Object.assign(GZ, { J: Array(GZ.n).fill(0), premier: -1, donne: 0, history: [], over: false }); gzDonne(); }
+const gzReg = o => ({ but: +o.but === 500 ? 500 : 1000, montre: o.montre !== false, grand: ['mouton', 'mille'].includes(o.grand) ? o.grand : 'normal', haut: o.haut === true });
+function gzStart(o) {
+    GZ.active = true; GZ.gen++; GZ.occupe = false; GZ.sel = null; GZ.msel = [];
+    $('gongzhu').hidden = false;
+    const s = o.resume ? loadJSON('gongzhu_game', null) : null;
+    if (s && s.S) {
+        Object.assign(GZ, s);
+        gzRender();
+        if (GZ.S.over) gzTermine(); else if (GZ.S.ph === 'montre') gzMsg('Partie reprise. ' + gzInvite()); else gzSuite('Partie reprise.', false);
+        return;
+    }
+    GZ.n = +o.n === 5 ? 5 : 4; GZ.O = gzReg(o);
+    gzPartie();
+}
+function gzSave() { if (TEST && !TEST.gzSave) return; const { S, n, O, J, premier, donne, history, over } = GZ; saveJSON('gongzhu_game', { S, n, O, J, premier, donne, history, over }); }
+const gzStats = () => Object.assign({ manches: 0, gagnees: 0, parties: 0, partiesGagnees: 0, cochon: 0 }, loadJSON('gongzhu_stats', {}));
+function gzStat(f) { const s = gzStats(); f(s); if (!TEST || TEST.gzSave) saveJSON('gongzhu_stats', s); }
+async function gzMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Feuille de marque<small>Points de chaque donne</small></button>
+        <button data-v="plis">👀 Les plis de la donne<small>Ce qui a déjà été joué</small></button>
+        <button data-v="stats">📊 Statistiques<small>Donnes et parties gagnées</small></button>
+        <button data-v="newp">🃏 Nouvelle partie<small>Les scores repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`, [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') modal('<h3>Feuille de marque</h3>' + (GZ.history.length ? `<table class="sheet"><tr><th>#</th>${GZ.J.map((_, p) => `<th>${gzName(p)}</th>`).join('')}</tr>${GZ.history.map(h => `<tr><td>${h.d}</td>${h.pts.map((x, p) => `<td>${gzSg(x) || 0}<br><b>${gzSg(h.J[p]) || 0}</b></td>`).join('')}</tr>`).join('')}</table>` : '<p>Aucune donne terminée pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 2);
+    else if (v === 'plis') gzPlis();
+    else if (v === 'stats') {
+        const s = gzStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Gong Zhu</h3><table class="sheet"><tr><th></th><th>Jouées</th><th>Gagnées</th><th>%</th></tr><tr><td>Donnes</td><td>${s.manches}</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr><tr><td>Parties</td><td>${s.parties}</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table>
+            <p style="font-size:12.5px;color:#777">Une donne est gagnée quand tu y fais le meilleur résultat. Tu as fini cochon ${s.cochon} fois.</p>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie, scores à 0 ?')) gzPartie(); }
+    else if (v === 'home') { gzSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function gzRulesHTML() {
+    const n = GZ.n, O = GZ.O, S0 = GZ.S; GZ.S = null; const val = gzValeurs(); GZ.S = S0;
+    return `<h3>Règles : Gong Zhu</h3>${originHTML('gongzhu')}
+    <h4>En bref</h4><p>${n} joueurs, <b>chacun pour soi</b>, ${n === 4 ? '13 cartes chacun' : '10 cartes chacun (sans le 2 de carreau ni le 2 de trèfle)'}. On joue des plis, sans atout. Il faut éviter le <b>cochon</b> et les cœurs, et attraper le <b>mouton</b>. Le premier qui tombe à <b>−${O.but}</b> est le cochon : il a perdu.</p>
+    <h4>Ce que valent les cartes</h4>${val}<p>Les autres cartes ne valent rien.</p>
+    ${O.montre ? `<h4>Montrer une carte</h4><ul><li>Avant de jouer, tu peux montrer la Dame de pique, l'As de cœur, le Valet de carreau ou le 10 de trèfle, si tu les as. Elle <b>compte double</b> pour celui qui la prendra ; l'As de cœur double <b>tous les cœurs</b> ; le 10 de trèfle multiplie par 4 (ou vaut +100 tout seul).</li>
+        <li>Une carte montrée ne se joue pas la <b>première fois</b> que sa couleur est demandée, sauf si c'est ta seule carte de cette couleur.</li></ul>` : '<p>Option choisie : on ne montre pas de cartes.</p>'}
+    <h4>Le jeu</h4><ul><li>À la première donne, celui qui a le 2 de pique entame, avec la carte qu'il veut. Ensuite, c'est celui qui a pris le cochon à la donne d'avant.</li><li>On tourne vers la droite. Il faut <b>fournir</b> la couleur demandée si on en a ; sinon, on jette ce qu'on veut.</li><li>La plus forte carte de la couleur demandée prend le pli : As, Roi, Dame, Valet, 10… jusqu'au 2. Son joueur entame le suivant. On peut entamer n'importe quelle couleur, cœur compris.</li></ul>
+    <h4>Tout prendre</h4><ul><li><b>Tous les cœurs</b>, même le 2, le 3 et le 4 : ils rapportent <b>+200</b> au lieu de coûter (+400 si l'As était montré).${O.grand === 'mouton' ? ' Option choisie : le cochon ne devient positif que si tu as pris aussi le mouton.' : ' Si tu as aussi le cochon, il vaut +100 pour toi (+200 s\'il était montré).'}</li>${O.grand === 'mille' ? '<li>Option choisie : les 13 cœurs, le cochon, le mouton et le 10 de trèfle pour le même joueur : <b>+1000</b>.</li>' : ''}</ul>
+    <p>Exemple : tu prends le cochon et le 10 de trèfle. −100, doublé : <b>−200</b>. Si les deux étaient montrés : −200 × 4 = <b>−800</b> !</p>
+    <h4>La partie</h4><ul><li>Les points s'ajoutent d'une donne à l'autre. La partie s'arrête quand un joueur atteint −${O.but}${O.haut ? ` ou +${O.but} (option choisie)` : ''} : le plus bas est le cochon, le plus haut gagne.</li></ul>
+    <h4>Sur cet écran</h4><ul><li>Touche une carte, puis « Jouer ». En haut, ce que valent les cartes qui comptent, en jaune si elles sont doublées, barrées quand elles sont tombées.</li><li>Dans la case de chacun : son total, ses points de la donne, ce qu'il a pris, et les cartes montrées qu'il a encore en main.</li><li>ℹ️ montre les cartes déjà tombées ; 💡 propose un coup. L'ordinateur ne regarde pas ton jeu.</li></ul>
+    <h4>Conseils</h4><ul><li>Entame de petits piques pour faire sortir le cochon, si tu n'as ni la Dame, ni le Roi, ni l'As de pique.</li><li>Le 10 de trèfle est bon avec le mouton, terrible avec le cochon.</li><li>Quelqu'un ramasse tous les cœurs ? Prends-en un seul, et son coup est raté.</li></ul>`;
+}
+$('gz-hand').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) gzTouche(+c.dataset.id); });
+$('gz-acts').addEventListener('click', e => {
+    const b = e.target.closest('[data-gz]');
+    if (!b || !gzPeut()) return;
+    if (GZ.S.ph === 'montre') gzMontrer(GZ.msel.slice());
+    else if (GZ.sel !== null) { const r = gzJoue(GZ.S, 0, GZ.sel); if (r) { hook('onGzCoup', r, GZ); gzSuite(gzDire(r), r.w !== undefined); } }
+});
+$('gz-info').addEventListener('click', () => { if (GZ.S) gzInfo(); });
+$('gz-hint').addEventListener('click', gzIndice);
+$('gz-rules').addEventListener('click', () => showHelp(gzRulesHTML()));
+$('gz-menu').addEventListener('click', gzMenu);
+window.addEventListener('resize', () => { if (GZ.active) gzRender(); });
+document.addEventListener('visibilitychange', () => { if (GZ.active && GZ.S) gzSave(); });
+// Le Gong Zhu : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'gongzhu',
+    pays: 'Chine',
+    nom: 'Gong Zhu',
+    famille: 'plis',
+    sous: '4 ou 5, chasser le cochon',
+    desc: 'La Dame de pique à la chinoise : évite le cochon et les cœurs, attrape le mouton, et méfie-toi du 10 de trèfle, qui double tout. Avant de jouer, on peut montrer une de ces cartes pour la faire compter double !',
+    origine: 'En chinois, 拱猪 : « <i>gong</i> », c\'est débusquer, et « <i>zhu</i> », le cochon, surnom de la Dame de pique. Le perdant est lui-même le cochon : la tradition lui met une bande de papier à la bouche, ou l\'envoie ramper sous la table ! Un jeu proche de notre Dame de pique. Règles de Pagat, recoupées avec d\'autres textes ; les différences sont dans les réglages.',
+    actif: () => GZ.active,
+    enregistrer: () => { if (GZ.S) gzSave(); },
+    partie: () => { const s = loadJSON('gongzhu_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre le Gong Zhu · donne ${s.donne} · tu as ${gzSg(s.J[0]) || 0}`,
+    enregistree: s => `Gong Zhu enregistré : donne ${s.donne}, tu as <b>${gzSg(s.J[0]) || 0}</b>.`,
+    reprendre: () => gzStart({ resume: true }),
+    ordis: o => o.gzN - 1,
+    places: o => (o.gzN === 4 ? PLACES : null),
+    reglages: [{
+        lignes: [
+            { titre: 'Joueurs', cle: 'gzN', choix: [[4, 'À 4'], [5, 'À 5']], defaut: 4 },
+            { titre: 'La partie s\'arrête à', cle: 'gzBut', choix: [[500, '−500'], [1000, '−1000']], defaut: 1000 },
+            { titre: 'Montrer des cartes pour doubler', cle: 'gzMontre', choix: [[true, 'Oui'], [false, 'Non']], defaut: true },
+            { titre: 'Quand on prend tous les cœurs', cle: 'gzGrand', choix: [['normal', 'Le cochon devient positif'], ['mouton', 'Seulement avec le mouton'], ['mille', 'Tout prendre : +1000']], defaut: 'normal' },
+            { titre: 'S\'arrêter aussi du côté positif', cle: 'gzHaut', choix: [[false, 'Non'], [true, 'Oui']], defaut: false },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `Cochon (D♠) −100, cœurs −200 en tout, mouton (V♦) +100, le 10♣ double le reste. Le premier à −${o.gzBut} a perdu.` + resultatsHTML(gzStats()),
+    }],
+    lancer: o => gzStart({ n: o.gzN, but: o.gzBut, montre: o.gzMontre, grand: o.gzGrand, haut: o.gzHaut }),
+    regles: o => avecTemp(GZ, { n: o.gzN, O: gzReg({ but: o.gzBut, montre: o.gzMontre, grand: o.gzGrand, haut: o.gzHaut }) }, gzRulesHTML),
+    test: T => gzStart(T),
 });
 // =====================================================================
 // SKAT : 32 cartes, toi contre 2 ordinateurs (règles officielles ISkO)
