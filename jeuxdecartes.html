@@ -2207,6 +2207,43 @@
     .pojboard .card { --w: 44px; width: 44px; height: 64px; }
     .box .poann { font-size: 13px; margin: 3px 0; line-height: 1.45; text-align: left; }
     .pores td, .pores th { text-align: center; } .pores td:first-child { text-align: left; }
+    /* ===================== POKER CHINOIS ===================== */
+    #chinois { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 46px; --ch: 67px; --tw: 50px; --th: 73px; --mw: 24px; --mh: 32px; }
+    #chinois[hidden] { display: none; }
+    #cz-stats .chip { white-space: nowrap; }
+    #cz-info { display: flex; align-items: center; justify-content: center; gap: 8px; height: 34px; flex-shrink: 0; font-size: 13px; white-space: nowrap; background: rgba(0,0,0,0.2); padding: 0 8px; }
+    #cz-tab { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 6px; }
+    /* ranger : les autres en haut, tes trois mains au milieu */
+    .czgens { display: flex; gap: 6px; justify-content: center; } .czg { flex: 1 1 0; max-width: 170px; min-width: 0; background: rgba(0,0,0,0.25); border-radius: 9px; padding: 3px 4px; text-align: center; font-size: 12px; line-height: 17px; } .czg b { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .czrg { display: grid; grid-template-columns: 74px auto; justify-content: center; align-items: center; gap: 8px; border-radius: 10px; padding: 3px 4px; } .czrg.ok { background: rgba(255,255,255,0.07); } .czrg.non { background: rgba(255,112,67,0.28); }
+    .czrg .t { font-size: 13px; line-height: 1.2; text-align: right; } .czrg .t b { font-size: 14px; } .czrg .t small { display: block; font-size: 11px; line-height: 1.15; color: #ffe082; min-height: 2.3em; }
+    .czcs { display: flex; gap: 4px; width: calc(var(--cw) * 5 + 16px); height: var(--ch); } .czcs .vide { width: var(--cw); height: var(--ch); border: 2px dashed rgba(255,255,255,0.28); border-radius: 7px; box-sizing: border-box; } .czcs .card { cursor: pointer; flex-shrink: 0; }
+    #cz-tas { position: relative; height: calc(var(--th) + 18px); margin: 0 6px; flex-shrink: 0; } #cz-tas .card { position: absolute; top: 15px; width: var(--tw); height: var(--th); --w: var(--tw); cursor: pointer; transition: transform 0.1s; } #cz-tas .card.sel, .czcs .card.sel { outline: 3px solid #ffd54f; outline-offset: -1px; } #cz-tas .card.sel { transform: translateY(-12px); }
+    #cz-bas { flex-shrink: 0; display: flex; flex-direction: column; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+    #cz-msg { text-align: center; font-size: 14px; line-height: 1.28; padding: 2px 10px; height: 4em; display: flex; flex-direction: column; justify-content: center; overflow: hidden; } #cz-msg.err { color: #ffe082; } #cz-msg.petit { font-size: 12.5px; height: calc(14px * 4); line-height: 1.2; }
+    #cz-acts { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 2px 6px; height: 44px; } #cz-acts .act { padding: 9px 12px; font-size: 14px; white-space: nowrap; } #cz-acts .act.go { background: #ffd54f; color: #222; } #cz-acts .act.sp { background: #ce93d8; color: #222; }
+    #cz-me { display: block; width: max-content; max-width: 96%; margin: 3px auto 0; white-space: nowrap; }
+    /* l'abattage : chacun à sa place, ses trois mains l'une sous l'autre */
+    #cz-tab.abat { display: grid; justify-content: center; align-content: center; gap: 8px 10px; }
+    #cz-tab.abat.n2 { grid-template-areas: "p1" "p0"; } #cz-tab.abat.n3 { grid-template-areas: "p1 p2" "p0 p0"; } #cz-tab.abat.n4 { grid-template-areas: "p2 p2" "p1 p3" "p0 p0"; }
+    .czb { background: rgba(0,0,0,0.25); border-radius: 10px; padding: 3px 6px 5px; justify-self: center; width: calc(var(--mw) * 5 + 40px); } .czb.moi { box-shadow: inset 0 0 0 2px #8fd3ff; }
+    .czb .h { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; font-size: 13px; line-height: 20px; height: 20px; white-space: nowrap; overflow: hidden; } .czb .h b { overflow: hidden; text-overflow: ellipsis; } .czb .h span { font-weight: 800; }
+    .czl { display: flex; align-items: center; gap: 1px; height: calc(var(--mh) + 3px); } .czl .x { margin-left: auto; min-width: 26px; text-align: right; font-size: 14px; font-weight: 800; } .czl .x.g, .czb .h .g { color: #a5d6a7; } .czl .x.p, .czb .h .p { color: #ff8a80; }
+    .czk { width: var(--mw); height: var(--mh); border-radius: 4px; background: #fff; color: #222; text-align: center; font-weight: 800; font-size: calc(var(--mw) * 0.56); line-height: calc(var(--mh) * 0.5); box-sizing: border-box; border: 1px solid #cfcfcf; letter-spacing: -0.5px; } .czk.r { color: #d32f2f; } .czk.dos { background: repeating-linear-gradient(45deg, #1565c0 0 3px, #1e88e5 3px 6px); border-color: #fff; } .czk span { display: block; }
+    .czl.neuf .czk { animation: czTourne 0.25s ease-out; } @keyframes czTourne { from { transform: scaleX(0.1); } }
+    .czcpt { font-size: 13px; } .czcpt .r { color: #c62828; } .czcpt .g { color: #2e7d32; } table.sheet.czt td, table.sheet.czt th { text-align: center !important; } table.sheet.czt td:first-child { text-align: left !important; }
+    .czex { display: inline-flex; gap: 1px; --mw: 22px; --mh: 30px; } .czex .czk { border-color: #999; }
+    @media (min-width: 390px) and (min-height: 760px) { #chinois { --cw: 54px; --ch: 78px; --tw: 56px; --th: 81px; --mw: 27px; --mh: 36px; } }
+    @media (max-width: 345px), (max-height: 600px) { #chinois { --cw: 36px; --ch: 52px; --tw: 42px; --th: 61px; --mw: 21px; --mh: 27px; } #cz-tab { gap: 4px; padding: 3px 4px; } .czrg { padding: 1px 3px; grid-template-columns: 78px auto; } #cz-msg { font-size: 13px; height: 3.9em; } #cz-msg.petit { font-size: 12px; height: calc(13px * 3.9); } #cz-acts { height: 40px; } #cz-acts .act { padding: 7px 9px; font-size: 13px; } .czg { font-size: 11px; line-height: 15px; padding: 1px 3px; } .czb .h { height: 18px; line-height: 18px; font-size: 12px; } .czb { padding: 2px 5px 3px; } #cz-tab.abat { gap: 5px 8px; } #cz-info { height: 30px; font-size: 12px; } }
+    @media (min-width: 700px) and (min-height: 700px) { #chinois { --cw: 70px; --ch: 101px; --tw: 72px; --th: 104px; --mw: 34px; --mh: 45px; } .czrg { grid-template-columns: 130px auto; } .czrg .t small { font-size: 13px; } }
+    /* téléphone couché : la table à gauche, tes cartes et les boutons à droite */
+    @media (min-width: 560px) and (max-height: 500px) {
+        #chinois { display: grid; grid-template-columns: 1fr 48%; grid-template-rows: auto auto minmax(0, 1fr); --cw: 36px; --ch: 52px; --tw: 44px; --th: 64px; --mw: 17px; --mh: 24px; } #chinois[hidden] { display: none; }
+        #chinois header, #cz-info { grid-column: 1 / 3; } #cz-info { height: 28px; } #cz-bas { align-self: center; } #cz-tab { gap: 3px; padding: 2px 4px; } .czrg { grid-template-columns: 84px auto; } .czb .h { height: 16px; line-height: 16px; font-size: 11.5px; } .czb { padding: 1px 4px 2px; width: calc(var(--mw) * 5 + 32px); } #cz-tab.abat { gap: 4px 5px; } .czl .x { font-size: 12px; min-width: 20px; }
+        #chinois.vue { grid-template-columns: 62% 1fr; --mw: 19px; --mh: 27px; } #cz-tab.abat.n4 { grid-template-areas: "p1 p2 p3" "p0 p0 p0"; }
+    }
+    @media (min-width: 560px) and (max-width: 640px) and (max-height: 500px) { #chinois.vue { --mw: 16px; --mh: 23px; } .vue #cz-acts { gap: 4px; padding: 2px; } .vue #cz-acts .act { font-size: 12px; padding: 7px 6px; } .vue #cz-msg { font-size: 12.5px; } .czb { width: calc(var(--mw) * 5 + 30px); padding: 1px 3px 2px; } }
+    @media (max-width: 345px) { .czcpt, table.sheet.czcpt { font-size: 12px; } table.sheet.czt th, table.sheet.czt td { padding: 3px 2px; } }
     /* ===================== BLACKJACK ===================== */
     #blackjack { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #blackjack[hidden] { display: none; }
@@ -4341,6 +4378,23 @@
     <span id="po-me" class="pname t0"></span>
     <div id="po-hand"></div>
 </div>
+<div id="chinois" hidden>
+    <header>
+        <button class="top-btn" id="cz-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">Poker chinois</span>
+        <div id="cz-stats" style="flex:1;display:flex;gap:6px;min-width:0;overflow:hidden"></div>
+        <button class="top-btn" id="cz-hint" title="Indice">💡</button>
+        <button class="top-btn" id="cz-rules" title="Règles">?</button>
+    </header>
+    <div id="cz-info"></div>
+    <div id="cz-tab"></div>
+    <div id="cz-bas">
+        <div id="cz-tas"></div>
+        <div id="cz-msg"></div>
+        <div id="cz-acts"></div>
+        <span id="cz-me" class="pname t0"></span>
+    </div>
+</div>
 <div id="blackjack" hidden>
     <header>
         <button class="top-btn" id="bj-menu" title="Menu : la stratégie de base, les donnes, statistiques, écran de départ">☰</button>
@@ -4919,7 +4973,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.61';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.62';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -29186,6 +29240,414 @@ declareJeu({
     lancer: o => poStart({ nai: o.poN, struct: o.poStruct, blinds: o.poBlinds }),
     regles: o => avecTemp(PO, { n: o.poN + 1, struct: o.poStruct, blindsUp: o.poBlinds !== 'fixe' }, poRulesHTML),
     test: T => poStart({ nai: T.n || 3, struct: T.struct || 'nl', blinds: T.blinds || 'tournoi' }),
+});
+// =====================================================================
+// LE POKER CHINOIS (十三张, « treize cartes ») : 13 cartes chacun, à ranger en trois mains de poker : devant (3 cartes), milieu (5) et derrière (5).
+// Derrière doit être la plus forte, puis le milieu, puis devant. On compare chaque main à celle de chaque adversaire, à la même place.
+// Places : 0 toi, puis 1, 2, 3 de gauche à droite (à 4 : Ouest, Nord, Est). Cartes : couleur × 13 + (force − 2) ; couleurs 0 ♠, 1 ♥, 2 ♦, 3 ♣.
+// La valeur d'une main est le même nombre qu'au Poker (poEval5), pour se servir de poHandName.
+// =====================================================================
+const CZ = { active: false, S: null, n: 4, O: { points: 'deux', primes: true, spec: true, donnes: 10 }, J: [], donne: 0, history: [], over: false, R: null, sel: [], occupe: false, gen: 0, errs: [], vite: false };
+const czS = c => (c / 13) | 0, czV = c => c % 13 + 2, czCoul = c => 'SHDC'[czS(c)];
+const czL = c => ({ 11: 'V', 12: 'D', 13: 'R', 14: 'A' })[czV(c)] || String(czV(c));
+const czName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, CZ.n === 2 ? 'Ordi' : CZ.n === 4 ? PLACES[p] : 'Ordi ' + p));
+const CZ_RG = ['d', 'm', 'a'], CZ_NB = { d: 3, m: 5, a: 5 }, CZ_NOM = { d: 'devant', m: 'milieu', a: 'derrière' };
+const CZ_K = 759375;                                                                   // 15^5 : une catégorie de plus
+function czEval(L) {                                                                     // 5 cartes, ou 3 (devant : ni suite ni couleur)
+    const n = L.length, C = new Uint8Array(15); let fl = n === 5;
+    for (const c of L) { C[czV(c)]++; if (czS(c) !== czS(L[0])) fl = false; }
+    let g4 = 0, g3 = 0, p1 = 0, p2 = 0, x = 0, k = 0; const T = [];
+    for (let v = 14; v > 1; v--) { if (C[v] === 4) g4 = v; else if (C[v] === 3) g3 = v; else if (C[v] === 2) { if (p1) p2 = v; else p1 = v; } }
+    if (g4) T.push(g4); if (g3) T.push(g3); if (p1) T.push(p1); if (p2) T.push(p2); for (let v = 14; v > 1; v--) if (C[v] === 1) T.push(v);
+    let st = 0; if (n === 5 && T.length === 5) { if (T[0] - T[4] === 4) st = T[0]; else if (T[0] === 14 && T[1] === 5) st = 5; }
+    const cat = st && fl ? 8 : g4 ? 7 : g3 && p1 ? 6 : fl ? 5 : st ? 4 : g3 ? 3 : p2 ? 2 : p1 ? 1 : 0, D = st ? [st] : T;
+    for (x = cat; k < 5; k++) x = x * 15 + (D[k] || 0);
+    return x;
+}
+const czCat = v => Math.floor(v / CZ_K);
+// ce que vaut une main gagnée : 1, ou sa prime
+function czPrime(rg, v) { const c = czCat(v); return !CZ.O.primes ? 1 : rg === 'd' ? (c === 3 ? 3 : 1) : c === 8 ? 5 : c === 7 ? 4 : rg === 'm' && c === 6 ? 2 : 1; }
+
+// --- Les mains spéciales : les 13 cartes d'un coup ---
+const CZ_SPEC = { paires: { nom: 'six paires', f: 1, pts: 3 }, suites: { nom: 'trois suites', f: 2, pts: 3 }, couleurs: { nom: 'trois couleurs', f: 3, pts: 3 }, dragon: { nom: 'le dragon', f: 4, pts: 13 } };
+function czSpeciale(H) {                                                                 // la meilleure : { t, R (rangée), cmp (pour départager) }, ou null
+    const C = Array(15).fill(0), K = [0, 0, 0, 0], tri = H.slice().sort((a, b) => czV(b) - czV(a) || czS(a) - czS(b));
+    H.forEach(c => { C[czV(c)]++; K[czS(c)]++; });
+    if (C.slice(2).every(x => x === 1)) return { t: 'dragon', R: { a: tri.slice(0, 5), m: tri.slice(5, 10), d: tri.slice(10) }, cmp: [0] };
+    const vals = R => [czEval(R.a), czEval(R.m)].concat(R.d.map(czV).sort((a, b) => b - a));
+    let best = null; const garde = (t, R) => { if (czEval(R.m) > czEval(R.a)) R = { a: R.m, m: R.a, d: R.d }; const cmp = t === 'suites' ? [czHaut(R.a), czHaut(R.m), czHaut(R.d)] : vals(R); if (!best || czCmp(cmp, best.cmp) > 0) best = { t, R, cmp }; };
+    if (K.every(k => [0, 3, 5, 8, 10, 13].includes(k))) {                                    // trois couleurs : 5, 5 et 3 cartes ; une couleur peut servir deux fois
+        for (let s = 0; s < 4; s++) if (K[s] === 3 || K[s] === 8 || K[s] === 13) {
+            const S = tri.filter(c => czS(c) === s), autres = tri.filter(c => czS(c) !== s), d = S.slice(-3), r = S.slice(0, -3).concat(autres), G = [0, 1, 2, 3].map(q => r.filter(c => czS(c) === q)).filter(g => g.length);
+            if (G.length === 2) garde('couleurs', { a: G[0], m: G[1], d }); else garde('couleurs', { a: G[0].slice(0, 5), m: G[0].slice(5), d });
+        }
+        if (best) return best;
+    }
+    const F = (h, k) => Array.from({ length: k }, (_, i) => (h - i === 1 ? 14 : h - i));
+    for (let a = 14; a >= 5; a--) for (let m = a; m >= 5; m--) for (let d = 14; d >= 3; d--) {
+        const D = C.slice(); let ok = true; for (const v of F(a, 5).concat(F(m, 5), F(d, 3))) if (--D[v] < 0) { ok = false; break; }
+        if (!ok) continue;
+        const reste = tri.slice(), prend = L => L.map(v => reste.splice(reste.findIndex(c => czV(c) === v), 1)[0]);
+        return { t: 'suites', R: { a: prend(F(a, 5)), m: prend(F(m, 5)), d: prend(F(d, 3)) }, cmp: [a, m, d] };      // la plus haute d'abord
+    }
+    if (C.reduce((t, x) => t + (x >> 1), 0) === 6) {
+        const P = [], seul = []; for (let v = 14; v > 1; v--) { const g = tri.filter(c => czV(c) === v); while (g.length > 1) P.push(g.splice(0, 2)); seul.push(...g); }
+        return { t: 'paires', R: { a: P[0].concat(P[1], seul), m: P[2].concat(P[3], P[5].slice(0, 1)), d: P[4].concat(P[5].slice(1)) }, cmp: P.map(g => czV(g[0])).concat(seul.map(czV)) };
+    }
+    return null;
+}
+const czHaut = L => { const V = L.map(czV).sort((a, b) => b - a); return V[0] === 14 && V[1] === L.length ? L.length : V[0]; };
+function czCmp(A, B) { for (let i = 0; i < Math.max(A.length, B.length); i++) if ((A[i] || 0) !== (B[i] || 0)) return (A[i] || 0) - (B[i] || 0); return 0; }
+
+// --- La donne et le règlement ---
+function czNouvelle(n, rnd = Math.random) {
+    const d = Array.from({ length: 52 }, (_, i) => i);
+    for (let i = 51; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+    return { n, hands: Array.from({ length: n }, (_, p) => d.slice(p * 13, p * 13 + 13)), rg: Array(n).fill(null), spec: Array(n).fill(null), ph: 'range', vu: 0, res: null };
+}
+const czValeurs = R => ({ d: czEval(R.d), m: czEval(R.m), a: czEval(R.a) });
+// ce qui ne va pas dans un rangement ('' : tout va bien)
+function czFaute(R) {
+    if (CZ_RG.some(k => R[k].length !== CZ_NB[k])) return 'incomplet';
+    const v = czValeurs(R);
+    return v.m > v.a ? 'milieu' : v.d > v.m ? 'devant' : '';
+}
+function czPrepare(S, p, R, spec) {                                                      // p a rangé sa main (ou annonce une main spéciale)
+    if (S.ph !== 'range' || S.rg[p]) return false;
+    if (spec) { const x = CZ.O.spec && czSpeciale(S.hands[p]); if (!x) return false; S.spec[p] = x.t; S.rg[p] = x.R; }
+    else { if (czFaute(R) || R.d.concat(R.m, R.a).slice().sort((a, b) => a - b).join() !== S.hands[p].slice().sort((a, b) => a - b).join()) return false; S.rg[p] = { d: R.d.slice(), m: R.m.slice(), a: R.a.slice() }; }
+    if (S.rg.every(Boolean)) { S.ph = 'abat'; S.res = czRegle(S); }
+    return true;
+}
+// le duel de p contre q, vu de p : { pts, rangs: {d, m, a : points}, plus (majorité ou les trois), spec }
+function czDuel(S, p, q) {
+    const X = p => (S.spec[p] ? { t: S.spec[p], ...CZ_SPEC[S.spec[p]], cmp: czSpeciale(S.hands[p]).cmp } : null), A = X(p), B = X(q);
+    if (A || B) { const s = !B ? 1 : !A ? -1 : Math.sign(A.f - B.f || czCmp(A.cmp, B.cmp)); return { spec: true, rangs: null, plus: 0, pts: s === 0 ? 0 : s * (s > 0 ? A : B).pts }; }      // la plus forte l'emporte, l'autre ne vaut plus rien contre elle
+    const a = czValeurs(S.rg[p]), b = czValeurs(S.rg[q]), r = {}; let g = 0, d = 0, t = 0;
+    for (const k of CZ_RG) { r[k] = a[k] > b[k] ? czPrime(k, a[k]) : a[k] < b[k] ? -czPrime(k, b[k]) : 0; if (r[k] > 0) g++; if (r[k] < 0) d++; t += r[k]; }
+    const w = g > 1 ? 1 : d > 1 ? -1 : 0, plus = CZ.O.points === 'deux' ? w : CZ.O.points === 'six' ? (g === 3 ? 3 : d === 3 ? -3 : 0) : 0;
+    return { spec: false, rangs: r, plus, pts: t + plus, g, d };
+}
+function czRegle(S) {
+    const duels = Array.from({ length: S.n }, (_, p) => Array.from({ length: S.n }, (_, q) => (p === q ? null : czDuel(S, p, q))));
+    return { duels, pts: duels.map(L => L.reduce((t, x) => t + (x ? x.pts : 0), 0)) };
+}
+
+// --- L'ordinateur : il essaie les 72 072 façons de ranger ses 13 cartes ---
+// Pour juger un rangement, il compare chaque main à celles qu'on trouve d'habitude à cette place : 40 mains types par place, relevées dans des milliers de donnes jouées contre lui-même.
+const CZ_TYPES = {
+    d: [418950, 534600, 591075, 639000, 645750, 679050, 692325, 696150, 697500, 700200, 701100, 733275, 739575, 743400, 746550, 747900, 750600, 751275, 751725, 753750, 754650, 755100, 755325, 755325, 938250, 982125, 1036125, 1093500, 1144125, 1184625, 1242000, 1296000, 1350000, 1397250, 1414125, 1451250, 1464750, 1491750, 1505250, 1512000],
+    m: [740297, 942780, 1058040, 1149585, 1208955, 1289955, 1347330, 1391880, 1449285, 1489530, 1509330, 1732725, 1880550, 1934775, 1949850, 1999125, 2036700, 2049750, 2084625, 2099925, 2110275, 2144925, 2160450, 2191050, 2211300, 2251575, 2497950, 2616300, 2801700, 3290625, 3341250, 3391875, 3442500, 3543750, 3594375, 3695625, 4335378, 4443797, 4534038, 4870125],
+    a: [1786725, 1999350, 2090700, 2137500, 2190825, 3290625, 3341250, 3442500, 3493125, 3543750, 3594375, 3645000, 3695625, 3746250, 4327938, 4389137, 4439553, 4483172, 4490883, 4496929, 4527063, 4541029, 4545077, 4548277, 4551138, 4552068, 4667625, 4725000, 4795875, 4873500, 4924125, 4981500, 5032125, 5086125, 5140125, 5194125, 5234625, 5288625, 5649750, 6378750],
+};
+const CZ_M5 = (() => { const L = []; for (let a = 0; a < 13; a++) for (let b = a + 1; b < 13; b++) for (let c = b + 1; c < 13; c++) for (let d = c + 1; d < 13; d++) for (let e = d + 1; e < 13; e++) L.push([a, b, c, d, e, (1 << a) | (1 << b) | (1 << c) | (1 << d) | (1 << e)]); return L; })();
+// contre les mains types : la chance de gagner, de perdre, et les points moyens
+function czJuge(k, v, memo) {
+    let x = memo.get(v); if (x) return x;
+    let g = 0, p = 0, t = 0; const T = CZ_TYPES[k], b = czPrime(k, v);
+    for (const u of T) if (v > u) { g++; t += b; } else if (v < u) { p++; t -= czPrime(k, u); }
+    x = [g / T.length, p / T.length, t / T.length]; memo.set(v, x); return x;
+}
+function czMeilleur(H) {                                                                 // { R, e } : le rangement qui rapporte le plus en moyenne, et combien par adversaire
+    const V5 = new Map(), M = { d: new Map(), m: new Map(), a: new Map() }, mode = CZ.O.points;
+    for (const x of CZ_M5) V5.set(x[5], czEval([H[x[0]], H[x[1]], H[x[2]], H[x[3]], H[x[4]]]));
+    const V3 = new Map(), tout = 8191; let best = null, be = -1e9;
+    for (const x of CZ_M5) {
+        const va = V5.get(x[5]); const ja = czJuge('a', va, M.a);
+        for (const y of CZ_M5) {
+            if (y[5] & x[5]) continue; const vm = V5.get(y[5]); if (vm > va) continue;
+            const m3 = tout ^ x[5] ^ y[5]; let vd = V3.get(m3); if (vd === undefined) { const L = []; for (let i = 0; i < 13; i++) if (m3 >> i & 1) L.push(H[i]); V3.set(m3, vd = czEval(L)); }
+            if (vd > vm) continue;
+            const jm = czJuge('m', vm, M.m), jd = czJuge('d', vd, M.d); let e = ja[2] + jm[2] + jd[2];
+            const g3 = ja[0] * jm[0] * jd[0], p3 = ja[1] * jm[1] * jd[1];
+            if (mode === 'six') e += 3 * (g3 - p3); else if (mode === 'deux') e += ja[0] * jm[0] + ja[0] * jd[0] + jm[0] * jd[0] - 2 * g3 - (ja[1] * jm[1] + ja[1] * jd[1] + jm[1] * jd[1] - 2 * p3);
+            e += (va + vm + vd) * 1e-11;
+            if (e > be) { be = e; best = [x[5], y[5], m3]; }
+        }
+    }
+    const L = m => H.filter((_, i) => m >> i & 1);
+    return { R: { a: L(best[0]), m: L(best[1]), d: L(best[2]) }, e: be };
+}
+function czAi(p) {                                                                      // { R, spec }
+    const H = CZ.S.hands[p], b = czMeilleur(H), x = CZ.O.spec && czSpeciale(H);
+    return { R: b.R, spec: !!(x && CZ_SPEC[x.t].pts > b.e), e: b.e };
+}
+// --- Affichage ---
+const czRouge = c => czS(c) === 1 || czS(c) === 2;
+const czSg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v), czCl = v => (v > 0 ? 'g' : v < 0 ? 'p' : '');
+const czPt = v => `${v} point${Math.abs(v) > 1 ? 's' : ''}`;
+const czHumain = p => p === 0 && !(TEST && TEST.czBots);
+const czPeut = () => !!(CZ.active && CZ.S && CZ.S.ph === 'range' && !CZ.S.rg[0] && !CZ.occupe && czHumain(0));
+const czTas = () => CZ.S.hands[0].filter(c => !CZ_RG.some(k => CZ.R[k].includes(c)));
+const czTri = L => L.slice().sort((a, b) => czV(b) - czV(a) || czS(a) - czS(b));
+// les cartes d'une main, dans l'ordre où on la lit : les paires et brelans d'abord ; l'As en bas de la petite suite
+function czOrd(L) {
+    const C = {}; L.forEach(c => { C[czV(c)] = (C[czV(c)] || 0) + 1; }); const S = L.slice().sort((a, b) => C[czV(b)] - C[czV(a)] || czV(b) - czV(a) || czS(a) - czS(b));
+    const V = S.map(czV); if (V.length > 2 && new Set(V).size === V.length && V[0] === 14 && V[1] === V.length) S.push(S.shift());
+    return S;
+}
+function czCardEl(c, cls = '') {
+    const d = document.createElement('div'), s = czCoul(c);
+    d.className = `card ${RED[s] ? 'red' : ''} ${cls}`; d.dataset.id = c; d.innerHTML = `<div class="rk">${czL(c)}<span>${SUI(s)}</span></div><div class="mid">${SUI(s)}</div>`;
+    return d;
+}
+const czMini = c => `<div class="czk${czRouge(c) ? ' r' : ''}">${czL(c)}<span>${SYM[czCoul(c)]}</span></div>`;
+const czMain = L => `<span class="czex">${czOrd(L).map(czMini).join('')}</span>`;
+const czNomMain = v => poHandName(v);
+function czRender(neuf = -1) {
+    const S = CZ.S;
+    if (!CZ.active || !S) return;
+    const range = S.ph === 'range', T = $('cz-tab');
+    $('cz-stats').innerHTML = `<span class="chip">donne ${CZ.donne}/${CZ.O.donnes}</span>`; $('chinois').classList.toggle('vue', !range);
+    $('cz-info').innerHTML = `<span>${range ? 'Derrière ≥ milieu ≥ devant' : S.vu < 3 ? `On compare : <b>${['devant', 'milieu', 'derrière'][S.vu]}</b>` : 'Les points de la donne'}</span>${infoBtn('cz-i')}`;
+    T.className = range ? 'range' : `abat n${S.n}`; T.innerHTML = '';
+    if (range) {
+        T.innerHTML = `<div class="czgens">${Array.from({ length: S.n - 1 }, (_, i) => `<div class="czg"><b>${czName(i + 1)}</b>${czSg(CZ.J[i + 1]) || 0} · ${S.rg[i + 1] ? 'prêt' : 'range…'}</div>`).join('')}</div>`;
+        const f = CZ_RG.some(k => CZ.R[k].length) ? czAlerte() : '';
+        for (const k of CZ_RG) {
+            const L = CZ.R[k], plein = L.length === CZ_NB[k], d = document.createElement('div');
+            d.className = 'czrg' + (plein ? (f === k ? ' non' : ' ok') : ''); d.dataset.rg = k;
+            d.innerHTML = `<div class="t"><b>${ucf(CZ_NOM[k])}</b><small>${plein ? czNomMain(czEval(L)) : `${L.length}/${CZ_NB[k]}`}</small></div><div class="czcs"></div>`;
+            const C = d.lastChild; (plein ? czOrd(L) : czTri(L)).forEach(c => C.appendChild(czCardEl(c))); for (let i = L.length; i < CZ_NB[k]; i++) C.insertAdjacentHTML('beforeend', '<div class="vide"></div>');
+            T.appendChild(d);
+        }
+    } else for (let p = 0; p < S.n; p++) {
+        const d = document.createElement('div'), D = p && S.res.duels[0][p], tot = S.vu > 2 ? S.res.pts[p] : null; d.className = 'czb' + (p ? '' : ' moi'); d.style.gridArea = 'p' + p;
+        const lig = CZ_RG.map((k, i) => { const vis = S.vu > i, L = S.rg[p][k], pts = vis ? (p ? (D.spec ? null : -D.rangs[k]) : S.spec[0] ? null : S.res.duels[0].reduce((t, x) => t + (x && !x.spec ? x.rangs[k] : 0), 0)) : null; return `<div class="czl${i === neuf ? ' neuf' : ''}">${vis ? czOrd(L).map(czMini).join('') : '<div class="czk dos"></div>'.repeat(L.length)}<span class="x ${czCl(pts)}">${pts === null ? '' : pts ? czSg(pts) : '='}</span></div>`; }).join('');
+        d.innerHTML = `<div class="h"><b>${czName(p)}</b>${tot === null ? '' : `<span class="${czCl(tot)}">${czSg(tot) || '0'}</span>`}</div>${lig}`;
+        if (S.spec[p]) d.querySelector('.h b').textContent = `${czName(p)} ★`;
+        T.appendChild(d);
+    }
+    const H = $('cz-tas'); H.innerHTML = ''; H.style.display = range ? '' : 'none';
+    if (range) { const L = czTri(czTas()), w = parseFloat(getComputedStyle(H).getPropertyValue('--tw')), W = H.clientWidth, pas = L.length > 1 ? Math.min(w + 4, (W - w) / (L.length - 1)) : 0, x0 = (W - w - pas * (L.length - 1)) / 2; L.forEach((c, i) => { const e = czCardEl(c, CZ.sel.includes(c) ? 'sel' : ''); e.style.left = x0 + i * pas + 'px'; H.appendChild(e); }); }
+    czBoutons();
+    $('cz-hint').disabled = !czPeut();
+    const r = S.ph !== 'range' && S.vu > 2 ? S.res.pts[0] : null; $('cz-me').innerHTML = `${czName(0)} · ${r === null ? '' : `donne <b>${czSg(r) || 0}</b> · `}total <b>${czSg(CZ.J[0]) || 0}</b>`;
+}
+function czBoutons() {
+    const S = CZ.S, A = $('cz-acts'), b = (t, d, cls = '') => A.insertAdjacentHTML('beforeend', `<button class="act ${cls}" data-cz="${d}">${t}</button>`);
+    A.innerHTML = '';
+    if (S.ph === 'range') {
+        if (!czPeut()) return;
+        const tas = czTas(), n = CZ.sel.length, libre = k => CZ_NB[k] - CZ.R[k].length;
+        if (n) CZ_RG.forEach(k => { if (libre(k) >= n) b(ucf(CZ_NOM[k]), 'va:' + k, 'go'); });
+        else if (!tas.length) { b('C\'est prêt !', 'pret', 'go'); b('Tout reprendre', 'vide'); }
+        else {
+            const k = CZ_RG.filter(libre); if (k.length === 1) b(`Le reste ${k[0] === 'm' ? 'au milieu' : CZ_NOM[k[0]]}`, 'va:' + k[0], 'go');
+            const x = CZ.O.spec && czSpeciale(S.hands[0]); if (x) b(`★ ${ucf(CZ_SPEC[x.t].nom)}`, 'spec', 'sp');
+            if (tas.length < 13) b('Tout reprendre', 'vide');
+        }
+    } else if (S.vu < 3) b('⏭ Tout voir', 'voir');
+    else { b(CZ.over ? 'Fin de la partie' : 'Donne suivante', 'suite', 'go'); b('Les comptes', 'comptes'); }
+}
+function czMsg(t, err = false) { const m = $('cz-msg'); m.innerHTML = `<div>${t}</div>`; m.className = err ? 'err' : ''; if (m.firstChild.offsetHeight > m.clientHeight) m.classList.add('petit'); }
+// une main trop forte par rapport à celle de derrière : on le dit dès que les deux sont pleines
+function czAlerte() {
+    const R = CZ.R, plein = k => R[k].length === CZ_NB[k];
+    if (plein('m') && plein('a') && czEval(R.m) > czEval(R.a)) return 'm';
+    if (plein('d') && plein('m') && czEval(R.d) > czEval(R.m)) return 'd';
+    if (plein('d') && plein('a') && czEval(R.d) > czEval(R.a)) return 'd';
+    return '';
+}
+function czInvite() {
+    const S = CZ.S, tas = czTas(), a = czAlerte(), n = CZ.sel.length;
+    if (a) { const plus = a === 'm' ? 'a' : CZ.R.m.length === 5 ? 'm' : 'a'; czMsg(`❌ ${a === 'm' ? 'Le milieu est plus fort' : 'La main de devant est plus forte'} que ${plus === 'a' ? 'celle de derrière' : 'le milieu'} : change des cartes.`, true); return; }
+    if (n) { const nom = n === 5 ? czNomMain(czEval(CZ.sel)) : n === 3 && czCat(czEval(CZ.sel)) ? czNomMain(czEval(CZ.sel)) : ''; czMsg(`${n} carte${n > 1 ? 's' : ''} choisie${n > 1 ? 's' : ''}${nom ? ` : <b>${nom}</b>` : ''}. Où ${n > 1 ? 'les' : 'la'} mettre ?`); return; }
+    if (!tas.length) { czMsg('<b>Tout est rangé.</b> Touche une carte pour la reprendre, ou « C\'est prêt ! ».'); return; }
+    const x = CZ.O.spec && czSpeciale(S.hands[0]);
+    czMsg(tas.length === 13 ? (x ? `★ Tu as <b>${CZ_SPEC[x.t].nom}</b>, une main spéciale : tu peux l'annoncer (+${CZ_SPEC[x.t].pts} par adversaire), ou ranger normalement.` : '<b>Range tes 13 cartes</b> : choisis-en, puis dis où les mettre. La plus forte main va derrière.') : 'Touche des cartes, puis leur place. Une carte déjà rangée revient si tu la touches.');
+}
+const czVit = () => ({ 'très lente': 2600, lente: 1900, normale: 1300, rapide: 600 })[OPT.speed] || 1300;
+
+// --- L'abattage : devant, puis milieu, puis derrière ---
+function czAbat() {
+    const S = CZ.S, g = CZ.gen;
+    CZ.vite = false; czSave(); czRender(); czMsg('Tout le monde est prêt : on retourne les mains de <b>devant</b>…');
+    const pas = () => { if (HALTED || g !== CZ.gen || S.vu > 2) return; czVoir(); if (S.vu < 3) setTimeout(pas, ms(czVit())); };
+    setTimeout(pas, ms(czVit() * 0.7));
+}
+function czVoir() {
+    const S = CZ.S, k = CZ_RG[S.vu], D = S.res.duels[0]; S.vu++;
+    czRender(S.vu - 1);
+    if (S.vu === 3) { czCompte(); return; }
+    const L = D.filter(Boolean), nr = L.filter(x => !x.spec), g = nr.filter(x => x.rangs[k] > 0).length, p = nr.filter(x => x.rangs[k] < 0).length, sp = S.spec.map((x, q) => (x ? q : -1)).filter(q => q >= 0);
+    czMsg(`<b>${ucf(CZ_NOM[k])}</b> : ${S.spec[0] ? 'ta main spéciale passe avant.' : `${czNomMain(czEval(S.rg[0][k]))}. Tu bats ${g} adversaire${g > 1 ? 's' : ''}${p ? `, ${p} te bat${p > 1 ? 'tent' : ''}` : ''}.`}${S.vu === 1 && sp.length ? `<br>★ ${sp.map(q => `${q ? czName(q) + ' annonce' : 'Tu annonces'} ${CZ_SPEC[S.spec[q]].nom}`).join(', ')} !` : ''}`);
+}
+function czCompte() {
+    const S = CZ.S;
+    if (!S.fini) {
+        S.fini = true; S.ph = 'fin'; CZ.J = CZ.J.map((x, p) => x + S.res.pts[p]); CZ.history.push({ d: CZ.donne, pts: S.res.pts.slice(), J: CZ.J.slice() }); CZ.over = CZ.donne >= CZ.O.donnes;
+        if (czHumain(0)) czStat(s => { s.manches++; if (S.res.pts[0] > 0) s.gagnees++; if (S.spec[0]) s.spec++; if (CZ.over) { s.parties++; if (CZ.J[0] === Math.max(...CZ.J)) s.partiesGagnees++; } });
+        czSave(); czRender();
+    }
+    const x = S.res.pts[0], t = S.res.duels[0].filter(d => d && d.g === 3).length;
+    czMsg(`<b>${x > 0 ? `Tu gagnes ${czPt(x)}` : x < 0 ? `Tu perds ${czPt(-x)}` : 'Zéro partout : ni gain ni perte'}.</b>${t ? ` Tu gagnes les trois mains contre ${t === 1 ? czName(S.res.duels[0].findIndex(d => d && d.g === 3)) : t + ' adversaires'} !` : ''}`);
+    hook('onCzDonne', S, CZ);
+    if (!czHumain(0)) setTimeout(() => { if (!(TEST.stop && TEST.stop())) (CZ.over ? czPartie() : czDonne()); }, 0);
+}
+function czDuelTxt(q) {                                                                    // toi contre q, en clair
+    const S = CZ.S, D = S.res.duels[0][q], sp = p => CZ_SPEC[S.spec[p]].nom;
+    if (D.spec) return `<tr><td><b>${czName(q)}</b></td><td colspan="4">${S.spec[0] ? `★ toi : ${sp(0)}` : ''}${S.spec[0] && S.spec[q] ? ', ' : ''}${S.spec[q] ? `★ lui : ${sp(q)}` : ''}</td><td class="${D.pts > 0 ? 'g' : D.pts < 0 ? 'r' : ''}"><b>${czSg(D.pts) || 0}</b></td></tr>`;
+    return `<tr><td><b>${czName(q)}</b></td>${CZ_RG.map(k => `<td class="${D.rangs[k] > 0 ? 'g' : D.rangs[k] < 0 ? 'r' : ''}">${czSg(D.rangs[k]) || '='}</td>`).join('')}<td>${czSg(D.plus) || ''}</td><td class="${D.pts > 0 ? 'g' : D.pts < 0 ? 'r' : ''}"><b>${czSg(D.pts) || 0}</b></td></tr>`;
+}
+function czComptes() {
+    const S = CZ.S, R = S.res;
+    modal(`<h3>Les comptes de la donne ${CZ.donne}</h3><p style="font-size:13px;margin:0 0 4px">Tes trois mains, contre chacun :</p><table class="sheet czt czcpt"><tr><th></th><th>Devant</th><th>Milieu</th><th>Derr.</th><th>${CZ.O.points === 'simple' ? '' : 'Bonus'}</th><th>Total</th></tr>${Array.from({ length: S.n - 1 }, (_, i) => czDuelTxt(i + 1)).join('')}</table>
+        <table class="sheet czt czcpt" style="margin-top:10px"><tr><th></th>${R.pts.map((_, p) => `<th>${czName(p)}</th>`).join('')}</tr><tr><td>Donne</td>${R.pts.map(x => `<td>${czSg(x) || 0}</td>`).join('')}</tr><tr><td>Total</td>${CZ.J.map(x => `<td><b>${czSg(x) || 0}</b></td>`).join('')}</tr></table>
+        <div class="czcpt" style="margin-top:10px;text-align:left">${S.rg.map((r, p) => `<div style="margin:6px 0"><b>${czName(p)}</b>${S.spec[p] ? ` ★ ${CZ_SPEC[S.spec[p]].nom}` : ''}<br>${CZ_RG.map(k => `${ucf(CZ_NOM[k])} : ${S.spec[p] ? czMain(r[k]) : czNomMain(czEval(r[k]))}`).join('<br>')}</div>`).join('')}</div>`, [{ label: 'Fermer', value: 1 }], 2);
+}
+function czFinPartie() {
+    const mx = Math.max(...CZ.J), W = CZ.J.map((x, p) => (x === mx ? p : -1)).filter(p => p >= 0), g = CZ.gen, moi = W.includes(0);
+    modal(`<div class="endgame"><div class="trophy">${moi ? '🏆' : '🃏'}</div><h3>${moi ? (W.length > 1 ? 'Tu finis premier, à égalité !' : 'Tu gagnes la partie !') : `${W.map(czName).join(' et ')} gagne${W.length > 1 ? 'nt' : ''} la partie`}</h3><table class="sheet"><tr><th></th><th>Points</th></tr>${[...CZ.J.keys()].sort((a, b) => CZ.J[b] - CZ.J[a]).map(p => `<tr><td style="text-align:left">${W.includes(p) ? '🏆 ' : ''}${czName(p)}</td><td><b>${czSg(CZ.J[p]) || 0}</b></td></tr>`).join('')}</table></div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: 'Feuille de marque', sec: true, action: czFeuille }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => { if (g !== CZ.gen) return; if (v === 'new') czPartie(); else { czSave(); location.reload(); } });
+}
+const czFeuille = () => modal('<h3>Feuille de marque</h3>' + (CZ.history.length ? `<table class="sheet czt"><tr><th>#</th>${CZ.J.map((_, p) => `<th>${czName(p)}</th>`).join('')}</tr>${CZ.history.map(h => `<tr><td>${h.d}</td>${h.pts.map((x, p) => `<td>${czSg(x) || 0}<br><b>${czSg(h.J[p]) || 0}</b></td>`).join('')}</tr>`).join('')}</table>` : '<p>Aucune donne terminée pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 3);
+const czPrimesHTML = () => '<ul><li>Devant : <b>brelan</b>, 3 points</li><li>Milieu : <b>full</b>, 2 points</li><li>Milieu ou derrière : <b>carré</b>, 4 points ; <b>quinte flush</b>, 5 points</li></ul>';
+const czSpecHTML = () => '<ul><li><b>Six paires</b> et une carte : +3 par adversaire</li><li><b>Trois suites</b> (5, 5 et 3 cartes) : +3</li><li><b>Trois couleurs</b> (5, 5 et 3 cartes) : +3</li><li><b>Le dragon</b>, une carte de chaque valeur, du 2 à l\'As : <b>+13</b> !</li></ul>';
+function czInfo() {
+    infoPage('Poker chinois', [
+        { h: 'Les mains, de la plus forte à la plus faible', html: '<p>Quinte flush, carré, full, couleur, suite (quinte), brelan, deux paires, paire, carte haute.<br><small>Devant, avec 3 cartes : brelan, paire ou carte haute seulement.</small></p>' },
+        { h: 'Une main gagnée', html: `<p>1 point${CZ.O.primes ? ', ou sa prime :</p>' + czPrimesHTML() : '.</p>'}` },
+        CZ.O.points !== 'simple' && { h: 'En plus', html: `<p>${czBonusTxt()}</p>` },
+        CZ.O.spec && { h: '★ Les mains spéciales', html: czSpecHTML() },
+    ]);
+}
+const czBonusTxt = () => (CZ.O.points === 'deux' ? 'Gagner deux mains sur trois contre un adversaire : <b>+1</b>. Les trois aussi : +1.' : 'Gagner les <b>trois</b> mains contre un adversaire : <b>+3</b>.');
+
+// --- Le joueur ---
+function czTouche(c) {
+    if (!czPeut()) return;
+    const k = CZ_RG.find(x => CZ.R[x].includes(c));
+    if (k) { CZ.R[k] = CZ.R[k].filter(x => x !== c); CZ.sel = []; }                         // rangée : elle revient dans tes cartes
+    else CZ.sel = CZ.sel.includes(c) ? CZ.sel.filter(x => x !== c) : CZ.sel.concat(c);
+    czSave(); czRender(); czInvite();
+}
+function czIndice() {
+    if (!czPeut()) return;
+    const a = czAi(0), x = czSpeciale(CZ.S.hands[0]); CZ.sel = [];
+    if (a.spec) { CZ.R = { d: [], m: [], a: [] }; czRender(); czMsg(`💡 Annonce <b>${CZ_SPEC[x.t].nom}</b> : +${CZ_SPEC[x.t].pts} par adversaire, c'est mieux que de ranger normalement.`); return; }
+    CZ.R = a.R; czSave(); czRender();
+    czMsg(`💡 Voilà le rangement qui rapporte le plus en moyenne${a.e < -0.8 ? ' ; mais cette main est faible, attends-toi à perdre' : a.e > 1.5 ? ' : une très belle main !' : '.'} Tu peux le changer.`);
+}
+function czPret(spec) {
+    const S = CZ.S;
+    if (!czPrepare(S, 0, CZ.R, spec)) { const f = czFaute(CZ.R); czMsg(f === 'incomplet' ? '❌ Il reste des cartes à ranger.' : '', true); if (f !== 'incomplet') czInvite(); return; }
+    czSuite();
+}
+function czSuite() {                                                                       // les ordinateurs rangent à leur tour, sans voir les autres mains
+    const S = CZ.S;
+    for (let p = 0; p < S.n; p++) if (!S.rg[p]) { const a = czAi(p); if (!czPrepare(S, p, a.R, a.spec)) CZ.errs.push('rangement refusé'); }
+    if (S.ph === 'abat') czAbat();
+}
+
+// --- Démarrage, enregistrement ---
+function czDonne() {
+    CZ.gen++; CZ.donne++; CZ.sel = []; CZ.R = { d: [], m: [], a: [] }; CZ.occupe = false;
+    const seed = TEST && TEST.seed !== undefined ? TEST.seed * 1000 + (CZ.k = (CZ.k || 0) + 1) : undefined;
+    CZ.S = czNouvelle(CZ.n, seed === undefined ? Math.random : solRng(seed));
+    czSave(); czRender();
+    if (!czHumain(0)) { czSuite(); return; }
+    czInvite();
+    const g = CZ.gen; let p = 1;                                                           // les ordinateurs rangent pendant que tu réfléchis
+    const un = () => { if (HALTED || g !== CZ.gen || p >= CZ.n || CZ.S.ph !== 'range') return; if (!CZ.S.rg[p]) { const a = czAi(p); czPrepare(CZ.S, p, a.R, a.spec); czSave(); document.querySelectorAll('.czg').forEach((e, i) => { if (CZ.S.rg[i + 1]) e.innerHTML = `<b>${czName(i + 1)}</b>${czSg(CZ.J[i + 1]) || 0} · prêt`; }); } p++; setTimeout(un, ms(900)); };
+    setTimeout(un, ms(1500));
+}
+function czPartie() { Object.assign(CZ, { J: Array(CZ.n).fill(0), donne: 0, history: [], over: false }); czDonne(); }
+const czReg = o => ({ points: ['simple', 'six'].includes(o.points) ? o.points : 'deux', primes: o.primes !== false, spec: o.spec !== false, donnes: [5, 10, 20].includes(+o.donnes) ? +o.donnes : 10 });
+function czStart(o) {
+    CZ.active = true; CZ.gen++; CZ.occupe = false; CZ.sel = [];
+    $('chinois').hidden = false;
+    const s = o.resume ? loadJSON('chinois_game', null) : null;
+    if (s && s.S) {
+        Object.assign(CZ, s, { sel: [] }); const S = CZ.S; if (S.ph === 'abat') S.vu = 0;
+        czRender();
+        if (S.ph === 'range') czInvite(); else if (S.ph === 'abat') czAbat(); else czCompte();
+        return;
+    }
+    CZ.n = [2, 3, 4].includes(+o.n) ? +o.n : 4; CZ.O = czReg(o); czPartie();
+}
+function czSave() { if (TEST && !TEST.czSave) return; const { S, n, O, J, donne, history, over, R } = CZ; saveJSON('chinois_game', { S, n, O, J, donne, history, over, R }); }
+const czStats = () => Object.assign({ manches: 0, gagnees: 0, spec: 0, parties: 0, partiesGagnees: 0 }, loadJSON('chinois_stats', {}));
+function czStat(f) { const s = czStats(); f(s); if (!TEST || TEST.czSave) saveJSON('chinois_stats', s); }
+async function czMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Feuille de marque<small>Points de chaque donne</small></button>
+        <button data-v="stats">📊 Statistiques<small>Donnes et parties gagnées</small></button>
+        <button data-v="newp">🃏 Nouvelle partie<small>Les points repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`, [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') czFeuille();
+    else if (v === 'stats') { const s = czStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–'); modal(`<h3>Statistiques du Poker chinois</h3><table class="sheet"><tr><th></th><th>Jouées</th><th>Gagnées</th><th>%</th></tr><tr><td>Donnes</td><td>${s.manches}</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr><tr><td>Parties</td><td>${s.parties}</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table><p style="font-size:12.5px;color:#777">Une donne est gagnée quand tu y marques des points. Mains spéciales annoncées : ${s.spec}.</p>`, [{ label: 'Fermer', value: 1 }], 2); }
+    else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie, points à 0 ?')) czPartie(); }
+    else if (v === 'home') { czSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function czRulesHTML() {
+    const O = CZ.O, n = CZ.n, c = t => t.split(' ').map(x => 'SHDC'.indexOf(x.slice(-1)) * 13 + ({ V: 11, D: 12, R: 13, A: 14 }[x.slice(0, -1)] || +x.slice(0, -1)) - 2), l = (t, x) => `<tr><td><b>${t}</b></td><td>${czMain(c(x))}</td></tr>`;
+    return `<h3>Règles : Poker chinois</h3>${originHTML('chinois')}
+    <h4>En bref</h4><p>${n} joueurs, chacun pour soi, <b>13 cartes chacun</b>. On les range en <b>trois mains de poker</b>, puis tout le monde retourne ses cartes et on compare. Pas de mise, pas de bluff : tout est dans le rangement !</p>
+    <h4>Ranger ses cartes</h4><ul><li><b>Devant</b> : 3 cartes. <b>Milieu</b> : 5 cartes. <b>Derrière</b> : 5 cartes.</li><li class="rappel">Derrière doit être au moins aussi forte que le milieu, et le milieu au moins aussi fort que devant.</li><li>Devant, avec 3 cartes, les suites et les couleurs ne comptent pas : brelan, paire, ou carte haute.</li></ul>
+    <h4>Les mains, de la plus forte à la plus faible</h4><table class="sheet" style="font-size:13px">${l('Quinte flush', '5S 6S 7S 8S 9S') + l('Carré', '8S 8H 8D 8C RS') + l('Full', 'DS DH DC 4S 4D') + l('Couleur', 'AH VH 9H 6H 3H') + l('Suite', '6S 7H 8C 9S 10D') + l('Brelan', '7S 7D 7C RH 2S') + l('Deux paires', 'RS RD 5H 5C 9S') + l('Paire', '10H 10C AS 7D 3C') + l('Carte haute', 'AS DD 9C 6H 2S')}</table><p>L'As peut aussi commencer la plus petite suite : As-2-3-4-5. À égalité, les cartes les plus hautes départagent ; la couleur ne compte pas.</p>
+    <h4>Les points</h4><ul><li>Chaque joueur compare ses mains à celles de <b>chaque</b> adversaire : devant contre devant, milieu contre milieu, derrière contre derrière. La meilleure prend <b>1 point</b> à l'autre. Égalité : rien.</li>${O.points === 'simple' ? '<li>Option choisie : pas de bonus en plus.</li>' : `<li>${czBonusTxt()}</li>`}${O.primes ? '<li>Une belle main gagnée rapporte sa <b>prime</b>, à la place du point :</li>' : '<li>Option choisie : pas de primes.</li>'}</ul>${O.primes ? czPrimesHTML() : ''}
+    ${O.spec ? `<h4>★ Les mains spéciales</h4><p>Tes 13 cartes forment une de ces figures ? Tu peux l'annoncer au lieu de ranger. Elle gagne d'office contre une main normale :</p>${czSpecHTML()}<p>Deux mains spéciales face à face : la plus forte gagne ses points (dans l'ordre de la liste). Tu peux aussi ne rien dire et ranger normalement.</p>` : ''}
+    <h4>La partie</h4><ul><li>${O.donnes} donnes. Le plus de points gagne. Ce que l'un gagne, les autres le perdent.</li></ul>
+    <h4>Sur cet écran</h4><ul><li>Touche des cartes, puis « Devant », « Milieu » ou « Derrière ». Une carte rangée revient quand tu la touches.</li><li>Le nom de chaque main s'affiche ; une main trop forte pour sa place passe en orange.</li><li>À la fin, les chiffres à côté de tes mains : ce que tu gagnes ou perds contre tous. À côté de celles des autres : ce qu'ils te prennent ou te donnent.</li><li>💡 range à ta place, et tu peux corriger. Les ordinateurs ne voient que leurs cartes.</li></ul>
+    <h4>Conseils</h4><ul><li>Ne mets pas tout derrière : une couleur derrière et une paire devant valent souvent mieux qu'un full et rien devant.</li><li>Une paire de Dames ou mieux gagne souvent devant.</li><li>Un carré ? Regarde s'il ne vaut pas mieux le couper en deux paires.</li></ul>`;
+}
+$('cz-tas').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) czTouche(+c.dataset.id); });
+$('cz-tab').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) czTouche(+c.dataset.id); });
+$('cz-acts').addEventListener('click', e => {
+    const b = e.target.closest('[data-cz]'), S = CZ.S; if (!b) return; const d = b.dataset.cz;
+    if (d === 'voir') { if (S.ph === 'abat') { while (S.vu < 3) czVoir(); } }
+    else if (d === 'comptes') czComptes();
+    else if (d === 'suite') { if (S.ph === 'fin') (CZ.over ? czFinPartie() : czDonne()); }
+    else if (!czPeut()) return;
+    else if (d.startsWith('va:')) { const k = d.slice(3), L = CZ.sel.length ? CZ.sel : czTas(); if (CZ.R[k].length + L.length <= CZ_NB[k]) { CZ.R[k] = CZ.R[k].concat(L); CZ.sel = []; czSave(); czRender(); czInvite(); } }
+    else if (d === 'vide') { CZ.R = { d: [], m: [], a: [] }; CZ.sel = []; czSave(); czRender(); czInvite(); }
+    else if (d === 'pret') czPret(false);
+    else if (d === 'spec') czPret(true);
+});
+$('cz-info').addEventListener('click', () => { if (CZ.S) czInfo(); });
+$('cz-hint').addEventListener('click', czIndice);
+$('cz-rules').addEventListener('click', () => showHelp(czRulesHTML()));
+$('cz-menu').addEventListener('click', czMenu);
+window.addEventListener('resize', () => { if (CZ.active) czRender(); });
+document.addEventListener('visibilitychange', () => { if (CZ.active && CZ.S) czSave(); });
+// Le Poker chinois : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'chinois',
+    pays: 'Chine, Philippines',
+    nom: 'Poker chinois',
+    famille: 'bluff',
+    sous: '2 à 4, trois mains à ranger',
+    desc: '13 cartes à ranger en trois mains de poker, de la plus faible devant à la plus forte derrière. On compare tout, main par main, contre chaque adversaire. Rapide, sans mise ni bluff : tout est dans le rangement !',
+    origine: 'En chinois, 十三张 : « treize cartes ». On y joue beaucoup en Asie : aux Philippines sous le nom de <i>Pusoy</i>, au Vietnam, à Singapour, à Taïwan, et chez les Chinois du monde entier. La façon de compter change d\'une table à l\'autre. Règles de Pagat, recoupées avec d\'autres textes ; les différences sont dans les réglages.',
+    actif: () => CZ.active,
+    enregistrer: () => { if (CZ.S) czSave(); },
+    partie: () => { const s = loadJSON('chinois_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre le Poker chinois · donne ${s.donne} · tu as ${czSg(s.J[0]) || 0}`,
+    enregistree: s => `Poker chinois enregistré : donne ${s.donne}, tu as <b>${czSg(s.J[0]) || 0}</b>.`,
+    reprendre: () => czStart({ resume: true }),
+    ordis: o => o.czN - 1,
+    places: o => (o.czN === 4 ? PLACES : null),
+    reglages: [{
+        lignes: [
+            { titre: 'Joueurs', cle: 'czN', choix: [[2, 'À 2'], [3, 'À 3'], [4, 'À 4']], defaut: 4 },
+            { titre: 'La partie', cle: 'czNb', choix: [[5, '5 donnes'], [10, '10 donnes'], [20, '20 donnes']], defaut: 10 },
+            { titre: 'Le bonus', cle: 'czPts', choix: [['deux', '+1 pour 2 mains sur 3'], ['six', '+3 pour les 3 mains'], ['simple', 'Aucun']], defaut: 'deux' },
+            { titre: 'Les primes (brelan devant, full au milieu, carré…)', cle: 'czPrimes', choix: [[true, 'Avec'], [false, 'Sans']], defaut: true },
+            { titre: 'Les mains spéciales (six paires, dragon…)', cle: 'czSpec', choix: [[true, 'Avec'], [false, 'Sans']], defaut: true },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: () => '3 cartes devant, 5 au milieu, 5 derrière. Un point par main gagnée contre chaque adversaire.' + resultatsHTML(czStats()),
+    }],
+    lancer: o => czStart({ n: o.czN, donnes: o.czNb, points: o.czPts, primes: o.czPrimes, spec: o.czSpec }),
+    regles: o => avecTemp(CZ, { n: o.czN, O: czReg({ donnes: o.czNb, points: o.czPts, primes: o.czPrimes, spec: o.czSpec }) }, czRulesHTML),
+    test: T => czStart(T),
 });
 // =====================================================================
 // BLACKJACK (le « 21 », États-Unis) — règles de Pagat (pagat.com/banking/blackjack.html) et règles de casino courantes.
