@@ -3152,6 +3152,38 @@
     .sheet.dzres td:last-child { text-align: right !important; font-weight: 700; }
     .dzleft { text-align: left; font-size: 12.5px; margin: 2px 0; } .dzleftt { font-size: 12.5px; color: #444; text-align: left; }
     @media (min-width: 700px) and (min-height: 760px) { #doudizhu { --cw: 60px; } }
+    /* ===================== GUANDAN ===================== */
+    #guandan { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 50px; --ch: 72px; --cg: 88px; --mw: 42px; }
+    #guandan[hidden] { display: none; }
+    #gd-stats .chip { font-size: 12.5px; white-space: nowrap; } #gd-stats .chip.dk { background: #ffd54f; color: #222; }
+    #gd-info { display: flex; align-items: center; justify-content: center; gap: 8px; height: 34px; flex-shrink: 0; font-size: 13px; white-space: nowrap; background: rgba(0,0,0,0.2); padding: 0 8px; } #gd-info .r { color: #ff8a80; } #gd-info b { font-size: 14.5px; }
+    #gd-tab { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--cg) minmax(0, 1fr) var(--cg); grid-template-areas: "n n n" "w c e"; align-content: center; align-items: center; justify-items: center; gap: 6px; padding: 5px 6px; }
+    #gd-p2 { grid-area: n; } #gd-p1 { grid-area: w; } #gd-p3 { grid-area: e; } #gd-cen { grid-area: c; width: 100%; height: 138px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; text-align: center; font-size: 13px; line-height: 1.25; }
+    .gdcase { box-sizing: border-box; width: 100%; height: 104px; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 3px 4px; text-align: center; font-size: 11.5px; line-height: 1.25; overflow: hidden; }
+    .gdcase b.n { display: block; font-size: 13.5px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .gdcase .k { display: block; font-size: 22px; line-height: 25px; font-weight: 800; } .gdcase .k small { font-size: 11px; font-weight: 500; } .gdcase .k.peu { color: #ffb74d; } .gdcase .d { display: block; height: 43px; overflow: hidden; }
+    .gdcase.turn { background: #ffd54f; color: #222; } .gdcase.turn .k.peu { color: #bf360c; } .gdcase.ami { box-shadow: inset 0 0 0 2px #8fd3ff; } .gdcase.passe .d { opacity: 0.6; }
+    #gd-p2 { width: 230px; height: 50px; display: grid; grid-template-columns: 74px 1fr; align-items: center; column-gap: 4px; } #gd-p2 .k { grid-column: 1; line-height: 22px; font-size: 18px; } #gd-p2 b.n { grid-column: 1; } #gd-p2 .d { grid-column: 2; grid-row: 1 / 3; height: auto; max-height: 44px; }
+    .gdcartes { display: flex; justify-content: center; } .gdcartes .card { width: var(--mw); height: calc(var(--mw) * 1.45); --w: var(--mw); flex-shrink: 0; } #gd-cen .qui { font-weight: 700; }
+    #guandan .card.gdn, .box .card.gdn { background: #fff3c4; } #guandan .card.gdl, .box .card.gdl { background: #ffe082; box-shadow: inset 0 0 0 2px #e65100, 0 1px 3px rgba(0,0,0,0.35); }
+    .card.gdj { color: #222; } .card.gdj.gros { color: #d32f2f; } .card.gdj .mid { font-size: calc(var(--w, var(--cw)) * 0.5); }
+    #gd-bas { flex-shrink: 0; display: flex; flex-direction: column; }
+    #gd-msg { text-align: center; font-size: 13.5px; line-height: 1.28; padding: 2px 10px; height: 5.2em; display: flex; flex-direction: column; justify-content: center; overflow: hidden; } #gd-msg.err { color: #ffe082; } #gd-msg.petit { font-size: 12px; height: calc(13.5px * 5.2); line-height: 1.2; }
+    #gd-acts { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 2px 6px; height: 42px; } #gd-acts .act { padding: 8px 11px; font-size: 14px; white-space: nowrap; } #gd-acts .act.go { background: #ffd54f; color: #222; } #gd-acts .act:disabled { opacity: 0.5; } #gd-acts .act.tri { background: rgba(255,255,255,0.18); color: #fff; }
+    #gd-me { display: block; width: max-content; max-width: 96%; margin: 3px auto 0; white-space: nowrap; }
+    #gd-hand { position: relative; margin: 0 4px calc(6px + env(safe-area-inset-bottom)); height: calc(var(--ch) * 1.62 + 18px); }
+    #gd-hand .card { position: absolute; cursor: pointer; transition: transform 0.1s; } #gd-hand .card.sel { transform: translateY(-13px); outline: 3px solid #ffd54f; outline-offset: -1px; } #gd-hand .card.no { filter: brightness(0.64) saturate(1.4); }
+    .gdex { display: inline-flex; } .gdex .card { width: 25px; height: 36px; --w: 25px; margin-right: -7px; flex-shrink: 0; } .gdex .card:last-child { margin-right: 0; } table.sheet.gdcomb td { text-align: left !important; vertical-align: middle; font-size: 13px; }
+    .gdrang { text-align: left; font-size: 14.5px; line-height: 1.6; margin: 4px auto; width: max-content; } .gdniv { font-size: 15px; margin: 6px 0; } .gdniv b { font-size: 18px; color: #0b5d2b; }
+    @media (min-width: 390px) and (min-height: 760px) { #guandan { --cw: 56px; --ch: 81px; --cg: 94px; --mw: 44px; } }
+    @media (max-width: 345px), (max-height: 600px) { #guandan { --cw: 40px; --ch: 58px; --cg: 74px; --mw: 34px; } .gdcase { height: 92px; font-size: 11px; } .gdcase .d { height: 40px; } #gd-p2 { height: 44px; } #gd-p2 .d { max-height: 42px; } #gd-cen { height: 92px; font-size: 12px; gap: 3px; } #gd-info { font-size: 12px; gap: 5px; } #gd-info b { font-size: 13px; } #gd-tab { gap: 3px; padding: 3px 4px; } #gd-msg { font-size: 12.5px; height: 5em; } #gd-msg.petit { font-size: 11.5px; height: calc(12.5px * 5); line-height: 1.15; } #gd-acts { height: 38px; } #gd-acts .act { padding: 7px 9px; font-size: 13px; } #gd-me { font-size: 12px; } }
+    @media (min-width: 700px) and (min-height: 700px) { #guandan { --cw: 74px; --ch: 107px; --cg: 160px; --mw: 62px; } #gd-cen { height: 170px; font-size: 15px; } .gdcase { font-size: 13px; } }
+    /* téléphone couché : la table à gauche, ta main à droite */
+    @media (min-width: 560px) and (max-height: 500px) {
+        #guandan { display: grid; grid-template-columns: 1fr 52%; grid-template-rows: auto auto minmax(0, 1fr); --cw: 42px; --ch: 61px; --cg: 74px; --mw: 32px; } #guandan[hidden] { display: none; }
+        #guandan header, #gd-info { grid-column: 1 / 3; } #gd-info { height: 28px; } #gd-bas { align-self: center; } .gdcase { height: 92px; font-size: 11px; } .gdcase .d { height: 40px; } #gd-p2 { height: 44px; width: 210px; } #gd-cen { height: 100px; font-size: 12px; } #gd-tab { padding: 2px 4px; gap: 3px; }
+    }
+    @media (max-width: 345px), (max-height: 600px) { .gdcase .k { font-size: 18px; line-height: 22px; white-space: nowrap; } .gdcase .k small { font-size: 10.5px; } }
+    @media (min-width: 560px) and (max-width: 640px) and (max-height: 500px) { #gd-acts { gap: 4px; padding: 2px 3px; } #gd-acts .act { font-size: 12.5px; padding: 7px 6px; } }
     /* ===================== PRÉSIDENT ===================== */
     #president { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto;
                  --cw: min(50px, calc((100vw - 20px) / 7.5)); --ch: calc(var(--cw) * 1.45); }
@@ -4589,6 +4621,23 @@
     <span id="dz-me" class="pname t0"></span>
     <div id="dz-hand"></div>
 </div>
+<div id="guandan" hidden>
+    <header>
+        <button class="top-btn" id="gd-menu" title="Menu : les donnes, statistiques, écran de départ">☰</button>
+        <span class="title">Guandan</span>
+        <div id="gd-stats" style="flex:1;display:flex;gap:6px;min-width:0;overflow:hidden"></div>
+        <button class="top-btn" id="gd-hint" title="Indice">💡</button>
+        <button class="top-btn" id="gd-rules" title="Règles">?</button>
+    </header>
+    <div id="gd-info"></div>
+    <div id="gd-tab"><div id="gd-p2" class="gdcase"></div><div id="gd-p1" class="gdcase"></div><div id="gd-cen"></div><div id="gd-p3" class="gdcase"></div></div>
+    <div id="gd-bas">
+        <div id="gd-msg"></div>
+        <div id="gd-acts"></div>
+        <span id="gd-me" class="pname t0"></span>
+        <div id="gd-hand"></div>
+    </div>
+</div>
 <div id="president" hidden>
     <header>
         <button class="top-btn" id="pr-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
@@ -4870,7 +4919,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.60';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.61';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -41700,6 +41749,540 @@ declareJeu({
     test: T => dzStart({ nb: T.nb || 6, montrer: T.montrer !== false }),
 });
 // =====================================================================
+// LE GUANDAN (掼蛋, Chine) : 2 jeux de 54 cartes, 27 cartes chacun, deux équipes (toi et Nord contre Ouest et Est). Il faut se débarrasser de ses cartes.
+// On monte de niveau, du 2 à l'As. La carte du niveau est plus forte que l'As, et ses deux exemplaires de cœur remplacent n'importe quelle carte (sauf un joker).
+// Places : 0 toi, 1 Ouest, 2 Nord, 3 Est ; on joue vers la droite : 0 → 3 → 2 → 1 → 0.
+// Cartes : un nombre de 0 à 107 : (n % 54) = couleur × 13 + (force − 2) ; 52 petit joker, 53 grand joker. Couleurs 0 ♠, 1 ♥, 2 ♦, 3 ♣ ; force 2 à 14 (l'As).
+// =====================================================================
+const GD = { active: false, S: null, O: { depart: 2, deux: 3, rendre: 'dix', retour: true, une: false }, niv: [2, 2], decl: 0, rate: [0, 0], donne: 0, ordre: null, history: [], over: false, sel: [], tri: 'valeur', occupe: false, gen: 0, errs: [], log: [] };
+const gdJ = c => c % 54, gdS = c => (gdJ(c) > 51 ? -1 : (gdJ(c) / 13) | 0), gdR = c => (gdJ(c) > 51 ? gdJ(c) - 36 : gdJ(c) % 13 + 2);      // jokers : 16 et 17
+const gdF = (r, n) => (r === n ? 15 : r);                                              // la force d'une valeur, quand on joue le niveau n
+const gdLibre = (c, n) => gdS(c) === 1 && gdR(c) === n;                                // la carte libre : celle du niveau, à cœur
+const gdNext = p => (p + 3) % 4, gdPart = p => (p + 2) % 4;
+const gdName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, PLACES[p]));
+const gdL = r => ({ 11: 'V', 12: 'D', 13: 'R', 14: 'A', 1: 'A' })[r] || String(r);
+const gdPl = r => ({ 11: 'Valets', 12: 'Dames', 13: 'Rois', 14: 'As', 16: 'petits jokers', 17: 'grands jokers' })[r] || String(r);
+const gdEq = c => (c ? 'Eux' : 'Nous');
+
+// --- Lire une combinaison ---
+// Rend toutes les lectures possibles : { t, v (force à comparer), n (cartes), r (valeur, pour le nom) }, la plus forte d'abord. Une carte libre prend la place qu'il faut.
+// t : solo, pair, trio, full (brelan + paire), seq (suite de 5), tube (3 paires qui se suivent), plate (2 brelans qui se suivent), bomb (4 à 10), sf (suite de la même couleur), jok (les 4 jokers)
+function gdLire(L, niv) {
+    const n = L.length, F = L.filter(c => !gdLibre(c, niv)), w = n - F.length, C = {}, R = [], add = (t, v, r) => R.push({ t, v, n, r });
+    F.forEach(c => { const r = gdR(c); C[r] = (C[r] || 0) + 1; });
+    const V = Object.keys(C).map(Number).sort((a, b) => a - b), jok = V.some(r => r > 15);
+    if (!n || n > 10) return R;
+    if (n === 4 && C[16] === 2 && C[17] === 2) { add('jok', 99, 17); return R; }
+    if (!F.length) { if (n === 1) add('solo', 15, niv); if (n === 2) add('pair', 15, niv); return R; }
+    if (V.length === 1 && !(jok && (w || n > 2))) add(n === 1 ? 'solo' : n === 2 ? 'pair' : n === 3 ? 'trio' : 'bomb', gdF(V[0], niv), V[0]);
+    if (n === 5) {
+        const B = [];
+        if (V.length === 2) for (const [a, b] of [[V[0], V[1]], [V[1], V[0]]]) if (a < 16 && C[a] <= 3 && C[b] <= 2 && (b < 16 || C[b] === 2)) B.push(a);
+        if (V.length === 1 && C[V[0]] === 3 && !jok) B.push(V[0]);
+        B.sort((a, b) => gdF(b, niv) - gdF(a, niv)).forEach(a => add('full', gdF(a, niv), a));
+    }
+    if (!jok && (n === 5 || n === 6)) for (const [t, k, m] of n === 5 ? [['seq', 5, 1]] : [['tube', 3, 2], ['plate', 2, 3]]) for (let h = 14; h >= k; h--) {      // l'As peut aussi compter pour 1
+        if (V.every(r => C[r] <= m && ((r <= h && r > h - k) || (r === 14 && h === k)))) { if (t === 'seq' && F.every(c => gdS(c) === gdS(F[0]))) add('sf', h, h); else add(t, h, h); }
+    }
+    return R;
+}
+const gdBombe = x => (x.t === 'jok' ? 99 : x.t === 'sf' ? 5.5 : x.t === 'bomb' ? x.n : 0);      // la suite de couleur bat les bombes de 4 et de 5, pas celles de 6
+function gdBat(a, b) {
+    if (!b) return true;
+    const x = gdBombe(a), y = gdBombe(b);
+    if (x !== y) return x > y;
+    return x ? a.v > b.v : a.t === b.t && a.v > b.v;
+}
+const gdMeilleure = (L, niv, cible) => gdLire(L, niv).filter(x => gdBat(x, cible)).sort((a, b) => gdBombe(b) - gdBombe(a) || b.v - a.v)[0] || null;
+const gdSuiteTxt = (h, k) => `${gdL(h - k + 1)} à ${gdL(h)}`;
+function gdNom(x) {
+    switch (x.t) {
+        case 'solo': return x.r > 15 ? `le ${x.r === 16 ? 'petit' : 'grand'} joker` : `${x.r === 12 ? 'une Dame' : 'un ' + ({ 11: 'Valet', 13: 'Roi', 14: 'As' }[x.r] || x.r)}`;
+        case 'pair': return `une paire de ${gdPl(x.r)}`;
+        case 'trio': return `un brelan de ${gdPl(x.r)}`;
+        case 'full': return `un full aux ${gdPl(x.r)}`;
+        case 'seq': return `une suite, ${gdSuiteTxt(x.r, 5)}`;
+        case 'tube': return `3 paires, ${gdSuiteTxt(x.r, 3)}`;
+        case 'plate': return `2 brelans, ${gdSuiteTxt(x.r, 2)}`;
+        case 'bomb': return `une bombe : ${['quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix'][x.n - 4]} ${gdPl(x.r)}`;
+        case 'sf': return `une suite de couleur, ${gdSuiteTxt(x.r, 5)}`;
+        default: return 'la bombe des 4 jokers';
+    }
+}
+
+// --- La donne ---
+function gdNouvelle(rnd = Math.random) {
+    const d = Array.from({ length: 108 }, (_, i) => i);
+    for (let i = 107; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+    const S = { niv: GD.niv[GD.decl], hands: [0, 1, 2, 3].map(p => d.slice(p * 27, p * 27 + 27)), ph: 'joue', turn: 0, last: null, passes: 0, dit: ['', '', '', ''], sortis: [], vues: [], tour: [], tribut: null, over: false, coups: 0 };
+    S.dist = S.hands.map(h => h.slice());
+    const O = GD.ordre;
+    if (!O) { S.turn = Math.floor(rnd() * 4); return S; }                                 // première donne : le hasard (la carte retournée dans le paquet)
+    const paient = O[0] % 2 === O[1] % 2 ? [O[2], O[3]] : [O[3]], gj = p => S.hands[p].filter(c => gdJ(c) === 53).length;
+    S.tribut = { paient, dons: [], annule: false };
+    if (paient.reduce((t, p) => t + gj(p), 0) === 2) { S.tribut.annule = true; S.turn = O[0]; return S; }      // les deux grands jokers chez ceux qui paient : pas de tribut, le premier entame
+    const f = c => gdF(gdR(c), S.niv), plus = p => S.hands[p].filter(c => !gdLibre(c, S.niv)).sort((a, b) => f(b) - f(a))[0];
+    const D = paient.map(p => ({ de: p, c: plus(p) })).sort((a, b) => f(b.c) - f(a.c) || ((a.de - O[0] + 4) % 4) - ((b.de - O[0] + 4) % 4));      // égalité : dans le sens des aiguilles
+    D.forEach((x, i) => { x.a = O[i]; x.r = null; S.hands[x.de] = S.hands[x.de].filter(c => c !== x.c); S.hands[x.a].push(x.c); });
+    S.tribut.dons = D; S.turn = D[0].de; S.ph = 'rend';
+    return S;
+}
+// ce que p peut rendre : une carte de 10 au plus (réglage : n'importe laquelle), d'une autre valeur que celle reçue
+function gdRendables(S, p) {
+    const x = S.tribut.dons.find(d => d.a === p), H = S.hands[p].filter(c => c !== x.c), autre = A => { const B = A.filter(c => gdR(c) !== gdR(x.c)); return B.length ? B : A; };
+    if (GD.O.rendre !== 'dix') return autre(H);
+    const P = H.filter(c => gdR(c) <= 10 && gdR(c) !== S.niv);
+    if (P.length) return autre(P);
+    const m = Math.min(...H.map(c => gdF(gdR(c), S.niv))); return H.filter(c => gdF(gdR(c), S.niv) === m);
+}
+function gdRend(S, p, c) {
+    const x = S.ph === 'rend' && S.tribut.dons.find(d => d.a === p && d.r === null);
+    if (!x || !gdRendables(S, p).includes(c)) return null;
+    x.r = c; S.hands[p] = S.hands[p].filter(y => y !== c); S.hands[x.de].push(c);
+    if (S.tribut.dons.every(d => d.r !== null)) S.ph = 'joue';
+    return x;
+}
+// --- Poser, passer ---
+function gdVerifie(S, p, L) {
+    if (S.over || S.ph !== 'joue' || S.turn !== p) return { non: 'Ce n\'est pas ton tour.' };
+    if (!L.length || new Set(L).size !== L.length || L.some(c => !S.hands[p].includes(c))) return { non: 'Choisis des cartes de ta main.' };
+    const A = gdLire(L, S.niv);
+    if (!A.length) return { non: 'Ces cartes ne forment pas une combinaison.' };
+    const x = gdMeilleure(L, S.niv, S.last && S.last.x);
+    return x ? { x } : { non: `${ucf(gdNom(A[0]))} ne bat pas ${gdNom(S.last.x)}. ${gdFaut(S.last.x)}` };
+}
+const gdFaut = x => (x.t === 'jok' ? 'Rien ne la bat : il faut passer.' : gdBombe(x) ? 'Il faut une bombe plus forte.' : `Il faut ${{ solo: 'une carte plus forte', pair: 'une paire plus forte', trio: 'un brelan plus fort', full: 'un full plus fort', seq: 'une suite de 5 plus haute', tube: '3 paires qui se suivent, plus hautes', plate: '2 brelans qui se suivent, plus hauts' }[x.t]}, ou une bombe.`);
+const gdActifs = S => [0, 1, 2, 3].filter(q => S.hands[q].length);
+function gdSuivant(S, p) { let q = gdNext(p); while (!S.hands[q].length) q = gdNext(q); return q; }
+function gdPose(S, p, L) {
+    const k = gdVerifie(S, p, L);
+    if (!k.x) return { ok: false, non: k.non };
+    S.hands[p] = S.hands[p].filter(c => !L.includes(c)); S.vues.push(...L); S.coups++;
+    S.last = { p, L, x: k.x }; S.passes = 0; S.tour.push({ p, x: k.x }); S.dit[p] = gdNom(k.x);
+    const r = { ok: true, p, L, x: k.x };
+    if (!S.hands[p].length) {
+        S.sortis.push(p); r.sort = S.sortis.length;
+        if (S.sortis.includes(gdPart(p))) {                                               // les deux d'une équipe sont sortis : la donne est finie
+            S.over = true; r.fin = true;
+            const reste = [0, 1, 2, 3].filter(q => !S.sortis.includes(q)).sort((a, b) => S.hands[a].length - S.hands[b].length);
+            S.ordre = S.sortis.concat(reste);
+            return r;
+        }
+    }
+    S.turn = gdSuivant(S, p);
+    return r;
+}
+function gdPasse(S, p) {
+    if (S.over || S.ph !== 'joue' || S.turn !== p) return { ok: false, non: 'Ce n\'est pas ton tour.' };
+    if (!S.last) return { ok: false, non: 'Tu entames : tu ne peux pas passer.' };
+    S.passes++; S.tour.push({ p }); S.dit[p] = 'passe';
+    const r = { ok: true, p, passe: true };
+    if (S.passes >= gdActifs(S).filter(q => q !== S.last.p).length) {                     // tout le monde a passé : le dernier qui a posé entame ; s'il est sorti, son partenaire
+        const q = S.last.p; S.turn = S.hands[q].length ? q : gdPart(q); r.main = S.turn; r.vent = S.turn !== q;
+        S.last = null; S.passes = 0; S.tour = [];
+    } else S.turn = gdSuivant(S, p);
+    return r;
+}
+// --- La fin d'une donne : les niveaux ---
+function gdCompte(ordre) {
+    const O = GD.O, w = ordre[0] % 2, pl = ordre.indexOf(gdPart(ordre[0])), monte = { 1: O.deux, 2: 2, 3: 1 }[pl], d = GD.decl, avant = GD.niv.slice(), R = { ordre, w, pl, monte, avant, decl: d, gagne: false, retour: false, rate: false };
+    if (O.une) { R.gagne = true; }
+    else if (avant[d] === 14 && w === d && pl < 3) R.gagne = true;                         // à l'As, il faut être premier, et que le partenaire ne soit pas dernier
+    else if (avant[d] === 14) {
+        R.rate = true; GD.rate[d]++;
+        if (O.retour && GD.rate[d] >= 3) { GD.niv[d] = O.depart; GD.rate[d] = 0; R.retour = true; }      // trois essais manqués
+    }
+    if (!R.gagne) { if (!(R.retour && w === d)) GD.niv[w] = Math.min(14, GD.niv[w] + (avant[w] === 14 ? 0 : monte)); GD.decl = w; }
+    R.apres = GD.niv.slice(); R.essais = GD.rate.slice();
+    GD.ordre = ordre;
+    return R;
+}
+
+// --- L'ordinateur ---
+// Il découpe sa main en combinaisons et compte combien de coups il lui faudra : une petite carte seule coûte cher, une carte maîtresse presque rien, une bombe fait gagner la main.
+// Il ne connaît que sa main, ce qui est posé et le nombre de cartes de chacun.
+const GD_FEN = (() => { const A = []; for (let h = 5; h <= 14; h++) A.push([h, 5, 1]); for (let h = 3; h <= 14; h++) A.push([h, 3, 2]); for (let h = 2; h <= 14; h++) A.push([h, 2, 3]); return A.map(([h, k, m]) => ({ h, m, k, R: Array.from({ length: k }, (_, i) => (h - i === 1 ? 14 : h - i)), cout: (m === 1 ? 0.95 : 0.8) - (h / 14) * (m === 1 ? 0.3 : 0.35) })); })();
+const gdCSolo = v => (v >= 17 ? 0 : v === 16 ? 0.15 : v === 15 ? 0.45 : v === 14 ? 0.7 : v === 13 ? 0.9 : 1.12 - v * 0.012), gdCPair = v => (v >= 16 ? 0.05 : v === 15 ? 0.3 : v === 14 ? 0.5 : v === 13 ? 0.72 : 1.02 - v * 0.014), gdCTrio = v => (v === 15 ? 0.2 : v === 14 ? 0.35 : 0.95 - v * 0.025);
+const gdCBombe = n => -0.55 - 0.12 * (n - 4);
+let gdMemo = new Map();
+function gdBase(C, niv) {                                                                 // sans suites : cartes seules, paires, brelans (qui emportent chacun une paire), bombes
+    let t = 0, nt = 0; const P = [];
+    for (let r = 2; r <= 14; r++) { const k = C[r], v = r === niv ? 15 : r; if (k === 1) t += gdCSolo(v); else if (k === 2) P.push(gdCPair(v)); else if (k === 3) { t += gdCTrio(v); nt++; } else if (k > 3) t += gdCBombe(k); }
+    if (P.length) { P.sort((a, b) => b - a); for (let i = nt; i < P.length; i++) t += P[i]; }
+    return t;
+}
+function gdPlan(C, niv) {
+    let key = niv; for (let r = 2; r <= 14; r++) key = key * 11 + C[r];
+    key = String.fromCharCode(...C) + niv;
+    const m = gdMemo.get(key); if (m !== undefined) return m;
+    let best = gdBase(C, niv);
+    const rec = (i, prof, acc) => {
+        for (let k = i; k < GD_FEN.length; k++) {
+            const f = GD_FEN[k]; let ok = true, casse = 0;
+            for (const r of f.R) { if (C[r] < f.m) { ok = false; break; } if (C[r] > 3) casse++; }
+            if (!ok || casse) continue;
+            for (const r of f.R) C[r] -= f.m;
+            const z = acc + f.cout, b = z + gdBase(C, niv); if (b < best) best = b;
+            if (prof < 3) rec(k, prof + 1, z);
+            for (const r of f.R) C[r] += f.m;
+        }
+    };
+    rec(0, 1, 0);
+    if (gdMemo.size > 60000) gdMemo = new Map();
+    gdMemo.set(key, best);
+    return best;
+}
+const gdCompteR = H => { const C = Array(18).fill(0); H.forEach(c => { C[gdR(c)]++; }); return C; };
+function gdSuitesCouleur(H, niv, wMax) {                                                  // les suites de couleur possibles, avec au plus wMax cartes libres : [cartes]
+    const W = H.filter(c => gdLibre(c, niv)), par = [{}, {}, {}, {}], out = [];
+    H.forEach(c => { if (gdS(c) >= 0 && !gdLibre(c, niv)) par[gdS(c)][gdR(c)] = c; });
+    for (let s = 0; s < 4; s++) for (let h = 14; h >= 5; h--) { const L = []; let w = 0; for (let r = h; r > h - 5; r--) { const c = par[s][r === 1 ? 14 : r]; if (c !== undefined) L.push(c); else w++; } if (w <= Math.min(wMax, W.length) && w < 5) out.push({ L: L.concat(W.slice(0, w)), h, w }); }
+    return out;
+}
+// ce que « coûte » une main : à peu près le nombre de coups encore à jouer
+function gdCout(H, niv) {
+    if (!H.length) return -3;
+    const W = H.filter(c => gdLibre(c, niv)), F = H.filter(c => !gdLibre(c, niv));
+    const fin = X => { const C = gdCompteR(X); let t = 0; if (C[16] === 2 && C[17] === 2) t = -1.6; else { t += C[16] === 2 ? 0.1 : C[16] ? gdCSolo(16) : 0; } if (!(C[16] === 2 && C[17] === 2)) t += C[17] === 2 ? 0 : C[17] ? gdCSolo(17) : 0; const D = C.slice(0, 15); D[0] = D[1] = 0; return [t, D]; };
+    const [j, C] = fin(F);
+    let best = j + gdPlan(C, niv);
+    if (W.length) {                                                                       // une carte libre : la meilleure place qu'on lui trouve
+        const essai = (n, D) => { let b = Infinity; for (let r = 2; r <= 14; r++) { if (n === 1 && D[r] === 0 && r !== niv && F.length > 8) continue; D[r]++; const z = n > 1 ? essai(n - 1, D) : gdPlan(D, niv); if (z < b) b = z; D[r]--; } return b; };
+        best = j + (W.length === 1 || F.length <= 10 ? essai(W.length, C) : essai(1, C) - 0.45) - 0.1 * W.length;
+    }
+    for (const x of gdSuitesCouleur(H, niv, W.length ? 1 : 0).slice(0, 6)) { const [a, D] = fin(F.filter(c => !x.L.includes(c))); const z = a + gdPlan(D, niv) - 0.75 - 0.5 * (W.length - x.w); if (z < best) best = z; }
+    return best;
+}
+// tout ce qu'on peut poser sur la cible (ou entamer) : [{ L, x }]
+function gdCoups(H, niv, cible) {
+    const W = H.filter(c => gdLibre(c, niv)), G = Array.from({ length: 18 }, () => []), out = [], vu = new Set(), nw = W.length;
+    H.forEach(c => { if (!gdLibre(c, niv)) G[gdR(c)].push(c); });
+    const sf = new Set(gdSuitesCouleur(H, niv, 0).flatMap(x => x.L)); G.forEach(g => g.sort((a, b) => sf.has(a) - sf.has(b)));      // garder de quoi faire une suite de couleur
+    const add = L => { const x = gdMeilleure(L, niv, cible); if (!x) return; const k = x.t + x.v + '/' + x.n + '/' + L.map(gdR).sort().join() + '/' + L.filter(c => gdLibre(c, niv)).length + (x.t === 'sf' ? gdS(L[0]) : ''); if (vu.has(k)) return; vu.add(k); out.push({ L, x }); };
+    const pris = (r, k) => (G[r].length >= k ? G[r].slice(0, k) : G[r].length && r < 16 && G[r].length + nw >= k ? G[r].concat(W.slice(0, k - G[r].length)) : null);
+    const veut = t => !cible || cible.t === t;
+    if (veut('solo')) { for (let r = 2; r <= 17; r++) if (G[r].length) add([G[r][0]]); if (nw) add([W[0]]); }
+    if (veut('pair')) { for (let r = 2; r <= 17; r++) { const L = pris(r, 2); if (L) add(L); } if (nw === 2) add(W); }
+    if (veut('trio')) for (let r = 2; r <= 14; r++) { const L = pris(r, 3); if (L) add(L); }
+    if (veut('full')) {
+        const P = []; for (let r = 2; r <= 17; r++) if (G[r].length >= 2) P.push(r); P.sort((a, b) => (G[a].length !== 2) - (G[b].length !== 2) || gdF(a, niv) - gdF(b, niv));
+        for (let r = 2; r <= 14; r++) { const L = pris(r, 3); if (!L) continue; const reste = W.filter(c => !L.includes(c)); let k = 0; for (const q of P) if (q !== r && k < 4) { add(L.concat(G[q].slice(0, 2))); k++; } if (reste.length && k < 2) for (let q = 2; q <= 14 && k < 3; q++) if (q !== r && G[q].length === 1) { add(L.concat(G[q], reste[0])); k++; } }
+    }
+    if (veut('seq') || veut('tube') || veut('plate')) for (const f of GD_FEN) {
+        const t = f.m === 1 ? 'seq' : f.m === 2 ? 'tube' : 'plate'; if (!veut(t) || (cible && f.h <= cible.v)) continue;
+        let L = [], w = 0; for (const r of f.R) { const g = G[r].slice(0, f.m); L = L.concat(g); w += f.m - g.length; }
+        if (w <= nw && L.length) add(L.concat(W.slice(0, w)));
+    }
+    for (let r = 2; r <= 14; r++) for (let k = 4; k <= G[r].length + nw; k++) { const L = pris(r, k); if (L) add(L); }
+    gdSuitesCouleur(H, niv, nw).forEach(x => add(x.L));
+    if (G[16].length === 2 && G[17].length === 2) add(G[16].concat(G[17]));
+    return out;
+}
+// la chance que personne ne batte ce coup
+const gdTient = x => (x.t === 'jok' ? 1 : gdBombe(x) ? Math.min(0.97, 0.6 + 0.12 * (gdBombe(x) - 4) + x.v * 0.012) : { solo: x.v >= 17 ? 0.85 : x.v === 16 ? 0.6 : x.v === 15 ? 0.3 : x.v === 14 ? 0.12 : 0.01, pair: x.v >= 15 ? 0.7 : x.v === 14 ? 0.45 : x.v >= 12 ? 0.18 : 0.04, trio: x.v >= 14 ? 0.7 : x.v / 32, full: x.v >= 14 ? 0.7 : x.v / 30, seq: x.v >= 13 ? 0.65 : x.v / 26, tube: 0.35 + x.v / 30, plate: 0.4 + x.v / 28 }[x.t]);
+function gdAi(p) {                                                                        // les cartes à poser, ou null pour passer
+    const S = GD.S, H = S.hands[p], niv = S.niv, cible = S.last && S.last.x, M = gdCoups(H, niv, cible);
+    if (!M.length) return null;
+    if (TEST && TEST.gdSimple && TEST.gdSimple.includes(p)) { const N = M.filter(m => !gdBombe(m.x)); if (cible && S.last.p % 2 === p % 2) return null; return ((N.length ? N : M).sort((a, b) => a.x.v - b.x.v || b.L.length - a.L.length)[0]).L; }
+    const tout = M.find(m => m.L.length === H.length); if (tout) return tout.L;
+    const n = q => S.hands[q].length, adv = [gdNext(p), (p + 1) % 4].filter(q => n(q)), pa = gdPart(p), min = Math.min(...adv.map(n)), ami = cible && S.last.p === pa, ici = gdCout(H, niv);
+    const enjeu = 0.22 + (min <= 10 ? 0.3 : 0) + (min <= 6 ? 0.1 : 0) + (min <= 3 ? 0.7 : 0) + (ici < 2.5 ? 0.4 : ici < 4 ? 0.25 : 0);      // ce que vaut d'avoir la main
+    // qui parle encore après moi, avant que le tour revienne à celui qui a posé ?
+    const dernier = cible && !gdActifs(S).some(q => q !== p && q !== S.last.p && [1, 2, 3].map(k => (p + 3 * k) % 4).indexOf(q) < [1, 2, 3].map(k => (p + 3 * k) % 4).indexOf(S.last.p));
+    const passe = cible ? ici - (ami ? enjeu * (dernier ? 1 : gdTient(cible)) + 0.6 + (n(pa) <= 4 ? 0.8 : 0) : 0) : Infinity;
+    let best = null, bs = Infinity;
+    for (const m of M) {
+        const R = H.filter(c => !m.L.includes(c)), x = m.x, b = gdBombe(x);
+        let tient = gdTient(x);
+        if (adv.every(q => n(q) < (b ? 4 : m.L.length))) tient = Math.max(tient, 0.95);
+        let z = gdCout(R, niv) - enjeu * tient;
+        if (!cible || !ami) for (const q of adv) if (n(q) === m.L.length && !b && tient < 0.8) z += 0.7 - tient;      // il lui reste juste ce nombre de cartes : il pourrait sortir là-dessus
+        if (!cible && n(pa) && n(pa) <= 2 && n(pa) === m.L.length && x.v < 11 && min > 2) z -= 0.9;                    // aider le partenaire à sortir
+        if (ami && b) z += 2;
+        if (b && cible && !gdBombe(cible) && min > 10 && ici > 3) z += 0.25;                                          // trop tôt pour une bombe
+        z -= m.L.length * 0.012;
+        if (z < bs) { bs = z; best = m; }
+    }
+    return best && bs < passe ? best.L : null;
+}
+function gdAiRend(p) {                                                                    // rendre la carte qui manquera le moins
+    const S = GD.S, H = S.hands[p]; let best = null, bs = Infinity; const vu = new Set();
+    for (const c of gdRendables(S, p)) { const k = gdJ(c); if (vu.has(k)) continue; vu.add(k); const z = gdCout(H.filter(x => x !== c), S.niv) + gdR(c) * 0.005; if (z < bs) { bs = z; best = c; } }
+    return best;
+}
+// --- Affichage ---
+const GD_SY = ['S', 'H', 'D', 'C'], gdRouge = c => gdS(c) === 1 || gdS(c) === 2 || gdR(c) === 17;
+const gdArt = c => (gdS(c) < 0 ? `le ${gdR(c) === 16 ? 'petit' : 'grand'} joker` : `${{ 12: 'la Dame', 14: 'l\'As', 11: 'le Valet', 13: 'le Roi' }[gdR(c)] || 'le ' + gdR(c)} de ${SUIT_NAME[GD_SY[gdS(c)]]}`);
+const gdHumain = p => p === 0 && !(TEST && TEST.gdBots);
+const gdDoit = S => (S.ph === 'rend' ? S.tribut.dons.some(d => d.a === 0 && d.r === null) : S.turn === 0);
+const gdPeut = () => GD.active && GD.S && !GD.S.over && !GD.occupe && gdHumain(0) && gdDoit(GD.S);
+const gdCart = n => `${n} carte${n > 1 ? 's' : ''}`;
+function gdCardEl(c, cls = '', niv = GD.S ? GD.S.niv : 2) {
+    const d = document.createElement('div'); d.dataset.id = c;
+    if (gdS(c) < 0) { d.className = `card gdj ${gdR(c) === 17 ? 'gros' : ''} ${cls}`; d.innerHTML = `<div class="rk">J<span>★</span></div><div class="mid">🃏</div>`; d.title = gdArt(c); return d; }
+    const s = GD_SY[gdS(c)]; d.className = `card ${RED[s] ? 'red' : ''} ${gdLibre(c, niv) ? 'gdl' : gdR(c) === niv ? 'gdn' : ''} ${cls}`; d.title = gdArt(c);
+    d.innerHTML = `<div class="rk">${gdL(gdR(c))}<span>${SUI(s)}</span></div><div class="mid">${SUI(s)}</div>`;
+    return d;
+}
+function gdOrdre(L, x) {                                                                  // les cartes posées, dans l'ordre de la combinaison ; les cartes libres à leur place
+    const niv = GD.S.niv, W = L.filter(c => gdLibre(c, niv)), F = L.filter(c => !gdLibre(c, niv)), f = { seq: [5, 1], sf: [5, 1], tube: [3, 2], plate: [2, 3] }[x.t];
+    if (f) { const out = []; for (let i = f[0] - 1; i >= 0; i--) { const h = x.v - i, r = h === 1 ? 14 : h; for (let k = 0; k < f[1]; k++) { const j = F.findIndex(c => gdR(c) === r); out.push(j >= 0 ? F.splice(j, 1)[0] : W.pop()); } } return out; }
+    const a = F.filter(c => gdR(c) === x.r), b = F.filter(c => gdR(c) !== x.r); if (x.t === 'full') { while (a.length < 3 && W.length) a.push(W.pop()); return a.concat(b, W); }
+    return a.concat(b, W);
+}
+const gdTrie = H => { const n = GD.S.niv; return H.slice().sort(GD.tri === 'valeur' ? (a, b) => gdF(gdR(a), n) - gdF(gdR(b), n) || gdLibre(a, n) - gdLibre(b, n) || gdS(a) - gdS(b) : (a, b) => { const s = c => (gdS(c) < 0 ? 5 : gdLibre(c, n) ? 4 : [0, 1, 3, 2].indexOf(gdS(c))); return s(a) - s(b) || gdR(a) - gdR(b); }); };
+function gdCase(p) {
+    const S = GD.S, n = S.hands[p].length, i = S.sortis.indexOf(p), e = $('gd-p' + p);
+    e.className = 'gdcase' + (!S.over && S.ph === 'joue' && S.turn === p ? ' turn' : '') + (p === 2 ? ' ami' : '') + (S.dit[p] === 'passe' ? ' passe' : '');
+    e.innerHTML = `<b class="n">${gdName(p)}</b><span class="k${n && n <= 10 ? ' peu' : ''}">${n ? `${n} <small>carte${n > 1 ? 's' : ''}</small>` : ['🥇', '🥈', '🥉', '4e'][i] || ''}</span><span class="d">${S.dit[p] || ''}</span>`;
+}
+function gdRender() {
+    const S = GD.S;
+    if (!GD.active || !S) return;
+    const chip = c => `<span class="chip${GD.decl === c ? ' dk' : ''}">${gdEq(c)} <b>${gdL(GD.niv[c])}</b></span>`;
+    $('gd-stats').innerHTML = chip(0) + chip(1);
+    $('gd-info').innerHTML = `<span>Niveau <b>${gdL(S.niv)}</b></span><span>les ${gdPl(S.niv)} battent ${S.niv === 14 ? 'le Roi' : 'l\'As'}</span><span><b>${gdL(S.niv)}<span class="r">♥</span></b> libre</span>${infoBtn('gd-i')}`;
+    [1, 2, 3].forEach(gdCase);
+    const C = $('gd-cen'), x = S.last;
+    C.innerHTML = '';
+    if (S.ph === 'rend' || (S.tribut && !S.coups)) C.innerHTML = gdTribHTML(S);
+    else if (x) {
+        C.innerHTML = `<div class="qui">${x.p ? gdName(x.p) : 'Toi'}</div><div class="gdcartes"></div><div>${gdNom(x.x)}</div>`;
+        const g = C.querySelector('.gdcartes'), L = gdOrdre(x.L, x.x); L.forEach(c => g.appendChild(gdCardEl(c)));
+        const w = g.firstChild.offsetWidth, W = C.clientWidth - 2, pas = L.length > 1 ? Math.min(w + 2, (W - w) / (L.length - 1)) : w; [...g.children].forEach((e, i) => { e.style.marginLeft = i ? pas - w + 'px' : 0; });
+    } else C.innerHTML = `<div style="opacity:.85">${S.over ? '' : S.turn ? `${gdName(S.turn)} entame` : 'À toi d\'entamer'}</div>`;
+    const A = $('gd-acts'), can = gdPeut(), b = (t, d, cls = '', off = false) => A.insertAdjacentHTML('beforeend', `<button class="act ${cls}" data-gd="${d}"${off ? ' disabled' : ''}>${t}</button>`);
+    A.innerHTML = '';
+    if (can && S.ph === 'rend') { if (GD.sel.length) b(`Rendre ${gdArt(GD.sel[0])}`, 'rend', 'go'); }
+    else if (can) { const k = GD.sel.length ? gdVerifie(S, 0, GD.sel) : null; b(GD.sel.length > 1 ? `Poser ces ${GD.sel.length} cartes` : 'Poser', 'pose', 'go', !(k && k.x)); if (S.last) b('Passer', 'passe'); }
+    else if (!S.over && !S.hands[0].length) b('⏭ Voir la fin', 'fin', 'go');
+    if (S.hands[0].length) b(GD.tri === 'valeur' ? 'Par couleur' : 'Par valeur', 'tri', 'tri');
+    $('gd-hint').disabled = !can;
+    const me = $('gd-me'), n = S.hands[0].length, i = S.sortis.indexOf(0);
+    me.className = 'pname t0' + (!S.over && S.turn === 0 && S.ph === 'joue' ? ' turn' : '');
+    me.innerHTML = `${gdName(0)} · ${n ? `<b>${n}</b> carte${n > 1 ? 's' : ''}` : ['🥇 premier', '🥈 deuxième', '🥉 troisième', 'dernier'][i] || ''}${S.dit[0] && n ? ` · ${S.dit[0].length > 24 ? S.dit[0].replace(/,.*/, '') : S.dit[0]}` : ''}`;
+    const h = $('gd-hand'), H = gdTrie(S.hands[0]), k = H.length, st = getComputedStyle(h), cw = parseFloat(st.getPropertyValue('--cw')), ch = parseFloat(st.getPropertyValue('--ch')), W = h.clientWidth, rg = k > 13 ? 2 : 1, per = Math.ceil(k / rg), ok = can && S.ph === 'rend' ? gdRendables(S, 0) : null;
+    h.innerHTML = '';
+    for (let r = 0; r < rg; r++) { const P = H.slice(r * per, r * per + per), pas = P.length > 1 ? Math.min(cw + 3, (W - cw) / (P.length - 1)) : 0, x0 = (W - cw - pas * (P.length - 1)) / 2; P.forEach((c, j) => { const e = gdCardEl(c, (GD.sel.includes(c) ? 'sel ' : '') + (ok && !ok.includes(c) ? 'no' : '')); e.style.left = x0 + j * pas + 'px'; e.style.top = 15 + (rg === 1 ? ch * 0.3 : r * ch * 0.62) + 'px'; h.appendChild(e); }); }
+}
+const gdPetit = c => `<b class="${gdRouge(c) ? 'r' : ''}" style="background:#fff;color:${gdRouge(c) ? '#d32f2f' : '#222'};border-radius:4px;padding:0 4px">${gdS(c) < 0 ? (gdR(c) === 17 ? 'JOKER' : 'joker') : gdL(gdR(c)) + SYM[GD_SY[gdS(c)]]}</b>`;
+function gdTribHTML(S) {
+    const T = S.tribut;
+    if (T.annule) return `<div><b>Pas de tribut !</b><br>Les deux grands jokers sont chez ${T.paient.length > 1 ? 'les perdants' : 'le dernier'}. ${S.turn ? gdName(S.turn) + ' entame' : 'Tu entames'}.</div>`;
+    return `<div><b>Le tribut</b>${T.dons.map(d => `<br>${gdName(d.de)} → ${gdName(d.a)} ${gdPetit(d.c)}<br>${d.r === null ? `<i>${d.a ? gdName(d.a) + ' choisit…' : 'à toi de rendre'}</i>` : `en retour ${gdPetit(d.r)}`}`).join('')}</div>`;
+}
+function gdMsg(t, err = false) { const m = $('gd-msg'); m.innerHTML = `<div>${t}</div>`; m.className = err ? 'err' : ''; if (m.firstChild.offsetHeight > m.clientHeight) m.classList.add('petit'); }
+const gdQ = p => (p === 0 ? 'Tu' : gdName(p));
+function gdDire(r) {
+    const tu = r.p === 0;
+    if (r.passe) return `${gdQ(r.p)} passe${tu ? 's' : ''}.${r.main === undefined ? '' : r.vent ? ` ${gdPart(r.main) ? gdName(gdPart(r.main)) + ' est sorti' : 'Tu es sorti'} : ${r.main ? gdName(r.main) + ' entame' : 'tu entames'}.` : ` ${r.main ? gdName(r.main) + ' reprend' : 'Tu reprends'} la main.`}`;
+    let t = `${gdQ(r.p)} pose${tu ? 's' : ''} ${gdNom(r.x)}${gdBombe(r.x) ? ' 💥' : ''}.`;
+    if (r.sort) t += ` <b>${tu ? 'Tu n\'as' : gdName(r.p) + ' n\'a'} plus de cartes : ${['', 'premier', 'deuxième', 'troisième'][r.sort]} !</b>`;
+    return t;
+}
+const gdATon = () => { const S = GD.S; return S.last ? (S.last.p === 2 ? 'À toi : ton partenaire a la main, tu peux passer.' : 'À toi : pose plus fort, ou passe.') : 'À toi d\'entamer, avec la combinaison que tu veux.'; };
+const gdVit = () => ({ 'très lente': 2100, lente: 1300, normale: 850, rapide: 320 })[OPT.speed] || 850;
+function gdSuite(m) {
+    const S = GD.S;
+    GD.log.push(m); if (GD.log.length > 2) GD.log.shift();
+    GD.sel = []; gdSave(); gdRender();
+    if (S.over) { gdMsg(GD.log.join('<br>')); GD.occupe = true; const g = GD.gen; setTimeout(() => { if (!HALTED && g === GD.gen) { GD.occupe = false; gdTermine(); } }, ms(1700)); return; }
+    if (S.ph === 'rend' ? gdPeut() : gdHumain(S.turn)) { gdMsg(GD.log.join('<br>') + `<br><b>${S.ph === 'rend' ? gdInviteRend() : gdATon()}</b>`); return; }
+    gdMsg(GD.log.join('<br>')); gdOrdi();
+}
+const gdInviteRend = () => `Choisis la carte que tu rends${GD.O.rendre === 'dix' ? ' : 10 au plus' : ''}.`;
+async function gdOrdi() {
+    const g = GD.gen, S = GD.S;
+    GD.occupe = true; gdRender();
+    await sleep(S.ph === 'rend' ? gdVit() * 1.6 : S.last || S.coups === 0 ? gdVit() : gdVit() * 1.5);
+    if (HALTED || !GD.active || g !== GD.gen) return;
+    GD.occupe = false;
+    if (S.ph === 'rend') { const d = S.tribut.dons.find(x => x.r === null), c = gdAiRend(d.a); gdRendu(d.a, c); return; }
+    gdUnCoup();
+}
+function gdUnCoup(suite = true) {
+    const S = GD.S, p = S.turn, L = gdAi(p), r = L ? gdPose(S, p, L) : gdPasse(S, p);
+    if (!r.ok) { GD.errs.push('coup refusé ' + r.non); if (suite) return; }
+    hook('onGdCoup', r, GD);
+    if (suite) gdSuite(gdDire(r)); return r;
+}
+function gdRendu(p, c) {
+    const S = GD.S, d = gdRend(S, p, c);
+    if (!d) { GD.errs.push('retour refusé'); return; }
+    hook('onGdRend', d, GD);
+    gdSuite(`${gdQ(d.a)} rend${d.a ? '' : 's'} ${gdArt(c)} à ${d.de ? gdName(d.de) : 'toi'}.${S.ph === 'joue' ? ` ${S.turn ? gdName(S.turn) + ' entame' : 'Tu entames'}${S.tribut.dons.length > 1 ? ' : c\'est le plus gros tribut' : ', après avoir payé le tribut'}.` : ''}`);
+}
+
+// --- La donne ---
+function gdDonne() {
+    GD.gen++; GD.donne++; GD.sel = []; GD.occupe = false; GD.log = [];
+    const seed = TEST && TEST.seed !== undefined ? TEST.seed * 1000 + (GD.k = (GD.k || 0) + 1) : undefined, S = GD.S = gdNouvelle(seed === undefined ? Math.random : solRng(seed)), T = S.tribut;
+    hook('onGdDonne', S, GD);
+    if (!T) { gdSuite(`<b>Donne ${GD.donne}, niveau ${gdL(S.niv)}.</b> Le hasard désigne ${S.turn ? gdName(S.turn) + ' : il entame' : 'toi : tu entames'}.`); return; }
+    if (T.annule) { gdSuite(`<b>Donne ${GD.donne}, niveau ${gdL(S.niv)}.</b> Les deux grands jokers annulent le tribut.`); return; }
+    gdSuite(`<b>Donne ${GD.donne}, niveau ${gdL(S.niv)}.</b> ${T.dons.map(d => `${d.de ? gdName(d.de) + ' donne' : 'Tu donnes'} ${gdArt(d.c)} à ${d.a ? gdName(d.a) : 'toi'}`).join(', ')}.`);
+}
+function gdTermine() {
+    const S = GD.S;
+    if (!S.fini) {
+        S.fini = gdCompte(S.ordre); GD.over = S.fini.gagne;
+        GD.history.push({ d: GD.donne, niv: S.niv, w: S.fini.w, monte: S.fini.monte, apres: S.fini.apres });
+        if (gdHumain(0)) gdStat(s => { s.manches++; if (S.fini.w === 0) s.gagnees++; if (S.ordre[0] === 0) s.premier++; if (GD.over) { s.parties++; if (S.fini.w === 0) s.partiesGagnees++; } });
+        gdSave(); gdRender();
+    }
+    hook('onGdFin', S, GD);
+    if (!gdHumain(0)) { setTimeout(() => { if (!(TEST.stop && TEST.stop())) (GD.over ? gdPartie() : gdDonne()); }, 0); return; }
+    gdResultat();
+}
+function gdResultat() {
+    const S = GD.S, F = S.fini, w = F.w, nous = w === 0, g = GD.gen, o = GD.O;
+    const pl = ['', 'premier et deuxième', 'premier et troisième', 'premier et dernier'][F.pl], L = [];
+    if (o.une) L.push('Une seule donne : la partie est finie.');
+    else if (F.gagne) L.push(`${nous ? 'Vous étiez' : 'Ils étaient'} à l'As, et ${nous ? 'vous finissez' : 'ils finissent'} ${pl} : <b>partie gagnée !</b>`);
+    else {
+        if (F.avant[w] < 14) L.push(`${nous ? 'Vous finissez' : 'Ils finissent'} ${pl} : <b>${F.monte} niveau${F.monte > 1 ? 'x' : ''} de plus</b>.`);
+        if (F.rate) L.push(`À l'As, il fallait être premier, avec un partenaire qui n'est pas dernier : essai manqué pour ${F.decl ? 'eux' : 'vous'}${F.retour ? `. C'est le troisième : retour au ${gdL(o.depart)}` : o.retour ? ` (${F.essais[F.decl]} sur 3)` : ''}.`);
+        if (F.avant[w] === 14 && w !== F.decl) L.push(`${nous ? 'Vous étiez' : 'Ils étaient'} déjà à l'As, mais on jouait le niveau des autres : la partie se gagne en jouant son propre As, à la prochaine donne.`);
+    }
+    const paie = F.ordre[0] % 2 === F.ordre[1] % 2 ? [F.ordre[2], F.ordre[3]] : [F.ordre[3]];
+    modal(`<div class="endgame"><div class="trophy">${nous ? '🏆' : '🃏'}</div><h3>${F.gagne ? (nous ? 'Vous gagnez la partie !' : 'Ils gagnent la partie') : nous ? 'Vous gagnez la donne !' : 'Ils gagnent la donne'}</h3>
+        <div class="gdrang">${F.ordre.map((p, i) => `<div>${['🥇', '🥈', '🥉', '4e'][i]} <b>${p ? gdName(p) : 'Toi'}</b> <small>(${p % 2 ? 'eux' : 'nous'}${S.hands[p].length ? `, encore ${gdCart(S.hands[p].length)}` : ''})</small></div>`).join('')}</div>
+        ${o.une ? '' : `<div class="gdniv">Nous : ${gdL(F.avant[0])}${F.apres[0] !== F.avant[0] ? ` → <b>${gdL(F.apres[0])}</b>` : ''} &nbsp;·&nbsp; Eux : ${gdL(F.avant[1])}${F.apres[1] !== F.avant[1] ? ` → <b>${gdL(F.apres[1])}</b>` : ''}</div>`}
+        <p style="font-size:14px;margin:6px 0">${L.join('<br>')}</p>${F.gagne ? '' : `<div class="next">On jouera le niveau ${gdL(GD.niv[GD.decl])}. ${paie.length > 1 ? (paie.includes(0) ? gdName(2) + ' et toi, vous paierez' : `${gdName(1)} et ${gdName(3)} paieront`) : paie[0] ? gdName(paie[0]) + ' paiera' : 'Tu paieras'} le tribut.</div>`}</div>`,
+    [F.gagne ? { label: 'Nouvelle partie', value: 'new' } : { label: 'Donne suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => { if (g !== GD.gen) return; if (v === 'next') gdDonne(); else if (v === 'new') gdPartie(); else { gdSave(); location.reload(); } });
+}
+function gdInfo() {
+    const S = GD.S, vues = S.vues, reste = r => (r > 15 ? 2 : 8) - vues.filter(c => gdR(c) === r).length - S.hands[0].filter(c => gdR(c) === r).length, R = [17, 16, S.niv].concat([14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2].filter(r => r !== S.niv));
+    infoPage('Guandan', [
+        { h: 'De la plus forte à la plus faible, et ce qui est encore chez les autres', html: `<table class="sheet"><tr>${R.slice(0, 8).map(r => `<th style="text-align:center">${r === 17 ? 'J rouge' : r === 16 ? 'j noir' : gdL(r)}</th>`).join('')}</tr><tr>${R.slice(0, 8).map(r => `<td style="text-align:center"><b>${reste(r)}</b></td>`).join('')}</tr></table><table class="sheet" style="margin-top:8px"><tr>${R.slice(8).map(r => `<th style="text-align:center">${gdL(r)}</th>`).join('')}</tr><tr>${R.slice(8).map(r => `<td style="text-align:center"><b>${reste(r)}</b></td>`).join('')}</tr></table>` },
+        { h: 'Les niveaux', html: `<p>Nous : <b>${gdL(GD.niv[0])}</b>. Eux : <b>${gdL(GD.niv[1])}</b>. On joue le niveau ${gdL(S.niv)}.</p>` },
+        S.tribut && { h: 'Le tribut', html: S.tribut.annule ? '<p>Annulé : les deux grands jokers étaient chez ceux qui devaient payer.</p>' : S.tribut.dons.map(d => `<p>${gdName(d.de)} a donné ${gdArt(d.c)} à ${gdName(d.a)}${d.r === null ? '' : `, qui a rendu ${gdArt(d.r)}`}.</p>`).join('') },
+        S.tour.length && { h: 'Ce tour', html: S.tour.map(t => `<div>${gdName(t.p)} : ${t.x ? gdNom(t.x) : 'passe'}</div>`).join('') },
+        { h: 'Les bombes, de la plus faible à la plus forte', html: '<p>4 cartes, 5 cartes, suite de couleur, 6 cartes, 7, 8…, et les 4 jokers.</p>' },
+    ]);
+}
+
+// --- Le joueur ---
+function gdTouche(c) {
+    const S = GD.S;
+    if (!S || !S.hands[0].includes(c) || S.over || !gdHumain(0)) return;
+    if (S.ph === 'rend') {
+        if (!gdPeut()) return;
+        if (!gdRendables(S, 0).includes(c)) { gdMsg(`❌ On rend une carte ${GD.O.rendre === 'dix' ? 'de 10 au plus, pas la carte du niveau, et ' : ''}d'une autre valeur que celle qu'on a reçue.`, true); return; }
+        GD.sel = GD.sel[0] === c ? [] : [c]; gdRender(); gdMsg(`<b>${gdInviteRend()}</b>`); return;
+    }
+    GD.sel = GD.sel.includes(c) ? GD.sel.filter(x => x !== c) : GD.sel.concat(c);          // on peut préparer ses cartes pendant que les autres jouent
+    gdRender();
+    if (!gdPeut()) return;
+    if (!GD.sel.length) { gdMsg(`<b>${gdATon()}</b>`); return; }
+    const k = gdVerifie(S, 0, GD.sel), lib = GD.sel.filter(x => gdLibre(x, S.niv)).length;
+    if (k.x) gdMsg(`<b>${ucf(gdNom(k.x))}</b>${S.last ? `, qui bat ${gdNom(S.last.x)}` : ''}.${lib && k.x.n > 1 ? ` ${lib > 1 ? 'Les cartes libres remplacent' : 'La carte libre remplace'} ce qui manque.` : ''}`);
+    else gdMsg(k.non, true);
+}
+function gdIndice() {
+    if (!gdPeut()) return;
+    const S = GD.S;
+    if (S.ph === 'rend') { GD.sel = [gdAiRend(0)]; gdRender(); gdMsg(`💡 Rends ${gdArt(GD.sel[0])} : c'est la carte qui te manquera le moins.`); return; }
+    const L = gdAi(0);
+    GD.sel = L || []; gdRender();
+    if (!L) { gdMsg(`💡 Passe${S.last.p === 2 ? ' : ton partenaire a la main, laisse-le faire' : gdCoups(S.hands[0], S.niv, S.last.x).length ? ' : battre ce coup abîmerait trop ta main' : ' : tu n\'as rien pour battre'}.`); return; }
+    const x = gdMeilleure(L, S.niv, S.last && S.last.x);
+    gdMsg(`💡 Pose ${gdNom(x)}${gdBombe(x) && S.last ? ' : c\'est le moment de reprendre la main' : S.last ? '' : L.length > 3 ? ' : tu te débarrasses de beaucoup de cartes d\'un coup' : ' : tu gardes tes fortes pour la suite'}.`);
+}
+function gdVersFin() { const S = GD.S; GD.gen++; GD.occupe = false; for (let k = 0; !S.over && k < 900; k++) gdUnCoup(false); GD.log = []; gdSuite('Voilà la fin de la donne.'); }
+
+// --- Démarrage, enregistrement ---
+function gdPartie() { Object.assign(GD, { niv: [GD.O.depart, GD.O.depart], decl: 0, rate: [0, 0], donne: 0, ordre: null, history: [], over: false }); gdDonne(); }
+const gdReg = o => ({ depart: +o.depart === 8 ? 8 : 2, une: o.depart === 'une', deux: +o.deux === 4 ? 4 : 3, rendre: o.rendre === 'toutes' ? 'toutes' : 'dix', retour: o.retour !== false });
+function gdStart(o) {
+    GD.active = true; GD.gen++; GD.occupe = false; GD.sel = []; GD.log = [];
+    $('guandan').hidden = false;
+    const s = o.resume ? loadJSON('guandan_game', null) : null;
+    if (s && s.S) { Object.assign(GD, s); gdRender(); if (GD.S.over) gdTermine(); else gdSuite('Partie reprise.'); return; }
+    GD.O = gdReg(o); gdPartie();
+}
+function gdSave() { if (TEST && !TEST.gdSave) return; const { S, O, niv, decl, rate, donne, ordre, history, over, tri } = GD; saveJSON('guandan_game', { S, O, niv, decl, rate, donne, ordre, history, over, tri }); }
+const gdStats = () => Object.assign({ manches: 0, gagnees: 0, premier: 0, parties: 0, partiesGagnees: 0 }, loadJSON('guandan_stats', {}));
+function gdStat(f) { const s = gdStats(); f(s); if (!TEST || TEST.gdSave) saveJSON('guandan_stats', s); }
+async function gdMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Les donnes<small>Les niveaux, donne par donne</small></button>
+        <button data-v="stats">📊 Statistiques<small>Donnes et parties gagnées</small></button>
+        <button data-v="newp">🃏 Nouvelle partie<small>Les niveaux repartent au début</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`, [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') modal('<h3>Les donnes</h3>' + (GD.history.length ? `<table class="sheet"><tr><th>#</th><th>Niveau joué</th><th>Gagnée par</th><th>Nous</th><th>Eux</th></tr>${GD.history.map(h => `<tr><td>${h.d}</td><td>${gdL(h.niv)}</td><td>${gdEq(h.w)}</td><td><b>${gdL(h.apres[0])}</b></td><td><b>${gdL(h.apres[1])}</b></td></tr>`).join('')}</table>` : '<p>Aucune donne terminée pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 2);
+    else if (v === 'stats') { const s = gdStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–'); modal(`<h3>Statistiques du Guandan</h3><table class="sheet"><tr><th></th><th>Jouées</th><th>Gagnées</th><th>%</th></tr><tr><td>Donnes</td><td>${s.manches}</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr><tr><td>Parties</td><td>${s.parties}</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table><p style="font-size:12.5px;color:#777">Tu es sorti le premier ${s.premier} fois.</p>`, [{ label: 'Fermer', value: 1 }], 2); }
+    else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie ?')) gdPartie(); }
+    else if (v === 'home') { gdSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function gdRulesHTML() {
+    const O = GD.O, c = (r, s) => s * 13 + r - 2, ex = L => `<span class="gdex">${L.map(x => gdCardEl(x, '', 5).outerHTML).join('')}</span>`, lig = (n, d, L) => `<tr><td><b>${n}</b><br>${d}</td><td>${ex(L)}</td></tr>`;
+    return `<h3>Règles : Guandan</h3>${originHTML('guandan')}
+    <h4>En bref</h4><p>Toi et <b>Nord</b>, en face, contre <b>Ouest</b> et <b>Est</b>. Deux jeux complets avec leurs jokers : 108 cartes, <b>27 chacun</b>. Il faut se débarrasser de ses cartes. L'équipe de celui qui sort <b>le premier</b> gagne la donne et monte de niveau.${O.une ? ' Option choisie : une seule donne.' : ` Du ${gdL(O.depart)} jusqu'à l'As !`}</p>
+    <h4>La carte du niveau</h4><ul><li>Au niveau 5, les <b>5</b> deviennent très forts : au-dessus de l'As, sous les jokers. L'ordre : grand joker (rouge), petit joker (noir), <b>5</b>, As, Roi, Dame, Valet, 10… jusqu'au 2.</li><li>Les deux <b>5 de cœur</b> sont des <b>cartes libres</b> (bord orange) : avec d'autres, elles remplacent n'importe quelle carte, sauf un joker.</li><li>Dans une suite, le 5 reprend sa place normale, entre le 4 et le 6.</li></ul>
+    <h4>Les combinaisons</h4><table class="sheet gdcomb">${lig('Une carte', '', [c(9, 0)]) + lig('Une paire', 'deux jokers pareils aussi', [c(8, 0), c(8, 2)]) + lig('Un brelan', '3 cartes pareilles', [c(7, 0), c(7, 1), c(7, 3)]) + lig('Un full', 'brelan + paire ; c\'est le brelan qui compte', [c(9, 0), c(9, 1), c(9, 3), c(4, 0), c(4, 2)]) + lig('Une suite', '5 cartes, ni plus ni moins', [c(6, 0), c(7, 1), c(8, 3), c(9, 0), c(10, 2)]) + lig('3 paires qui se suivent', '', [c(3, 0), c(3, 1), c(4, 0), c(4, 3), c(5, 0), c(5, 2)]) + lig('2 brelans qui se suivent', '', [c(10, 0), c(10, 1), c(10, 3), c(11, 0), c(11, 2), c(11, 3)])}</table><p>L'As peut aussi être tout en bas : As-2-3-4-5.</p>
+    <h4>💥 Les bombes</h4><p>Elles battent toutes les combinaisons. De la plus faible à la plus forte : <b>4</b> cartes pareilles, <b>5</b> pareilles, la <b>suite de couleur</b> (5 cartes qui se suivent, de la même couleur), <b>6</b> pareilles, 7, 8…, et tout en haut <b>les 4 jokers</b>.</p>
+    <h4>Le jeu</h4><ul><li>On tourne vers la droite. Celui qui entame pose ce qu'il veut. Les suivants posent <b>la même combinaison, plus forte</b>, ou une bombe, ou passent. On peut passer et rejouer plus tard dans le même tour.</li><li>Tout le monde a passé : le dernier qui a posé entame. S'il n'a plus de cartes, c'est <b>son partenaire</b> qui entame.</li><li>La donne s'arrête quand les deux joueurs d'une équipe sont sortis.</li></ul>
+    ${O.une ? '' : `<h4>Monter de niveau</h4><ul><li>Premier et deuxième : <b>${O.deux} niveaux</b>${O.deux === 4 ? ' (option choisie)' : ''}. Premier et troisième : <b>2</b>. Premier et dernier : <b>1</b>.</li><li>On joue le niveau de l'équipe qui vient de gagner (en jaune, en haut).</li><li><b>Pour gagner la partie</b> : être à l'As, jouer son As, finir premier, et que le partenaire ne soit pas dernier.</li><li>${O.retour ? `Trois essais manqués à l'As : on redescend au ${gdL(O.depart)} !` : 'Option choisie : on peut essayer l\'As autant de fois qu\'il faut.'}</li></ul>
+    <h4>Le tribut</h4><ul><li>À partir de la deuxième donne, le <b>dernier</b> donne sa plus forte carte (sauf une carte libre) au <b>premier</b>, qui lui en rend une ${O.rendre === 'dix' ? 'de <b>10 au plus</b>' : 'de son choix (option choisie)'}.</li><li>Une équipe a fini premier et deuxième : les deux perdants paient. Le premier reçoit la plus forte des deux cartes.</li><li>Celui qui a payé entame (le plus gros tribut, s'il y en a deux).</li><li>Ceux qui doivent payer ont les <b>deux grands jokers</b> : pas de tribut, et le premier de la donne d'avant entame.</li></ul>`}
+    <h4>Sur cet écran</h4><ul><li>Touche les cartes à poser, puis « Poser ». Le message te dit ce qu'elles forment, ou pourquoi ça ne va pas. Tu peux les préparer pendant que les autres jouent.</li><li>« Par couleur » range ta main autrement : pratique pour voir les suites de couleur.</li><li>Le nombre de cartes de chacun passe en orange à partir de 10. ℹ️ compte ce qui reste ; 💡 propose un coup.</li></ul>
+    <h4>Conseils</h4><ul><li>Entame avec tes petites combinaisons, garde les fortes pour reprendre la main.</li><li>Ton partenaire a posé ? Laisse-le souvent faire.</li><li>Un adversaire n'a plus qu'une carte ? N'entame pas avec une petite carte seule.</li></ul>`;
+}
+$('gd-hand').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) gdTouche(+c.dataset.id); });
+$('gd-acts').addEventListener('click', e => {
+    const b = e.target.closest('[data-gd]'), S = GD.S; if (!b || b.disabled) return; const d = b.dataset.gd;
+    if (d === 'tri') { GD.tri = GD.tri === 'valeur' ? 'couleur' : 'valeur'; gdSave(); gdRender(); return; }
+    if (d === 'fin') { if (!S.over && !S.hands[0].length) gdVersFin(); return; }
+    if (!gdPeut()) return;
+    if (d === 'rend') { gdRendu(0, GD.sel[0]); return; }
+    const r = d === 'pose' ? gdPose(S, 0, GD.sel) : gdPasse(S, 0);
+    if (!r.ok) { gdMsg(r.non, true); return; }
+    hook('onGdCoup', r, GD); gdSuite(gdDire(r));
+});
+$('gd-info').addEventListener('click', () => { if (GD.S) gdInfo(); });
+$('gd-hint').addEventListener('click', gdIndice);
+$('gd-rules').addEventListener('click', () => showHelp(gdRulesHTML()));
+$('gd-menu').addEventListener('click', gdMenu);
+window.addEventListener('resize', () => { if (GD.active) gdRender(); });
+document.addEventListener('visibilitychange', () => { if (GD.active && GD.S) gdSave(); });
+// Le Guandan : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'guandan',
+    pays: 'Chine',
+    nom: 'Guandan',
+    famille: 'defausse',
+    sous: 'à 4 en équipes, bombes et niveaux',
+    desc: 'Le grand jeu d\'équipe du moment en Chine : 27 cartes à poser en paires, suites et brelans, des bombes, des cartes libres, et des niveaux à monter du 2 à l\'As. Les perdants paient un tribut !',
+    origine: 'Né dans la province du Jiangsu, du côté de Huai\'an, il a gagné toute la Chine. <i>Guandan</i>, 掼蛋, se lit « lancer les œufs » : « œuf » se dit comme « bombe » ! Il descend de deux jeux plus anciens, l\'un où l\'on court pour vider sa main, l\'autre où l\'on monte de niveau. Règles de Pagat, recoupées avec des règlements de tournois chinois ; les différences sont dans les réglages.',
+    actif: () => GD.active,
+    enregistrer: () => { if (GD.S) gdSave(); },
+    partie: () => { const s = loadJSON('guandan_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre le Guandan · donne ${s.donne} · nous ${gdL(s.niv[0])}, eux ${gdL(s.niv[1])}`,
+    enregistree: s => `Guandan enregistré : donne ${s.donne}, nous au <b>${gdL(s.niv[0])}</b>, eux au <b>${gdL(s.niv[1])}</b>.`,
+    reprendre: () => gdStart({ resume: true }),
+    ordis: () => 3,
+    places: () => PLACES,
+    reglages: [{
+        lignes: [
+            { titre: 'La partie', cle: 'gdDep', choix: [[2, 'Du 2 à l\'As'], [8, 'Courte : du 8 à l\'As'], ['une', 'Une seule donne']], defaut: 2 },
+            { titre: 'Finir premier et deuxième', cle: 'gdDeux', choix: [[3, '3 niveaux'], [4, '4 niveaux']], defaut: 3, visible: o => o.gdDep !== 'une' },
+            { titre: 'La carte rendue après le tribut', cle: 'gdRendre', choix: [['dix', '10 au plus'], ['toutes', 'N\'importe laquelle']], defaut: 'dix', visible: o => o.gdDep !== 'une' },
+            { titre: 'Trois essais manqués à l\'As', cle: 'gdRetour', choix: [[true, 'On redescend'], [false, 'On reste à l\'As']], defaut: true, visible: o => o.gdDep !== 'une' },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `Toi et Nord contre Ouest et Est, 27 cartes chacun. ${o.gdDep === 'une' ? 'Le premier sorti fait gagner son équipe.' : 'Une partie complète est longue : elle s\'enregistre toute seule.'}` + resultatsHTML(gdStats()),
+    }],
+    lancer: o => gdStart({ depart: o.gdDep, deux: o.gdDeux, rendre: o.gdRendre, retour: o.gdRetour }),
+    regles: o => avecTemp(GD, { O: gdReg({ depart: o.gdDep, deux: o.gdDeux, rendre: o.gdRendre, retour: o.gdRetour }) }, gdRulesHTML),
+    test: T => gdStart(T),
+});
+// =====================================================================
 // LE PRÉSIDENT (« Trou du cul ») — règles de Pagat (pagat.com/climbing/president.html) et la version française
 // (regles-du-jeu.net : égaler fait sauter le suivant, interdit de finir sur un 2, les échanges, le Trou du cul commence).
 // 3 à 12 joueurs, 52 cartes toutes distribuées (deux jeux, 104 cartes, quand on est nombreux : « a double deck is sometimes used », Pagat). Ordre : 2 (le plus fort), As, Roi, Dame, Valet, 10 … 3 (le plus faible).
@@ -46430,16 +47013,18 @@ function dmBoutons(sel) {
     const S = DM.S, A = [], b = (q, t, cl = 'go') => A.push(`<button class="act ${cl}" data-dm="${q}">${t}</button>`);
     if (S.over) { if (!DM.busy) b('fin', '🁫 Les comptes'); }
     else if (dmPeut()) {
-        if (!dmPeutJouer(S, 0)) { if (dmPiochable(S)) b('pioche', 'Piocher un domino'); else b('passe', 'Boudé ! Je passe'); }
+        if (!dmPeutJouer(S, 0)) { if (dmPiochable(S)) b('pioche', 'Piocher un domino'); else b('passe', dmEstBoude(S) ? 'Boudé ! Je passe' : 'Je passe'); }
         else if (sel) { const C = dmCotes(S, sel); if (!S.first) b('D', 'Commencer'); else if (C.length === 1) b(C[0], 'Poser'); else if (C.length === 2) { b('G', `◀ Sur le ${dmNum(S.bout[0])}, à gauche`); b('D', `Sur le ${dmNum(S.bout[1])}, à droite ▶`); } }
     }
     $('dm-acts').innerHTML = A.join('');
 }
 // --- Les messages ---
+// Boudé : rien à poser, et plus rien à piocher. (Réglage « Piocher une fois » : s'il reste des dominos à piocher, on passe, sans être boudé.)
+const dmEstBoude = S => S.eq || S.O.pioche !== 'une' || !S.talon.length;
 function dmRaconte(p, a, r) {
     const tu = p === 0, N = tu ? 'Tu' : dmName(p), v = (x, y) => (tu ? x : y); let t; DM.boude = DM.boude || [];
     if (r.pris) { DM.tire = (DM.lp === p ? DM.tire || 0 : 0) + 1; t = tu ? `Tu pioches ${dmNom(r.pris)}${r.va ? ' : il va !' : '.'}` : `${N} pioche ${DM.tire > 1 ? DM.tire + ' fois' : 'un domino'}.`; if (DM.tire > 1 && DM.lp === p) DM.log.pop(); DM.boude[p] = false; }
-    else if (r.passe) { t = `${N} ${v('es', 'est')} <b>boudé</b>${tu ? '' : ' : ' + (DM.vb[0] === DM.vb[1] ? 'pas de ' + dmNum(DM.vb[0]) : `ni ${dmNum(DM.vb[0])}, ni ${dmNum(DM.vb[1])}`)}.`; DM.boude[p] = true; }
+    else if (r.passe) { const bd = dmEstBoude(DM.S); t = `${N} ${bd ? v('es', 'est') + ' <b>boudé</b>' : v('passes', 'passe')}${tu ? '' : ' : ' + (DM.vb[0] === DM.vb[1] ? 'pas de ' + dmNum(DM.vb[0]) : `ni ${dmNum(DM.vb[0])}, ni ${dmNum(DM.vb[1])}`)}.`; DM.boude[p] = bd; }
     else { t = `${N} ${r.debut ? v('commences avec', 'commence avec') : v('poses', 'pose')} ${dmNom(r.id)}.${r.cinq ? ` <b>${r.cinq} points !</b>` : ''}`; DM.boude[p] = false; if (r.cinq && !dmFast()) flashBox(`<b>${r.cinq} aux deux bouts !</b><br><small>${tu ? 'Tu marques' : dmName(p) + ' marque'} ${r.cinq} points</small>`, 1200); }
     DM.log.push(t); if (DM.log.length > 6) DM.log.shift(); DM.lp = r.pris ? p : -1; if (!r.pris) DM.tire = 0;
 }
@@ -46510,11 +47095,11 @@ function dmStart(o) {
 }
 function dmRulesHTML() {
     const O = DM.O, n = DM.n, eq = DM.eq, h = dmParJoueur(n, eq), co = dmCochon(), t = 28 - n * h;
-    const pi = { tout: 'Tu ne peux pas poser ? Tu <b>pioches</b>, un par un, jusqu\'à trouver un domino qui va, et tu le poses. Pioche vide : tu passes.', deux: 'Tu ne peux pas poser ? Tu <b>pioches</b>, un par un, jusqu\'à trouver un domino qui va, et tu le poses. Les deux derniers ne se prennent jamais : arrivé là, tu passes.', une: 'Tu ne peux pas poser ? Tu <b>pioches un seul domino</b>. S\'il va, tu le poses ; sinon, tu passes.', non: `Tu ne peux pas poser ? Tu es <b>boudé</b> : tu passes.${t ? ` Les ${t} dominos qui restent ne servent pas.` : ''}` }[eq ? 'non' : O.pioche];
+    const pi = { tout: 'Tu ne peux pas poser ? Tu <b>pioches</b>, un par un, jusqu\'à trouver un domino qui va, et tu le poses. <b>Pioche vide</b> et toujours rien à poser : tu es <b>boudé</b>, tu passes.', deux: 'Tu ne peux pas poser ? Tu <b>pioches</b>, un par un, jusqu\'à trouver un domino qui va, et tu le poses. Les deux derniers ne se prennent jamais : arrivé là, si rien ne va, tu es <b>boudé</b>, tu passes.', une: 'Tu ne peux pas poser ? Tu <b>pioches un seul domino</b>. S\'il va, tu le poses ; sinon, tu passes. <b>Pioche vide</b> et rien à poser : tu es <b>boudé</b>, tu passes.', non: `Tu ne peux pas poser ? Tu es <b>boudé</b> : tu passes.${t ? ` Les ${t} dominos qui restent ne servent pas.` : ''}` }[eq ? 'non' : O.pioche];
     return `<h3>Règles : les dominos</h3>${originHTML('dominos')}
     <h4>But</h4><p>Poser tous ses dominos avant les autres. ${co ? 'La partie se joue en manches, à la martiniquaise : gare au cochon !' : `Le premier à <b>${DM.but} points</b> gagne la partie.`}</p>
     <h4>Les dominos</h4><ul><li>28 dominos, du double blanc au double 6 : ${dmMini(['00', '01', '36', '66'])}. Chaque numéro est sur <b>7</b> dominos.</li><li>${eq ? 'Quatre joueurs en deux équipes ; ton partenaire est en face. ' : ''}Chacun en reçoit <b>${h}</b>.${!eq && t ? ` Il en reste ${t}.` : ''}</li></ul>
-    <h4>Le jeu</h4><ul><li>${O.debut === 'double' ? 'À chaque manche, celui qui a le <b>plus gros double</b> le pose et commence. Personne n\'a de double : c\'est le domino le plus fort.' : 'À la première manche, celui qui a le <b>plus gros double</b> le pose et commence. Ensuite, le gagnant commence avec le domino de son choix.'}</li><li>À ton tour, pose un domino à un bout de la chaîne, <b>même numéro contre même numéro</b>. Les doubles se mettent en travers.</li><li>${pi}</li><li>Si tu peux poser, tu dois poser.</li>${O.cinqd ? '<li>Cinq doubles dans une main à la donne : on redonne.</li>' : ''}</ul>
+    <h4>Le jeu</h4><ul><li>${O.debut === 'double' ? 'À chaque manche, celui qui a le <b>plus gros double</b> le pose et commence. Personne n\'a de double : c\'est le domino le plus fort.' : 'À la première manche, celui qui a le <b>plus gros double</b> le pose et commence. Ensuite, le gagnant commence avec le domino de son choix.'}</li><li>À ton tour, pose un domino à un bout de la chaîne, <b>même numéro contre même numéro</b>. Les doubles se mettent en travers.</li><li>${pi}</li><li><b>Boudé</b> : celui qui ne peut rien poser et n'a plus rien à piocher. Il passe son tour, et le mot s'affiche à côté de son nom. Il pourra rejouer au tour suivant, si un bout de la chaîne lui convient.</li><li>Si tu peux poser, tu dois poser.</li>${O.cinqd ? '<li>Cinq doubles dans une main à la donne : on redonne.</li>' : ''}</ul>
     <h4>La fin d'une manche</h4><ul><li><b>« Domino ! »</b> : quelqu'un a tout posé, il gagne la manche.</li><li><b>Bloqué</b> : plus personne ne peut poser. ${eq ? 'L\'équipe' : 'Celui'} qui a le moins de points en main gagne. Égalité : personne ne marque.</li>${co ? '' : `<li>Le gagnant marque <b>les points restés chez ${eq ? 'les adversaires' : n === 2 ? 'l\'autre' : 'tous les autres'}</b> (chaque point noir vaut 1).${O.cinq ? ' On arrondit au plus près d\'un multiple de 5.' : ''}</li>`}</ul>
     ${O.cinq ? `<h4>Les Cinq</h4><p>Option choisie, venue d'Amérique (« Muggins ») : après avoir posé, additionne les deux bouts de la chaîne. Le total est <b>5, 10, 15 ou 20</b> ? Tu le marques tout de suite. Un double au bout compte en entier : le double 5 vaut 10. Le total est écrit en bas de la table.</p>` : ''}
     ${co ? '<h4>🐷 Le cochon</h4><ul><li>Chaque manche gagnée compte 1. Finir avec le <b>double 6</b> compte 2.</li><li>À <b>3</b>, on gagne la partie, et ceux qui n\'ont rien gagné sont <b>cochons</b>.</li><li>Tout le monde a gagné au moins une manche ? Il n\'y aura pas de cochon : la partie est nulle, on repart à zéro.</li></ul>' : ''}
