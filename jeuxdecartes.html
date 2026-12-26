@@ -2620,6 +2620,51 @@
     .cbshow .cards .card.st { box-shadow: 0 0 0 2px #ffb300; }
     .cbshow ul { margin: 2px 0 0 18px; padding: 0; font-size: 12.5px; line-height: 1.4; }
     .cbshow .su { width: 1em; height: 1em; vertical-align: -2px; }
+    /* ===================== BATAILLE ===================== */
+    #bataille { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --tw: 84px; --th: 121px; --cg: 104px; --cs: 50px; }
+    #bataille[hidden] { display: none; }
+    #ba-info { display: flex; align-items: center; gap: 8px; height: 34px; flex-shrink: 0; padding: 0 8px; background: rgba(0,0,0,0.2); }
+    #ba-barre { flex: 1; display: flex; height: 22px; border-radius: 11px; overflow: hidden; background: rgba(0,0,0,0.3); }
+    #ba-barre i { font-style: normal; font-size: 12.5px; font-weight: 800; line-height: 22px; text-align: center; overflow: hidden; transition: width 0.3s; color: #222; }
+    .bac0 { background: #ffd54f; } .bac1 { background: #8fd3ff; } .bac2 { background: #ffab91; } .bac3 { background: #c5e1a5; }
+    #ba-tab { flex: 1; min-height: 0; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 8px 6px; }
+    .bacase { box-sizing: border-box; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 4px 6px; height: 50px; width: 100%; text-align: center; font-size: 13px; line-height: 1.4; overflow: hidden; border-bottom: 4px solid transparent; }
+    .bacase.k1 { border-color: #8fd3ff; } .bacase.k2 { border-color: #ffab91; } .bacase.k3 { border-color: #c5e1a5; }
+    .bacase b.n { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .bacase.out { opacity: 0.45; }
+    .baslot { position: relative; width: 100%; height: var(--th); }
+    .baslot .card { position: absolute; top: 0; width: var(--tw); height: var(--th); --w: var(--tw); }
+    .baslot .bavide { position: absolute; top: 0; left: 50%; margin-left: calc(var(--tw) / -2); width: var(--tw); height: var(--th); border: 2px dashed rgba(255,255,255,0.18); border-radius: 7px; box-sizing: border-box; }
+    .baslot.neuf .card.nv { animation: baPose 0.22s ease-out; } @keyframes baPose { from { transform: translateY(-14px) scaleX(0.2); opacity: 0.3; } }
+    .baslot.fini .card { filter: brightness(0.72); } .baslot.fini.win .card { filter: none; } .baslot.fini.win .card.vue { box-shadow: 0 0 0 4px #ffd54f, 0 4px 12px rgba(0,0,0,0.5); }
+    .baslot.bagarre .card.vue { box-shadow: 0 0 0 4px #ff7043, 0 4px 12px rgba(0,0,0,0.5); }
+    #ba-cri { height: 40px; display: flex; align-items: center; justify-content: center; font-weight: 800; text-align: center; font-size: 14px; line-height: 1.2; white-space: nowrap; }
+    #ba-cri.boum { font-size: 24px; color: #ffcc80; text-shadow: 0 2px 4px rgba(0,0,0,0.5); animation: baBoum 0.35s ease-out; } @keyframes baBoum { from { transform: scale(0.4); } 70% { transform: scale(1.15); } }
+    #ba-tab.duo .bacase { max-width: 230px; } #ba-tab.duo .baslot { max-width: 330px; }
+    #ba-tab.tri, #ba-tab.croix { --tw: var(--cs); --th: calc(var(--cs) * 1.44); grid-template-columns: var(--cg) minmax(0, 1fr) var(--cg); }
+    .tri .z1 { grid-area: 1 / 1; } .tri .z2 { grid-area: 1 / 3; } .tri #ba-cri { grid-area: 2 / 1 / 3 / 4; } .tri .z0 { grid-area: 3 / 1 / 4 / 4; max-width: 200px; }
+    .baz { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+    .croix .z2 { grid-area: 1 / 1 / 2 / 4; } .croix .z2 .bacase { width: 170px; } .croix .z2 .baslot { max-width: 150px; }
+    .croix .z1 { grid-area: 2 / 1 / 4 / 2; align-self: center; } .croix .z3 { grid-area: 2 / 3 / 4 / 4; align-self: center; }
+    .croix #ba-cri { grid-area: 2 / 2; } .croix #ba-cri.boum { font-size: 17px; } .croix .z0 { grid-area: 3 / 2; max-width: 150px; }
+    #ba-bas { flex-shrink: 0; }
+    #ba-msg { text-align: center; font-size: 15px; line-height: 1.3; padding: 2px 12px; height: 4.1em; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+    #ba-acts { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 2px 8px; height: 50px; }
+    #ba-acts .act { padding: 11px 14px; font-size: 15px; white-space: nowrap; min-width: 122px; } #ba-acts .act.go { background: #ffd54f; color: #222; min-width: 172px; font-weight: 800; } #ba-acts .act:disabled { opacity: 0.4; }
+    #ba-moi { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 4px calc(14px + env(safe-area-inset-bottom)); }
+    #ba-paq { position: relative; width: 62px; height: 89px; } #ba-paq .card { position: absolute; width: 62px; height: 89px; --w: 62px; } #ba-paq .bavide2 { width: 100%; height: 100%; border: 2px dashed rgba(255,255,255,0.18); border-radius: 7px; box-sizing: border-box; }
+    #ba-paq .cnt { position: absolute; right: -16px; top: -8px; background: #ffd54f; color: #222; border-radius: 12px; padding: 1px 8px; font-size: 14px; font-weight: 800; }
+    .balog { padding: 5px 0; border-bottom: 1px solid #e3e3e3; font-size: 14px; } .balog .r { color: #c62828; } .balog small { color: #666; }
+    @media (min-width: 390px) and (min-height: 760px) { #bataille { --cs: 58px; --cg: 112px; } #ba-tab.duo { --tw: 104px; --th: 150px; } }
+    @media (max-height: 700px) { #ba-tab.duo { --tw: 76px; --th: 109px; } #ba-tab { gap: 6px; } }
+    @media (max-height: 660px) { #ba-tab.duo { --tw: 66px; --th: 95px; } #ba-tab { gap: 5px; padding: 5px 6px; } #ba-paq, #ba-paq .card { width: 46px; height: 66px; --w: 46px; } #ba-moi { gap: 6px; padding: 4px 4px 8px; } .bacase { height: 47px; padding: 2px 5px; } }
+    @media (max-height: 600px) { #bataille { --cs: 42px; --cg: 94px; } #ba-tab.duo { --tw: 60px; --th: 86px; } #ba-paq, #ba-paq .card { width: 36px; height: 52px; --w: 36px; } #ba-cri { height: 30px; } #ba-msg { font-size: 14px; height: 3.9em; } #ba-acts { height: 44px; } .baz { gap: 4px; } }
+    @media (min-width: 700px) and (min-height: 700px) { #bataille { --cs: 84px; --cg: 200px; } #ba-tab.duo { --tw: 118px; --th: 170px; } #ba-msg { font-size: 17px; } }
+    /* téléphone couché : la table à gauche, ton paquet à droite */
+    @media (min-width: 560px) and (max-height: 500px) {
+        #bataille { display: grid; grid-template-columns: 1fr 42%; grid-template-rows: auto auto minmax(0, 1fr); --cs: 38px; --cg: 108px; } #bataille[hidden] { display: none; }
+        #bataille header, #ba-info { grid-column: 1 / 3; } #ba-tab { padding: 2px 6px; gap: 3px; } #ba-tab.duo { --tw: 56px; --th: 81px; } #ba-bas { align-self: center; } #ba-paq, #ba-paq .card { width: 46px; height: 66px; --w: 46px; }
+        #ba-cri { height: 26px; } #ba-cri.boum { font-size: 18px; } .bacase { height: 44px; font-size: 12px; } .baz { gap: 4px; } #ba-msg { height: 5.3em; } #ba-acts { padding: 2px 4px; } #ba-acts .act { font-size: 13.5px; padding: 10px 5px; min-width: 98px; } #ba-acts .act.go { min-width: 116px; }
+    }
     /* ===================== DURAK ===================== */
     #durak { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --dw: 50px; --dh: 72px; }
     #durak[hidden] { display: none; }
@@ -3250,6 +3295,10 @@
     #vp-hyp .vpc > div { position: relative; } #vp-hyp .vpc .non svg { opacity: .3; } #vp-hyp .vpc .non::after { content: '✗'; position: absolute; inset: 0; display: grid; place-items: center; color: #c62828; font-size: 44px; font-weight: 900; } #vp-hyp .vpd { margin-top: 5px; font-size: 13px; line-height: 1.300; }
     .vphist { font-size: 13.500px; border-bottom: 1px solid #e2dcc9; padding: 5px 0; line-height: 1.350; } .vphist .n { color: #888; font-size: 11.500px; } .vpres { display: flex; justify-content: center; gap: 8px; margin: 8px 0; } .vpres svg { width: 82px; display: block; }
     #overlay2 .tirc.img .vptir { width: 60px; height: 34px; display: flex; gap: 3px; align-items: center; justify-content: center; } #overlay2 .tirc.img .vptir svg { width: 27px; height: 27px; }
+    .vphist .vpck { float: left; width: 26px; height: 26px; margin: 0 8px 2px 0; padding: 0; border: 2px solid #8a836f; border-radius: 6px; background: #fff; color: #0b5d2b; font-size: 16px; line-height: 20px; font-weight: 800; }
+    .vphist { padding: 6px; border-radius: 6px; } .vphist.vu { background: #dddad0; color: #6d6858; } .vphist.vu .vpck { background: #eeebe0; } .vphist.vu .vpl3 span, .vphist.vu .vprien { opacity: 0.7; }
+    .vpaide { text-align: center; padding: 6px 0; } .vpaide button { border: 2px solid #0b5d2b; border-radius: 10px; background: #fff; color: #0b5d2b; font-weight: 700; font-size: 14px; padding: 7px 14px; } .vpaide button.on { background: #0b5d2b; color: #fff; }
+    @media (max-width: 345px) { #vp-acts { gap: 4px; padding-left: 4px; padding-right: 4px; } #vp-acts button { padding: 4px 6px; font-size: 13px; min-width: 0; } #vp-acts button small { font-size: 10px; } }
     /* ===================== LES PETITS CHEVAUX ===================== */
     #chevaux { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; } #chevaux[hidden] { display: none; }
     #cv-joueurs { display: flex; gap: 4px; padding: 5px 6px; justify-content: center; flex-shrink: 0; }
@@ -4319,6 +4368,21 @@
     <span id="cb-me" class="pname t0"></span>
     <div id="cb-hand"></div>
 </div>
+<div id="bataille" hidden>
+    <header>
+        <button class="top-btn" id="ba-menu" title="Menu : derniers tours, statistiques, écran de départ">☰</button>
+        <span class="title">Bataille</span>
+        <div id="ba-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="ba-rules" title="Règles">?</button>
+    </header>
+    <div id="ba-info"></div>
+    <div id="ba-tab"></div>
+    <div id="ba-bas">
+        <div id="ba-msg"></div>
+        <div id="ba-acts"></div>
+        <div id="ba-moi"><span id="ba-me" class="pname t0"></span><div id="ba-paq"></div></div>
+    </div>
+</div>
 <div id="durak" hidden>
     <header>
         <button class="top-btn" id="dr-menu" title="Menu : statistiques, écran de départ">☰</button>
@@ -4751,7 +4815,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.57';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.59';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -6389,15 +6453,29 @@ function defenseEstimate(hand, c) {
     return c.type === 'suit' ? pts : Math.round(pts * totalFor(c.type) / 162);
 }
 
+// La chance que ce contrat adverse chute, d'après la main de p et les enchères entendues (rien d'autre).
+// Les nombres viennent de 28 000 donnes jouées par l'ordinateur : on a noté à chaque enchère ce que voyait le défenseur, et si le contrat a chuté.
+// Le plus parlant : le partenaire du preneur a-t-il annoncé quelque chose ? Si oui, il a du jeu, et le contrat passe presque toujours.
+function chanceChute(p, c, bids) {
+    const hand = G.hands[p], of = s => hand.filter(x => x.s === s), has = (L, r) => L.some(x => x.r === r), su = c.type === 'suit', at = su ? of(c.suit) : [], [r1, r2] = c.type === 'TA' ? ['V', '9'] : ['A', '10'];
+    const cotes = SUITS.filter(s => !su || s !== c.suit).map(of), maitres = cotes.filter(L => has(L, r1)).length, deux = cotes.filter(L => has(L, r1) && has(L, r2)).length;
+    const annonce = q => bids.some(b => b.kind === 'bid' && b.by === q) ? 1 : 0, n = bids.filter(b => b.kind === 'bid').length;
+    const def = defenseEstimate(hand, c), sout = annonce(partner(c.by)), ann = G.rules.annonces && G.rules.annoncesContrat ? findAnnonces(hand, c.type, c.suit).reduce((t, a) => t + a.value, 0) : 0;
+    const z = su ? -0.18 - 0.022 * c.value + 0.1 * def - 1.49 * has(at, 'V') - 0.557 * has(at, '9') - 0.692 * maitres - 0.591 * deux + 0.312 * cotes.filter(L => !L.length).length - 0.834 * sout + 0.033 * ann - 0.561 * n
+        : c.type === 'SA' ? 0.22 - 0.001 * c.value + 0.039 * def - 0.197 * maitres - 2.368 * sout + 0.012 * ann - 0.937 * n + 0.134 * annonce(partner(p))
+            : 0.12 - 0.002 * c.value + 0.023 * def + 0.221 * deux - 3.452 * sout + 0.021 * ann - 0.81 * n + 0.116 * annonce(partner(p));
+    return 1 / (1 + Math.exp(-z));
+}
+
 // Décision de l'ordinateur pendant les enchères : passer, annoncer ou coincher
 function aiCoincheAction(p, cur, bids) {
     const hand = G.hands[p];
     // Coincher un contrat adverse qui semble trop haut
     if (cur && !cur.capot && team(cur.by) !== team(p)) {
-        let def = defenseEstimate(hand, cur) + 20;                       // + aide du partenaire
-        if (G.rules.annonces && G.rules.annoncesContrat) def += Math.round(0.8 * findAnnonces(hand, cur.type, cur.suit).reduce((t, a) => t + a.value, 0));
-        const margin = (TEST && TEST.coincheMargin !== undefined) ? TEST.coincheMargin : 20;   // prudence
-        if (def >= totalFor(cur.type) - cur.value + margin) return { kind: 'coinche' };
+        const seuil = TEST && TEST.coincheSeuil ? TEST.coincheSeuil[p] : { prudent: 0.6, hardi: 0.4 }[G.rules.coincheur] || 0.5;
+        if (chanceChute(p, cur, bids) >= seuil) return { kind: 'coinche' };
+        // un joueur humain peut annoncer beaucoup trop haut, ce que l'ordinateur ne fait pas : là, une très bonne défense suffit
+        if (isHuman(cur.by) && !bids.some(b => b.kind === 'bid' && b.by === partner(cur.by))) { const def = defenseEstimate(hand, cur); if (def >= 45 && def >= totalFor(cur.type) - cur.value + 20) return { kind: 'coinche' }; }
     }
     const lastPartner = [...bids].reverse().find(b => b.kind === 'bid' && b.by === partner(p));
     const oppBid = bids.some(b => b.kind === 'bid' && team(b.by) !== team(p));
@@ -7758,7 +7836,7 @@ const BELOTE_JEU = {
 // Les réglages de l'écran de départ : les règles (valeurs SA/TA à la coinche, annonces) sont communes aux deux jeux ; le but de la partie, propre à chacun
 const BELOTE_REGLES = () => Object.assign({}, DEFAULT_RULES, OPT.rules || {});
 const BELOTE_BUTS = () => Object.assign({ classique: 1000, coinche: 1500 }, OPT.goals || {});
-const regleChoisie = o => ({ saTa: o.saTa, annonces: o.annonces, annoncesContrat: o.annoncesContrat });
+const regleChoisie = o => ({ saTa: o.saTa, annonces: o.annonces, annoncesContrat: o.annoncesContrat, coincheur: o.coincheur });
 function beloteReglages(id) {
     const but = 'but_' + id;
     return {
@@ -7767,6 +7845,9 @@ function beloteReglages(id) {
                 { titre: 'Coinche : valeurs Sans atout / Tout atout', cle: 'saTa', choix: [['officiel', 'Officielle'], ['mixte', 'SA off. · TA 258'], ['belote', 'Valeurs belote']],
                   defaut: 'officiel', lire: () => BELOTE_REGLES().saTa },
               ], texte: o => sataHTML(o.saTa) },
+            { visible: () => id === 'coinche', lignes: [
+                { titre: 'Les ordinateurs coinchent', cle: 'coincheur', choix: [['prudent', 'Rarement'], ['normal', 'Normalement'], ['hardi', 'Souvent']], defaut: 'normal', lire: () => BELOTE_REGLES().coincheur || 'normal' },
+              ], texte: o => ({ prudent: 'Seulement quand ils sont assez sûrs d\'eux.', hardi: 'Pour un oui ou pour un non : des parties animées, et ils se trompent plus souvent.' })[o.coincheur] || 'Quand le contrat a au moins une chance sur deux de chuter, d\'après leur main et les enchères.' },
             { html: () => `<div class="opt-block">
         <div class="seg-title">Joueurs <small style="font-weight:400;opacity:.8">(laisser vide = Nord, Est, Sud, Ouest)</small></div>
         <div class="names-grid">
@@ -35032,6 +35113,301 @@ declareJeu({
     test: T => cbStart({ target: T.target || 121 }),
 });
 // =====================================================================
+// LA BATAILLE : tout le monde retourne sa carte du dessus, la plus forte ramasse ; à égalité, « Bataille ! » : une carte cachée, une visible.
+// À 2, 3 ou 4, avec 32 ou 52 cartes. Aucun choix à faire : c'est le jeu du hasard, le premier jeu de cartes des petits.
+// Cartes : 'H14' = couleur + force (11 Valet, 12 Dame, 13 Roi, 14 As). Un paquet : la carte du dessus est la première du tableau.
+// =====================================================================
+const BA = { active: false, S: null, n: 2, O: { cartes: 32, cachees: 1, qui: 'egaux', manque: 'derniere', fin: 'tout' }, sel: null, auto: false, gen: 0, errs: [] };
+const baC = id => id[0], baV = id => +id.slice(1);
+const baL = v => ({ 11: 'V', 12: 'D', 13: 'R', 14: 'A' })[v] || String(v);
+const baName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, BA.n === 2 ? 'Ordi' : BA.n === 4 ? PLACES[p] : 'Ordi ' + p));
+const baArt = id => ({ 11: 'le Valet', 12: 'la Dame', 13: 'le Roi', 14: 'l\'As' })[baV(id)] || 'le ' + baV(id);
+const baPlur = v => ({ 11: 'Valets', 12: 'Dames', 13: 'Rois', 14: 'As' })[v] || String(v);
+const baDeck = c => ['H', 'S', 'D', 'C'].flatMap(s => Array.from({ length: c / 4 }, (_, i) => s + (14 - i)));
+const baMele = (A, rnd) => { for (let i = A.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [A[i], A[j]] = [A[j], A[i]]; } return A; };
+function baNouvelle(n, O, rnd = Math.random) {
+    const d = baMele(baDeck(O.cartes), rnd), k = Math.floor(d.length / n);
+    return { n, paq: Array.from({ length: n }, (_, p) => d.slice(p * k, p * k + k)), gagne: Array.from({ length: n }, () => []), reste: d.slice(n * k), table: Array.from({ length: n }, () => []),
+        ph: 'calme', part: [], cont: [], bat: 0, last: null, tour: 0, batailles: 0, record: 0, gros: 0, log: [], over: false, w: -1 };
+}
+const baNb = (S, p) => S.paq[p].length + S.gagne[p].length;                             // toutes les cartes d'un joueur
+const baVue = (S, p) => { const T = S.table[p].filter(x => !x.c); return T.length ? T[T.length - 1].id : null; };      // sa dernière carte visible
+const baEnjeu = S => S.table.reduce((t, L) => t + L.length, 0);
+// Un pas : un nouveau tour, ou la suite d'une bataille. Rend ce qui s'est passé.
+function baPas(S, O, rnd = Math.random) {
+    if (S.over) return null;
+    const avant = S.paq.map((_, p) => baNb(S, p)), r = { sortis: [] };
+    let P, pose = false;
+    if (S.ph === 'calme') {
+        S.table = S.paq.map(() => []); S.tour++; S.bat = 0; S.last = null;
+        P = S.paq.map((_, p) => p).filter(p => S.paq[p].length);
+        P.forEach(p => S.table[p].push({ id: S.paq[p].shift() })); pose = true;
+    } else {
+        P = []; S.bat++;
+        for (const p of O.qui === 'tous' ? S.part : S.cont) {
+            const L = S.paq[p];
+            if (O.manque === 'perd' && L.length <= O.cachees) { while (L.length) S.table[p].push({ id: L.shift(), c: true }); continue; }      // pas assez de cartes : il perd la bataille
+            if (!L.length) { if (S.cont.includes(p)) P.push(p); continue; }                 // sa dernière carte retournée sert encore
+            for (let k = Math.min(O.cachees, L.length - 1); k > 0; k--) S.table[p].push({ id: L.shift(), c: true });
+            S.table[p].push({ id: L.shift() }); P.push(p); pose = true;
+        }
+    }
+    const enjeu = baEnjeu(S), T = S.table.flat().map(x => x.id);
+    r.n = enjeu; r.bat = S.bat;
+    if (!P.length || !pose) {                                                              // plus personne ne peut départager
+        r.partage = S.cont.slice(); S.ph = 'calme'; S.last = { w: -1, n: enjeu };
+        if (O.fin === 'tout' && !S.paq.some(L => L.length)) { S.over = true; S.w = -1; r.nul = true; return r; }
+        baMele(T, rnd).forEach((id, i) => (O.fin === 'tout' ? S.paq : S.gagne)[S.cont[i % S.cont.length]].push(id));
+    } else {
+        const m = Math.max(...P.map(p => baV(baVue(S, p)))), H = P.filter(p => baV(baVue(S, p)) === m);
+        if (H.length > 1) {
+            if (!S.bat) S.batailles++;
+            S.ph = 'bataille'; S.cont = H; S.part = P; r.egaux = H; r.v = m; S.record = Math.max(S.record, S.bat + 1);
+            return r;
+        }
+        r.w = H[0]; S.ph = 'calme'; S.last = { w: r.w, n: enjeu }; S.gros = Math.max(S.gros, enjeu);
+        (O.fin === 'tout' ? S.paq : S.gagne)[r.w].push(...baMele(T, rnd));                   // mêlées : sinon une partie pourrait tourner en rond sans fin
+    }
+    S.log.push({ t: S.tour, v: S.table.map((_, p) => baVue(S, p)), w: S.last.w, n: enjeu, b: S.bat }); if (S.log.length > 40) S.log.shift();
+    if (O.fin === 'tout') {
+        r.sortis = S.paq.map((L, p) => p).filter(p => !S.paq[p].length && (avant[p] || S.table[p].length));
+        const V = S.paq.map((_, p) => p).filter(p => S.paq[p].length);
+        if (V.length === 1) { S.over = true; S.w = V[0]; }
+    } else if (S.paq.some(L => !L.length)) {                                               // partie courte : le premier paquet vide arrête tout
+        const N = S.paq.map((_, p) => baNb(S, p)), mx = Math.max(...N), G = N.map((x, p) => (x === mx ? p : -1)).filter(p => p >= 0);
+        S.over = true; S.w = G.length === 1 ? G[0] : -1;
+    }
+    return r;
+}
+// --- Affichage ---
+const baHumain = () => !(TEST && TEST.baBots);
+const baCourt = id => `<span class="${RED[baC(id)] ? 'r' : ''}">${baL(baV(id))}${SYM[baC(id)]}</span>`;
+const baCartes = n => `${n} carte${n > 1 ? 's' : ''}`;
+function baCardEl(x, cls = '') {
+    const d = document.createElement('div');
+    if (!x || x.c) { d.className = 'card back ' + cls; return d; }
+    const s = baC(x.id), l = baL(baV(x.id));
+    d.className = `card ${RED[s] ? 'red' : ''} vue ${cls}`; d.innerHTML = `<div class="rk">${l}<span>${SUI(s)}</span></div><div class="mid">${SUI(s)}</div>`;
+    return d;
+}
+function baSlot(p, neuf) {                                                                 // les cartes posées par un joueur, l'une sur l'autre
+    const S = BA.S, L = S.table[p], d = document.createElement('div'), win = S.last && (S.last.w === p || (S.last.w < 0 && S.cont.includes(p)));
+    d.className = 'baslot' + (neuf ? ' neuf' : '') + (S.last ? ' fini' + (win ? ' win' : '') : S.ph === 'bataille' ? (S.cont.includes(p) ? ' bagarre' : ' fini') : '');
+    if (!L.length) d.innerHTML = '<div class="bavide"></div>';
+    L.forEach((x, i) => { const c = baCardEl(x, i >= (neuf ? neuf[p] : 0) ? 'nv' : ''); d.appendChild(c); });
+    return d;
+}
+function baPlacer() {                                                                      // en éventail, serré autant qu'il faut
+    document.querySelectorAll('#ba-tab .baslot').forEach(d => {
+        const C = [...d.querySelectorAll('.card')], W = d.clientWidth, w = C.length ? C[0].offsetWidth : 0, k = C.length - 1, e = k ? Math.min(w * 0.45, (W - w) / k) : 0;
+        C.forEach((c, i) => { c.style.left = (W - w - e * k) / 2 + i * e + 'px'; });
+    });
+}
+function baRender(neuf) {
+    const S = BA.S, O = BA.O;
+    if (!BA.active || !S) return;
+    $('ba-stats').innerHTML = `<span class="chip">tour <b>${S.tour}</b></span><span class="chip">⚔️ <b>${S.batailles}</b></span>`;
+    const tot = O.cartes - S.reste.length, N = S.paq.map((_, p) => baNb(S, p) + (S.ph === 'bataille' ? S.table[p].length : 0));      // en pleine bataille, l'enjeu n'est encore à personne d'autre
+    const od = S.n === 2 ? [0, 1] : S.n === 3 ? [1, 0, 2] : [1, 2, 0, 3];
+    $('ba-info').innerHTML = `<div id="ba-barre">${od.map(p => `<i class="bac${p}" style="width:${100 * N[p] / tot}%" title="${baName(p)}">${N[p] / tot > 0.07 ? N[p] : ''}</i>`).join('')}</div>${infoBtn('ba-i')}`;
+    const T = $('ba-tab');
+    T.className = S.n === 2 ? 'duo' : S.n === 3 ? 'tri' : 'croix';
+    T.innerHTML = '';
+    const zone = p => {
+        const z = document.createElement('div'); z.className = 'baz z' + p;
+        if (p) z.innerHTML = `<div class="bacase k${p}${N[p] ? '' : ' out'}"><b class="n">${baName(p)}</b>${N[p] ? (O.fin === 'court' ? `<b>${S.paq[p].length}</b> + ${S.gagne[p].length} gagnées`.replace(/ (0|1) gagnées/, ' $1 gagnée') : `<b>${baNb(S, p)}</b> carte${baNb(S, p) > 1 ? 's' : ''}`) : 'éliminé'}</div>`;
+        z.appendChild(baSlot(p, neuf)); return z;
+    };
+    for (let p = 1; p < S.n; p++) T.appendChild(zone(p));
+    const cri = document.createElement('div'); cri.id = 'ba-cri';
+    if (S.ph === 'bataille') { cri.className = 'boum'; cri.textContent = S.bat ? (S.n === 4 ? '⚔️ Encore !' : '⚔️ Encore bataille !') : '⚔️ Bataille !'; }
+    else if (S.last && S.last.w >= 0) cri.innerHTML = `${S.last.w ? '🔼' : '🔽'} ${baCartes(S.last.n)}`;
+    if (S.last && S.last.w > 0 && S.n > 2) cri.innerHTML = `${S.n === 4 && S.last.w === 2 ? '🔼' : S.last.w === 1 ? '◀️' : '▶️'} ${baCartes(S.last.n)}`;
+    T.appendChild(cri); T.appendChild(zone(0));
+    baPlacer();
+    const A = $('ba-acts'), dehors = !S.over && !baNb(S, 0) && !(S.ph === 'bataille' && S.table[0].length);
+    A.innerHTML = S.over ? '' : `${dehors ? '<button class="act go" data-ba="fin">⏭ Voir la fin</button>' : `<button class="act go" data-ba="joue"${BA.auto ? ' disabled' : ''}>${S.ph === 'bataille' ? '⚔️ Se battre' : 'Retourner'}</button>`}<button class="act" data-ba="auto">${BA.auto ? '⏸ Arrêter' : '▶ Tout seul'}</button>`;
+    $('ba-me').innerHTML = `${baName(0)} · ${O.fin === 'court' ? `<b>${S.paq[0].length}</b> à jouer, <b>${S.gagne[0].length}</b> gagnée${S.gagne[0].length > 1 ? 's' : ''}` : N[0] ? `<b>${baNb(S, 0)}</b> carte${baNb(S, 0) > 1 ? 's' : ''}` : 'éliminé'}`;
+    const Q = $('ba-paq'), k = S.paq[0].length;
+    Q.innerHTML = k ? '' : '<div class="bavide2"></div>';
+    for (let i = Math.min(4, Math.ceil(k / 8)) - 1; i >= 0; i--) { const c = baCardEl(null); c.style.top = -2 * (Math.min(4, Math.ceil(k / 8)) - 1 - i) + 'px'; c.style.left = c.style.top; Q.appendChild(c); }
+    if (k) Q.insertAdjacentHTML('beforeend', `<div class="cnt">${k}</div>`);
+}
+function baMsg(h) { $('ba-msg').innerHTML = `<div>${h}</div>`; }
+const baListe = L => { const N = L.map(p => (p ? baName(p) : 'toi')); return N.length < 2 ? N.join('') : N.slice(0, -1).join(', ') + ' et ' + N[N.length - 1]; };
+function baDire(r) {
+    const S = BA.S, O = BA.O, C = ['Zéro', 'Un', 'Deux', 'Trois', 'Quatre'];
+    if (r.egaux) return `<b>${S.bat ? 'Encore bataille' : 'Bataille'} !</b> ${C[r.egaux.length]} ${baPlur(r.v)} : ${baListe(r.egaux)}.<br><small>${O.qui === 'tous' && S.part.length > r.egaux.length ? 'Tout le monde s\'y met : ' : ''}${O.cachees ? baCartes(O.cachees) + ' cachée' + (O.cachees > 1 ? 's' : '') + ', puis une visible' : 'une carte visible'}. ${r.n} cartes en jeu.</small>`;
+    let m;
+    if (r.nul) m = `<b>Plus personne n'a de carte</b> pour finir la bataille : égalité !`;
+    else if (r.partage) m = `<b>Plus de carte pour départager</b> : ${baListe(r.partage)}${r.partage.includes(0) ? ', vous partagez' : ' se partagent'} les ${r.n} cartes.`;
+    else {
+        const c = baVue(S, r.w), q = S.paq.map((_, p) => p).filter(p => p !== r.w && baVue(S, p));
+        m = `<b>${r.w ? baName(r.w) + ' ramasse' : 'Tu ramasses'} ${baCartes(r.n)}</b>${r.bat ? ' et gagne' + (r.w ? '' : 's') + ' la bataille' : ''} : ${baArt(c)}${q.length === 1 && baV(baVue(S, q[0])) < baV(c) ? ` bat ${baArt(baVue(S, q[0]))}` : ''}.`;
+    }
+    const s = r.sortis.filter(p => !S.over);
+    if (s.length) m += `<br><small>${s.includes(0) ? 'Tu n\'as plus de carte' : baListe(s) + ' n\'' + (s.length > 1 ? 'ont' : 'a') + ' plus de carte'} : éliminé !</small>`;
+    return m;
+}
+const baVit = () => ({ 'très lente': 2200, lente: 1500, normale: 950, rapide: 380 })[OPT.speed] || 950;
+function baSuite() {                                                                       // le tour suivant se joue tout seul
+    const g = BA.gen;
+    if (BA.auto && BA.S && !BA.S.over) setTimeout(() => { if (!HALTED && BA.active && BA.auto && g === BA.gen && !BA.S.over) baJoue(); }, ms(baVit() * (BA.S.ph === 'bataille' ? 1.7 : 1)));
+}
+function baJoue() {
+    const S = BA.S;
+    if (!BA.active || !S || S.over) return;
+    BA.gen++;
+    const neuf = S.ph === 'calme' ? S.paq.map(() => 0) : S.table.map(L => L.length), r = baPas(S, BA.O, BA.rnd || Math.random);
+    hook('onBaPas', r, BA);
+    baSave(); baRender(neuf); baMsg(baDire(r));
+    if (S.over) { const g = BA.gen; setTimeout(() => { if (!HALTED && g === BA.gen) baTermine(); }, ms(1800)); return; }
+    baSuite();
+}
+function baVersFin() {
+    const S = BA.S; BA.gen++; BA.auto = false;
+    for (let k = 0; !S.over && k < 1e6; k++) baPas(S, BA.O, BA.rnd || Math.random);
+    baSave(); baRender(); baMsg('Voilà la fin de la partie.'); baTermine();
+}
+
+// --- Fin de la partie ---
+function baTermine() {
+    const S = BA.S;
+    BA.auto = false;
+    if (!S.fini) { S.fini = true; if (baHumain()) baStat(s => { s.manches++; if (S.w === 0) s.gagnees++; if (S.w < 0) s.nulles++; s.batailles += S.batailles; s.long = Math.max(s.long, S.tour); }); baSave(); baRender(); }
+    hook('onBaPartie', S, BA);
+    if (!baHumain()) { setTimeout(() => { if (!(TEST.stop && TEST.stop())) baPartie(); }, 0); return; }
+    const N = S.paq.map((_, p) => ({ p, k: baNb(S, p) })).sort((a, b) => b.k - a.k), g = BA.gen;
+    modal(`<div class="endgame"><div class="trophy">${S.w === 0 ? '🏆' : S.w < 0 ? '🤝' : '🃏'}</div><h3>${S.w === 0 ? 'Tu gagnes la partie !' : S.w < 0 ? 'Égalité !' : baName(S.w) + ' gagne la partie'}</h3>
+        <table class="sheet"><tr><th></th><th>Cartes</th></tr>${N.map(x => `<tr><td style="text-align:left">${x.p === S.w ? '🏆 ' : ''}${baName(x.p)}</td><td><b>${x.k}</b></td></tr>`).join('')}</table>
+        <p style="font-size:14px;margin:8px 0 0">${S.tour} tour${S.tour > 1 ? 's' : ''}, ${S.batailles} bataille${S.batailles > 1 ? 's' : ''}${S.record > 1 ? `, dont une à ${S.record} reprises` : ''}.${S.gros > S.n ? ` Le plus gros tas ramassé : ${S.gros} cartes.` : ''}</p></div>`,
+    [{ label: 'Nouvelle partie', value: 'new' }, { label: 'Les derniers tours', sec: true, action: baTours }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (g !== BA.gen) return;
+        if (v === 'new') baPartie(); else { baSave(); location.reload(); }
+    });
+}
+function baTours() {
+    const L = BA.S.log.slice().reverse();
+    modal('<h3>Les derniers tours</h3>' + (L.length ? L.map(t => `<div class="balog"><b>${t.t}.</b> ${t.v.map((id, p) => (id ? `${p === t.w ? '<b>' : ''}${baName(p)} ${baCourt(id)}${p === t.w ? '</b>' : ''}` : '')).filter(Boolean).join(', ')} <small>→ ${t.w < 0 ? 'partage' : baName(t.w)}, ${baCartes(t.n)}${t.b ? ' ⚔️'.repeat(Math.min(t.b, 5)) : ''}</small></div>`).join('') : '<p>Aucun tour joué pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 3);
+}
+function baInfo() {
+    const S = BA.S, O = BA.O;
+    infoPage('Bataille', [
+        { h: 'La force des cartes', html: `<p style="font-size:17px"><b>${baDeck(O.cartes).slice(0, O.cartes / 4).map(id => baL(baV(id))).join(' › ')}</b></p><p>De la plus forte à la plus faible. La couleur ne compte pas.</p>` },
+        { h: 'Les cartes de chacun', html: S.paq.map((_, p) => infoRow(baName(p), [{ h: baNb(S, p) }], O.fin === 'court' ? `${S.paq[p].length} à jouer, ${S.gagne[p].length} gagnée${S.gagne[p].length > 1 ? 's' : ''}` : '')).join('') + (S.reste.length ? `<p>${baCartes(S.reste.length)} de côté, pour que chacun en ait autant.</p>` : '') },
+        { h: 'Quand il y a bataille', html: `<p>${baBatTxt()}</p>` },
+    ]);
+}
+const baBatTxt = () => { const O = BA.O; return `${BA.n === 2 ? 'Chacun pose' : O.qui === 'tous' ? 'Tout le monde pose' : 'Ceux qui sont à égalité en tête posent'} ${O.cachees ? `${O.cachees === 1 ? 'une carte cachée' : O.cachees + ' cartes cachées'}, puis une carte visible` : 'une nouvelle carte visible'} : la plus forte ramasse <b>tout</b>, même les cartes des autres. Encore égalité ? On recommence !`; };
+
+// --- Démarrage, enregistrement ---
+function baPartie() {
+    BA.gen++; BA.auto = !baHumain();
+    BA.rnd = TEST && TEST.seed !== undefined ? solRng(TEST.seed * 1000 + (BA.k = (BA.k || 0) + 1)) : null;
+    BA.S = baNouvelle(BA.n, BA.O, BA.rnd || Math.random);
+    baSave(); baRender(); baMsg(`${baCartes(BA.S.paq[0].length)} chacun, faces cachées. <b>Retourne ta première carte !</b>`); baSuite();
+}
+const baReg = o => ({ cartes: +o.cartes === 52 ? 52 : 32, cachees: [0, 1, 3].includes(+o.cachees) && o.cachees !== undefined ? +o.cachees : 1, qui: o.qui === 'tous' ? 'tous' : 'egaux', manque: o.manque === 'perd' ? 'perd' : 'derniere', fin: o.fin === 'court' ? 'court' : 'tout' });
+function baStart(o) {
+    BA.active = true; BA.gen++; BA.auto = false;
+    $('bataille').hidden = false;
+    const s = o.resume ? loadJSON('bataille_game', null) : null;
+    if (s && s.S) {
+        Object.assign(BA, s, { rnd: null });
+        baRender();
+        if (BA.S.over) { baTermine(); return; }
+        baMsg(BA.S.ph === 'bataille' ? 'Partie reprise, en pleine <b>bataille</b> !' : 'Partie reprise. <b>Retourne une carte !</b>');
+        return;
+    }
+    BA.n = [2, 3, 4].includes(+o.n) ? +o.n : 2; BA.O = baReg(o);
+    baPartie();
+}
+function baSave() { if (TEST && !TEST.baSave) return; const { S, n, O } = BA; saveJSON('bataille_game', { S, n, O }); }
+const baStats = () => Object.assign({ manches: 0, gagnees: 0, nulles: 0, batailles: 0, long: 0 }, loadJSON('bataille_stats', {}));
+function baStat(f) { const s = baStats(); f(s); if (!TEST || TEST.baSave) saveJSON('bataille_stats', s); }
+function baArret() { if (BA.auto) { BA.auto = false; BA.gen++; baRender(); } }
+
+async function baMenu() {
+    if (BA.S && !BA.S.over) baArret();
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="tours">📋 Les derniers tours<small>Qui a ramassé quoi</small></button>
+        <button data-v="stats">📊 Statistiques<small>Parties gagnées</small></button>
+        <button data-v="fin">⏭ Aller à la fin<small>Jouer le reste d'un coup</small></button>
+        <button data-v="newp">🃏 Nouvelle partie<small>On remélange tout</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`, [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'tours') baTours();
+    else if (v === 'stats') {
+        const s = baStats();
+        modal(`<h3>Statistiques de la Bataille</h3><table class="sheet"><tr><td>Parties jouées</td><td>${s.manches}</td></tr><tr><td>Gagnées</td><td>${s.gagnees}${s.manches ? ` (${Math.round(100 * s.gagnees / s.manches)} %)` : ''}</td></tr>${s.nulles ? `<tr><td>Égalités</td><td>${s.nulles}</td></tr>` : ''}<tr><td>Batailles vues</td><td>${s.batailles}</td></tr><tr><td>La plus longue partie</td><td>${s.long} tours</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'fin') { if (!BA.S.over) baVersFin(); }
+    else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie ?')) baPartie(); }
+    else if (v === 'home') { baSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function baRulesHTML() {
+    const n = BA.n, O = BA.O, k = Math.floor(O.cartes / n), re = O.cartes - k * n;
+    return `<h3>Règles : Bataille</h3>${originHTML('bataille')}
+    <h4>En bref</h4><p>${O.fin === 'tout' ? 'Le but : <b>gagner toutes les cartes</b>.' : 'Le but : avoir le plus de cartes quand on a joué son paquet une fois.'} Il n'y a rien à choisir : tout se joue au hasard des paquets !</p>
+    <h4>Les cartes</h4><ul><li>${O.cartes} cartes, ${k} chacun, en paquet, sans les regarder.${re ? ` ${re === 1 ? 'La carte qui reste est mise' : `Les ${re} cartes qui restent sont mises`} de côté.` : ''}</li><li>De la plus forte à la plus faible : <b>As, Roi, Dame, Valet, 10, 9, 8, 7${O.cartes === 52 ? ', 6, 5, 4, 3, 2' : ''}</b>. La couleur ne compte pas.</li></ul>
+    <h4>Le jeu</h4><ul><li>Tout le monde retourne la carte du dessus de son paquet, en même temps. La plus forte ramasse tout${O.fin === 'tout' ? ', et le gagnant met ces cartes sous son paquet' : ' ; les cartes gagnées sont mises de côté, on ne les rejoue pas'}.</li>
+        <li><b>Bataille !</b> Quand les plus fortes cartes sont égales : ${baBatTxt()[0].toLowerCase() + baBatTxt().slice(1)}</li>
+        <li>${O.manque === 'derniere' ? `Pas assez de cartes pour la bataille ? On pose ce qu'on a et <b>la dernière est visible</b>. Si on n'a plus rien, sa dernière carte retournée sert encore.` : 'Option choisie : celui qui n\'a pas assez de cartes pour la bataille la perd.'}</li>
+        ${n > 2 ? '<li>Des cartes égales plus petites ne font pas bataille : la plus forte ramasse.</li>' : ''}
+        <li>Si plus personne ne peut départager une bataille, ${n === 2 && O.fin === 'tout' ? 'c\'est une égalité' : 'ceux qui sont à égalité se partagent les cartes'}.</li>
+        ${O.fin === 'tout' ? `<li>${n > 2 ? 'Celui qui n\'a plus de carte est éliminé. ' : ''}On gagne quand ${n > 2 ? 'on est le dernier à avoir des cartes' : 'l\'autre n\'a plus de carte'}.</li><li>Les cartes ramassées sont mises sous le paquet dans le désordre : sinon, certaines parties tourneraient en rond.</li>` : '<li>La partie s\'arrête dès qu\'un paquet est vide. Les cartes qui restent dans les paquets comptent aussi.</li>'}</ul>
+    <h4>Sur cet écran</h4><ul><li>« Retourner » joue ta carte ; « ▶ Tout seul » joue sans toi, à la vitesse choisie dans les réglages, et « ⏸ Arrêter » te rend la main.</li><li>La barre de couleur montre qui a le plus de cartes : la tienne est la jaune.</li><li>☰ : les derniers tours, ou « Aller à la fin » quand c'est trop long.</li></ul>`;
+}
+$('ba-acts').addEventListener('click', e => {
+    const b = e.target.closest('[data-ba]');
+    if (!b || !BA.S || BA.S.over) return;
+    if (b.dataset.ba === 'fin') baVersFin();
+    else if (b.dataset.ba === 'auto') { if (BA.auto) baArret(); else { BA.auto = true; baJoue(); } }
+    else if (!BA.auto) baJoue();
+});
+$('ba-info').addEventListener('click', () => { if (BA.S) baInfo(); });
+$('ba-rules').addEventListener('click', () => { if (BA.S && !BA.S.over) baArret(); showHelp(baRulesHTML()); });
+$('ba-menu').addEventListener('click', baMenu);
+window.addEventListener('resize', () => { if (BA.active && BA.S) baPlacer(); });
+document.addEventListener('visibilitychange', () => { if (BA.active && BA.S) baSave(); });
+// La Bataille : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, la reprendre, la tester
+declareJeu({
+    id: 'bataille',
+    pays: 'France',
+    nom: 'Bataille',
+    famille: 'attaque',
+    sous: '2 à 4, pour les petits',
+    desc: 'Le premier jeu de cartes des petits : on retourne sa carte, la plus forte ramasse. Deux cartes pareilles ? Bataille ! Rien à choisir, tout au hasard, et on ne sait jamais qui va gagner avant la fin.',
+    origine: 'Un jeu d\'enfants connu dans le monde entier : « War » aux États-Unis, « Tod und Leben » (la vie ou la mort) pour une variante allemande, « Pianitsa » (l\'ivrogne) en Russie. Personne n\'en a fixé la règle : à plus de deux, ou quand on manque de cartes, chaque famille a la sienne. Règles recoupées entre Pagat et plusieurs textes français ; les différences sont dans les réglages.',
+    actif: () => BA.active,
+    enregistrer: () => { if (BA.S) baSave(); },
+    partie: () => { const s = loadJSON('bataille_game', null); return s && s.S && !s.S.over ? s : null; },
+    reprise: s => `Reprendre la Bataille · tour ${s.S.tour} · tu as ${s.S.paq[0].length + s.S.gagne[0].length} cartes`,
+    enregistree: s => `Bataille enregistrée : tour ${s.S.tour}, tu as <b>${s.S.paq[0].length + s.S.gagne[0].length}</b> cartes.`,
+    reprendre: () => baStart({ resume: true }),
+    ordis: o => o.baN - 1,
+    places: o => (o.baN === 4 ? PLACES : null),
+    reglages: [{
+        lignes: [
+            { titre: 'Joueurs', cle: 'baN', choix: [[2, 'À 2'], [3, 'À 3'], [4, 'À 4']], defaut: 2 },
+            { titre: 'Le jeu', cle: 'baCartes', choix: [[32, '32 cartes'], [52, '52 cartes']], defaut: 32 },
+            { titre: 'La partie', cle: 'baFin', choix: [['tout', 'Jusqu\'au bout'], ['court', 'Courte : un seul passage']], defaut: 'tout' },
+            { titre: 'À la bataille, cartes cachées', cle: 'baCach', choix: [[1, '1 carte'], [0, 'Aucune'], [3, '3 cartes']], defaut: 1 },
+            { titre: 'Qui fait la bataille', cle: 'baQui', choix: [['egaux', 'Ceux à égalité'], ['tous', 'Tout le monde']], defaut: 'egaux', visible: o => o.baN > 2 },
+            { titre: 'Pas assez de cartes pour la bataille', cle: 'baManq', choix: [['derniere', 'La dernière sert'], ['perd', 'On perd']], defaut: 'derniere' },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `${o.baCartes === 52 ? 'As, Roi, Dame, Valet, 10… jusqu\'au 2' : 'As, Roi, Dame, Valet, 10, 9, 8, 7'}. ${o.baFin === 'court' ? 'Le plus de cartes gagne.' : 'Il faut gagner toutes les cartes.'}` + resultatsHTML(baStats(), 'partie'),
+    }],
+    lancer: o => baStart({ n: o.baN, cartes: o.baCartes, fin: o.baFin, cachees: o.baCach, qui: o.baQui, manque: o.baManq }),
+    regles: o => avecTemp(BA, { n: o.baN, O: baReg({ cartes: o.baCartes, fin: o.baFin, cachees: o.baCach, qui: o.baQui, manque: o.baManq }) }, baRulesHTML),
+    test: T => baStart(T),
+});
+// =====================================================================
 // DURAK (Russie) — le « Podkidnoy Durak » (l'idiot, avec ajout), règles de Pagat.
 // 36 cartes (de l'As au 6), 6 cartes chacun ; la carte retournée sous la pioche donne l'atout (« kozyr »).
 // Places : 0 Sud (toi), puis vers la gauche : à 2 : 1 Nord ; à 3 : 1 Ouest, 2 Est ; à 4 : 1 Ouest, 2 Nord, 3 Est.
@@ -42824,7 +43200,7 @@ function vpPlateau(dessus = '') {
 // les autres, dans l'ordre, disent non ou montrent UNE carte, en secret. Accuser quand on est sûr : une seule fois.
 // =====================================================================
 const VP = {
-    active: false, S: null, n: 4, moi: 0, niv: 2, carnet: 'auto', rester: false, notes: {}, partie: 0, busy: false, aiRunning: false, gen: 0, log: [], errs: [], sel: null, result: null,
+    active: false, S: null, n: 4, moi: 0, niv: 2, carnet: 'auto', rester: false, notes: {}, coche: {}, aide: false, partie: 0, busy: false, aiRunning: false, gen: 0, log: [], errs: [], sel: null, result: null,
 };
 const VP_QUI = VP_CARTES.filter(c => c.t === 'qui').map(c => c.id), VP_QUOI = VP_CARTES.filter(c => c.t === 'quoi').map(c => c.id), VP_OU = VP_CARTES.filter(c => c.t === 'ou').map(c => c.id);
 const vpNext = p => (p + 1) % VP.n;
@@ -42848,7 +43224,7 @@ function vpNewGame(seed, first = 0) {
         phase: 'lance', sol, hands, perso: [VP.moi, ...autres.slice(0, VP.n - 1)], pos: VP_DEPARTS.map(([x, y]) => vpK(x, y)), obj: Object.fromEntries(VP_QUOI.map((q, i) => [q, lieux[i]])),
         turn: first, first, des: null, tire: {}, elim: {}, h: null, hist: [], acc: [], tours: 1, done: false, winner: -1,
     };
-    VP.notes = {}; VP.sel = null; VP.result = null;
+    VP.notes = {}; VP.coche = {}; VP.sel = null; VP.result = null;
 }
 const vpPos = (S, p) => S.pos[S.perso[p]];
 const vpPris = (S, p) => new Set(S.pos.filter((k, i) => i !== S.perso[p] && !VP_LIEUX[k]));
@@ -43015,7 +43391,7 @@ function vpAiAccuse(p) {
 // ================= Enregistrement, statistiques =================
 function vpStats() { return Object.assign({ manches: 0, gagnees: 0, record: 0 }, loadJSON('partition_stats', {})); }
 function vpStat(fn) { const s = vpStats(); fn(s); if (!(TEST && !TEST.vpSave)) saveJSON('partition_stats', s); }
-const VP_SAVE = ['S', 'n', 'moi', 'niv', 'carnet', 'rester', 'notes', 'partie', 'result'];
+const VP_SAVE = ['S', 'n', 'moi', 'niv', 'carnet', 'rester', 'notes', 'coche', 'partie', 'result'];
 function vpSave() {
     if (TEST && !TEST.vpSave) return;
     const o = {}; for (const k of VP_SAVE) o[k] = VP[k];
@@ -43143,7 +43519,7 @@ function vpPersonne(h) {
 function vpHypPanel(fini = false) {
     const S = VP.S, h = S.h || S.hist[S.hist.length - 1];
     if (!h) { $('vp-hyp').hidden = true; return; }
-    const D = fini && vpIsHuman(0) ? vpDeduit(h) || (h.m < 0 ? { non: [], txt: vpPersonne(h).txt } : null) : null;
+    const D = fini && VP.carnet === 'tout' && vpIsHuman(0) ? vpDeduit(h) || (h.m < 0 ? { non: [], txt: vpPersonne(h).txt } : null) : null;
     const rep = h.non.map(q => `<span class="rien0">✗ ${vpName(q)} : rien</span>`);
     if (h.m >= 0) rep.push(`<span class="oui">${vpName(h.m)} montre une carte</span>`); else if (fini) rep.push('<span class="rien">Personne ne montre de carte !</span>'); else if (h.q >= 0) rep.push(`<span class="att">${vpName(h.q)}…</span>`);
     $('vp-hyp').innerHTML = `<div class="vpt">${h.p === 0 ? 'Ton hypothèse' : vpName(h.p) + ' propose'} :</div><div class="vpc">${[h.qui, h.quoi, h.ou].map(c => `<div class="${D && D.non.includes(c) ? 'non' : ''}">${vpArt(c)}</div>`).join('')}</div><div class="vpr">${rep.join('')}</div>${D ? `<div class="vpd">${D.txt}</div>` : ''}`;
@@ -43268,7 +43644,7 @@ function vpReprend() {                                                         /
 }
 function vpPrompt() {
     const S = VP.S, k = vpPos(S, 0), h = S.hist[S.hist.length - 1];
-    if (S.phase === 'lance') vpMsg(`<b>À toi</b>, ${VP_CARTES[S.perso[0]].nom} : ${S.tire[0] && VP_LIEUX[k] ? `on t'a amené ${VP_A[k]}, tu peux y rester pour une hypothèse, ou lancer les dés.` : VP_LIEUX[k] && VP_LIEUX[k].passage ? 'lance les dés, ou prends le passage secret.' : 'lance les dés.'}`);
+    if (S.phase === 'lance') vpMsg(`<b>À toi</b>, ${VP_CARTES[S.perso[0]].nom} : ${S.tire[0] && VP_LIEUX[k] ? `on t'a amené ${VP_A[k]} : reste pour une hypothèse, ou lance les dés.` : VP_LIEUX[k] && VP_LIEUX[k].passage ? 'lance les dés, ou prends le passage secret.' : 'lance les dés.'}`);
     else if (S.phase === 'bouge') vpMsg(`Tu as fait <b>${S.des[0] + S.des[1]}</b> : touche une case bleue ou un lieu entouré.`);
     else if (S.phase === 'hypo') vpMsg(`Tu es <b>${VP_A[k]}</b>. Qui a volé la partition, et dans quoi est-elle cachée ?`);
     else if (S.h && h && h.p === 0) vpMsg(h.m >= 0 ? `${vpName(h.m)} t'a montré <b>${vpBas(h.c)}</b>. Finis ton tour, ou accuse si tu es sûr.` : `Personne n'a montré de carte ! ${vpPersonne(h).env.length ? `${vpPersonne(h).env.map(c => `<b>${vpBas(c)}</b>`).join(' et ')} : dans l'enveloppe.` : 'Tout était dans ta main.'}`);
@@ -43347,6 +43723,7 @@ async function vpNewPartie(seed) {
 let vpPick = {};
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-vpk]'); if (!b) return; const c = b.dataset.vpk, t = VP_C[c].t; vpPick[t] = c; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); });
 async function vpDemande(accuse) {
+    VP.aide = false;
     const S = VP.S, gen = VP.gen, R = vpOuEst(), ou = vpPos(S, 0), gr = (G, neuf) => `<div class="vpgrid${neuf ? ' neuf' : ''}">${G.map(c => `<button data-vpk="${c}" class="${S.hands[0].includes(c) ? 'mien ' : ''}${vpPick[VP_C[c].t] === c ? 'sel' : ''}${R[c] === 'enveloppe' ? ' ouic' : R[c] ? ' ex' : ''}" data-ou="${R[c]}" title="${vpNom(c)}">${vpArt(c)}${vpJoue(c)}</button>`).join('')}</div>`;
     vpPick = {};
     for (let err = ''; ;) {
@@ -43368,6 +43745,13 @@ function vpAuto() {
     if (VP.carnet === 'auto') for (const h of S.hist) { h.non.forEach(q => [h.qui, h.quoi, h.ou].forEach(c => { if (N[c][q] !== 'v') N[c][q] = 'x'; })); if (h.p === 0 && h.m > 0) v(h.c, h.m); }
     return N;
 }
+// Les déductions de l'ordinateur ne se voient qu'avec le bouton « Aide à la déduction » (refermé à chaque fois qu'on rouvre le carnet), ou avec le réglage « Le jeu déduit aussi »
+const vpAide = () => VP.carnet === 'tout' || VP.aide;
+// Une hypothèse cochée : on n'en tirera plus rien. Le jeu coche celles où tu as vu la carte montrée (sauf si tu notes tout toi-même) ; tu peux tout changer.
+function vpCochee(i) {
+    const h = VP.S.hist[i], D = VP.carnet === 'tout' && h.p !== 0 && h.m > 0 ? vpDeduit(h) : null;
+    return VP.coche[i] !== undefined ? VP.coche[i] : VP.carnet !== 'moi' && (h.m === 0 || (h.p === 0 && h.m > 0) || !!(D && D.sur));
+}
 function vpNotes() { const N = vpAuto(); for (const c in VP.notes) for (const q in VP.notes[c]) if (!N[c][q]) N[c][q] = VP.notes[c][q]; return N; }
 // les petits numéros : « à l'hypothèse n° 5, il a montré une de ces cartes ». Il faut les montrer TOUS : s'il ne reste qu'un 5 dans sa colonne, il a cette carte.
 // (une hypothèse qui n'apprend rien de plus qu'une autre, pour le même joueur, n'a pas de numéro)
@@ -43375,6 +43759,10 @@ function vpNotes() { const N = vpAuto(); for (const c in VP.notes) for (const q 
 function vpNumeros() {
     const O = {}, N = vpNotes(), K = [], met = (c, q, t) => { (O[c + q] = O[c + q] || []).push(t); };
     if (VP.carnet === 'moi') return O;
+    if (!vpAide()) {                                                                         // sans l'aide : ce que tu as entendu, tel quel, sur les trois cartes
+        VP.S.hist.forEach((h, i) => { if (h.m > 0 && h.p !== 0) vpT(h).forEach(c => met(c, h.m, i + 1)); else if (h.m < 0) vpT(h).forEach(c => met(c, VP.n, i + 1 + '?')); });
+        return O;
+    }
     VP.S.hist.forEach((h, i) => {
         const D = vpDeduit(h), P = vpPersonne(h);
         if (D && D.non.length + D.L.length === 3 && !D.L.some(c => N[c][h.m] === 'v')) K.push({ q: h.m, L: D.L, n: i + 1 });
@@ -43385,7 +43773,7 @@ function vpNumeros() {
 }
 // tes marques à la main qui contredisent ce qui est sûr : [carte, joueur, ta marque]
 function vpFausses() {
-    if (VP.carnet === 'moi') return [];
+    if (!vpAide()) return [];
     const M = vpSait(0, 3), F = [];
     for (const c in VP.notes) for (const q in VP.notes[c]) { const m = VP.notes[c][q], x = M[c][q]; if ((m === 'v' && x === 0) || (m === 'x' && x === 1)) F.push([c, +q, m]); }
     return F;
@@ -43399,9 +43787,9 @@ function vpDitPourquoi(c, q) {
 function vpCarnetHTML() {
     const A = vpAuto(), N = vpNotes(), n = VP.n, sg = { x: '✗', v: '✓', q: '?' }, O = vpNumeros(), R = new Set(), F = vpFausses(), faux = (c, q) => F.some(z => z[0] === c && z[1] === q);
     if (VP.carnet !== 'moi') VP.S.hist.forEach(h => h.non.forEach(q => { if (q) [h.qui, h.quoi, h.ou].forEach(c => R.add(c + q)); }));       // il n'a rien montré : ✗ rouge
-    const row = c => `<tr class="${N[c][n] === 'v' ? 'sol' : N[c].slice(0, n).includes('v') ? 'ex' : ''}"><td>${VP_C[c].t === 'qui' ? `<span style="color:${VP_C[c].col}">●</span> ` : ''}${VP_C[c].t === 'qui' ? VP_C[c].court + ' ' + vpJoue(c) : vpNom(c)}</td>${N[c].map((x, q) => `<td data-vpn="${c}" data-q="${q}" class="${x}${x === 'x' && R.has(c + q) ? ' xr' : ''}${A[c][q] ? ' sur' : ''}${faux(c, q) ? ' faux' : ''}">${sg[x] || ''}${x !== 'x' && x !== 'v' && O[c + q] ? `<small${/!/.test(O[c + q].join()) ? ' class="seul"' : ''}>${O[c + q].join(', ').replace(/!/g, '')}</small>` : ''}</td>`).join('')}</tr>${VP.why && VP.why[0] === c ? `<tr class="vpwr"><td colspan="${n + 2}">${vpDitPourquoi(...VP.why)}</td></tr>` : ''}`;
+    const row = c => `<tr class="${N[c][n] === 'v' ? 'sol' : N[c].slice(0, n).includes('v') ? 'ex' : ''}"><td>${VP_C[c].t === 'qui' ? `<span style="color:${VP_C[c].col}">●</span> ` : ''}${VP_C[c].t === 'qui' ? VP_C[c].court + ' ' + vpJoue(c) : vpNom(c)}</td>${N[c].map((x, q) => `<td data-vpn="${c}" data-q="${q}" class="${x}${x === 'x' && R.has(c + q) ? ' xr' : ''}${A[c][q] ? ' sur' : ''}${faux(c, q) ? ' faux' : ''}">${sg[x] || ''}${x !== 'x' && (x !== 'v' || !vpAide()) && O[c + q] ? `<small${/!/.test(O[c + q].join()) ? ' class="seul"' : ''}>${O[c + q].join(', ').replace(/!/g, '')}</small>` : ''}</td>`).join('')}</tr>${VP.why && VP.why[0] === c ? `<tr class="vpwr"><td colspan="${n + 2}">${vpDitPourquoi(...VP.why)}</td></tr>` : ''}`;
     const bloc = (t, G) => `<tr class="vph"><td colspan="${n + 2}">${t}</td></tr>${G.map(row).join('')}`;
-    return `${F.length ? `<p class="vpfaux">⚠ ${F.length > 1 ? 'Des marques sont impossibles' : 'Une marque est impossible'} : ${F.map(([c, q, m]) => `${VP_C[c].t === 'qui' ? VP_C[c].court : vpBas(c)} ${m} ${q === n ? 'dans l\'enveloppe' : 'chez ' + vpCourt(q)}`.replace(' v ', ' ✓ ').replace(' x ', ' ✗ ')).join(' ; ')}. Touche-la pour la changer.</p>` : ''}<table class="vpcar"><tr><th></th>${[...Array(n).keys()].map(q => `<th>${vpCourt(q)}</th>`).join('')}<th>✉️</th></tr>${bloc('Qui ?', VP_QUI)}${bloc('Dans quoi ?', VP_QUOI)}${bloc('Où ?', VP_OU)}</table><p style="font-size:12.500px"><b>Touche un ✓ ou un ✗ du jeu : il te dit pourquoi.</b> Touche une autre case pour la marquer : ✗ il ne l'a pas, ✓ il l'a, ? peut-être. ✉️ : l'enveloppe.${VP.carnet === 'moi' ? '' : ' <b style="color:#c62828">✗ rouge</b> : il n\'a rien montré quand on a demandé cette carte. <b>Un petit numéro</b> renvoie à la liste : ce joueur y a montré une des cartes qui portent ce numéro. <b style="color:#1f7a3a">En vert</b>, il ne reste qu\'elle : il l\'a, c\'est sûr. Avec un « ? », sous ✉️ : personne n\'a montré de carte, elle est peut-être dans l\'enveloppe.'}</p>`;
+    return `${F.length ? `<p class="vpfaux">⚠ ${F.length > 1 ? 'Des marques sont impossibles' : 'Une marque est impossible'} : ${F.map(([c, q, m]) => `${VP_C[c].t === 'qui' ? VP_C[c].court : vpBas(c)} ${m} ${q === n ? 'dans l\'enveloppe' : 'chez ' + vpCourt(q)}`.replace(' v ', ' ✓ ').replace(' x ', ' ✗ ')).join(' ; ')}. Touche-la pour la changer.</p>` : ''}<table class="vpcar"><tr><th></th>${[...Array(n).keys()].map(q => `<th>${vpCourt(q)}</th>`).join('')}<th>✉️</th></tr>${bloc('Qui ?', VP_QUI)}${bloc('Dans quoi ?', VP_QUOI)}${bloc('Où ?', VP_OU)}</table><p style="font-size:12.500px"><b>Touche un ✓ ou un ✗ du jeu : il te dit pourquoi.</b> Touche une autre case pour la marquer : ✗ il ne l'a pas, ✓ il l'a, ? peut-être. ✉️ : l'enveloppe.${VP.carnet === 'moi' ? '' : ` <b style="color:#c62828">✗ rouge</b> : il n'a rien montré quand on a demandé cette carte. <b>Un petit numéro</b> renvoie à la liste : ce joueur y a montré une des ${vpAide() ? 'cartes qui portent ce numéro. <b style="color:#1f7a3a">En vert</b>, il ne reste qu\'elle : il l\'a, c\'est sûr' : 'trois cartes de cette hypothèse'}. Avec un « ? », sous ✉️ : personne n'a montré de carte.`}</p>`;
 }
 document.addEventListener('click', e => {
     const td = e.target.closest && e.target.closest('[data-vpn]'); if (!td || !VP.S) return;
@@ -43422,18 +43810,23 @@ function vpRefait() {
     document.querySelectorAll('.vpcarn').forEach(x => { x.innerHTML = vpCarnetHTML(); }); document.querySelectorAll('.vplist').forEach(x => { x.innerHTML = vpListeHTML(); });
     const R = vpOuEst(); document.querySelectorAll('[data-vpk]').forEach(b => { const t = R[b.dataset.vpk]; b.dataset.ou = t; b.classList.toggle('ex', !!t && t !== 'enveloppe'); b.classList.toggle('ouic', t === 'enveloppe'); });
 }
-const vpCarnet = () => (VP.why = null, 0) || infoPage('Mon carnet d\'enquête', [{ h: '', html: `<div class="vpcarn vplit">${vpCarnetHTML()}</div>` }, { h: 'Les hypothèses', html: `<div class="vplist">${vpListeHTML()}</div>` },
+const vpCarnet = () => (VP.why = null, VP.aide = false, 0) || infoPage('Mon carnet d\'enquête', [{ h: '', html: `<div class="vpcarn vplit">${vpCarnetHTML()}</div>` }, { h: 'Les hypothèses', html: `<div class="vplist">${vpListeHTML()}</div>` },
     VP.S.acc.some(a => !a.juste) ? { h: 'Les accusations fausses', html: VP.S.acc.filter(a => !a.juste).map(a => `<div>${vpName(a.p)} : ${vpPhrase(a)}</div>`).join('') } : null]);
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-vpnote]'); if (!b) return; b.dataset.vpnote.split(' ').forEach(x => { const [c, q] = x.split('|'); (VP.notes[c] = VP.notes[c] || {})[q] = 'v'; }); vpSave(); vpRefait(); });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-vpnote]'); if (!b) return; b.dataset.vpnote.split(' ').forEach(x => { const [c, q] = x.split('|'); (VP.notes[c] = VP.notes[c] || {})[q] = 'v'; }); VP.coche[b.dataset.i] = true; vpSave(); vpRefait(); });
+document.addEventListener('click', e => {
+    const t = e.target.closest ? e.target : null, b = t && t.closest('[data-vpaide]'), k = t && t.closest('[data-vpcoche]');
+    if (b) { VP.aide = !VP.aide; VP.why = null; vpRefait(); }
+    if (k) { const i = +k.dataset.vpcoche; VP.coche[i] = !vpCochee(i); vpSave(); vpRefait(); }
+});
 function vpListeHTML() {
     const S = VP.S, li = S.hist.map((h, i) => {
-        const D = vpDeduit(h), P = vpPersonne(h), T = [h.qui, h.quoi, h.ou], cl = c => (P ? (P.env.includes(c) ? 'env' : P.doute.includes(c) ? 'peut' : '') : h.p === 0 || h.m === 0 ? (h.c === c ? 'sur1' : '') : !D ? '' : D.non.includes(c) ? 'non' : D.sur === c ? 'sur1' : D.L.length < 3 ? 'peut' : '');
+        const A = vpAide(), ck = vpCochee(i), D = A ? vpDeduit(h) : null, P = A ? vpPersonne(h) : null, T = [h.qui, h.quoi, h.ou], cl = c => (P ? (P.env.includes(c) ? 'env' : P.doute.includes(c) ? 'peut' : '') : h.p === 0 || h.m === 0 ? (h.c === c ? 'sur1' : '') : !D ? '' : D.non.includes(c) ? 'non' : D.sur === c ? 'sur1' : D.L.length < 3 ? 'peut' : '');
         const fin = h.m < 0 ? '<b class="pers">Personne n\'a montré de carte !</b>' : h.p === 0 ? `<b style="color:#1f7a3a">${vpName(h.m)} t'a montré ${vpBas(h.c)}</b>` : h.m === 0 ? `<b style="color:#1f7a3a">Tu as montré ${vpBas(h.c)}</b>` : `<b style="color:#1f7a3a">${vpName(h.m)} a montré une carte</b>`;
-        const N = vpNotes(), aNoter = P ? P.env.filter(c => N[c][VP.n] !== 'v').map(c => c + '|' + VP.n) : D && D.sur && !D.su ? [D.sur + '|' + h.m] : [], note = aNoter.length ? `<button data-vpnote="${aNoter.join(' ')}">Noter</button>` : '';
+        const N = vpNotes(), aNoter = P ? P.env.filter(c => N[c][VP.n] !== 'v').map(c => c + '|' + VP.n) : D && D.sur && !D.su ? [D.sur + '|' + h.m] : [], note = aNoter.length ? `<button data-i="${i}" data-vpnote="${aNoter.join(' ')}">Noter</button>` : '';
         const rien = h.non.length ? `<div class="vprien">${h.non.map(q => `<span>✗ ${vpName(q)}</span>`).join('')} ${h.non.length > 1 ? 'n\'ont' : h.non[0] === 0 && !pname0(0) ? 'n\'as' : 'n\'a'} <b>aucune des trois</b></div>` : '';
-        return `<div class="vphist"><span class="n">n° ${i + 1}</span> <b>${vpName(h.p)}</b> ${h.p === 0 && !pname0(0) ? 'as' : 'a'} proposé :<div class="vpl3">${T.map(c => `<span class="${cl(c)}">${VP_C[c].t === 'qui' ? VP_C[c].court : vpNom(c)}</span>`).join('')}</div>${rien}${fin}${P ? '' : '.'}${D || P ? `<div class="ded">→ ${(D || P).txt}${note}${vpExplique((D || P).why || [])}</div>` : ''}</div>`.replace('<b>Toi</b> as proposé', '<b>Tu</b> as proposé');
+        return `<div class="vphist${ck ? ' vu' : ''}"><button class="vpck" data-vpcoche="${i}" role="checkbox" aria-checked="${ck}" title="Rien de plus à en tirer">${ck ? '✓' : ''}</button><span class="n">n° ${i + 1}</span> <b>${vpName(h.p)}</b> ${h.p === 0 && !pname0(0) ? 'as' : 'a'} proposé :<div class="vpl3">${T.map(c => `<span class="${cl(c)}">${VP_C[c].t === 'qui' ? VP_C[c].court : vpNom(c)}</span>`).join('')}</div>${rien}${fin}${h.m < 0 ? '' : '.'}${D || P ? `<div class="ded">→ ${(D || P).txt}${note}${vpExplique((D || P).why || [])}</div>` : ''}</div>`.replace('<b>Toi</b> as proposé', '<b>Tu</b> as proposé');
     });
-    return (li.reverse().join('') || '<p>Aucune hypothèse pour l\'instant.</p>') + (li.length ? '<p style="font-size:12.500px"><s>Barrée</s> : ce joueur ne peut pas l\'avoir, d\'après ton carnet. En jaune : il a montré l\'une de celles-là. En vert : c\'est celle-ci. En or : elle est dans l\'enveloppe.</p>' : '');
+    return (li.length && VP.carnet !== 'tout' ? `<div class="vpaide"><button data-vpaide="1" class="${VP.aide ? 'on' : ''}">🔍 ${VP.aide ? 'Cacher l\'aide' : 'Aide à la déduction'}</button></div>` : '') + (li.reverse().join('') || '<p>Aucune hypothèse pour l\'instant.</p>') + (li.length ? `<p style="font-size:12.500px">La case à gauche : coche une hypothèse quand il n'y a plus rien à en tirer, elle devient grise.${vpAide() ? ' <s>Barrée</s> : ce joueur ne peut pas l\'avoir, d\'après ton carnet. En jaune : il a montré l\'une de celles-là. En vert : c\'est celle-ci. En or : elle est dans l\'enveloppe.' : ''}</p>` : '');
 }
 // l'indice : ce qu'on peut déduire de tout ce que tu as vu et entendu
 function vpHint() {
@@ -43510,18 +43903,18 @@ function vpRulesHTML() {
         <li>Les autres répondent dans l'ordre. Celui qui n'a aucune des trois cartes dit non. Le premier qui en a une <b>te la montre en secret</b>, une seule, et on s'arrête là.</li></ul>
     <h4>L'accusation</h4><ul><li>Quand tu es sûr, à ton tour, accuse : les trois cartes de ton choix, où que tu sois.</li><li class="rappel"><b>Une seule fois !</b> Si c'est faux, tu ne joues plus, mais tu réponds encore aux autres. S'il ne reste qu'un joueur, il gagne.</li></ul>
     <h4>Sur cet écran</h4><ul><li>Après les dés, touche une case bleue ou un lieu entouré, puis « J'y vais ».</li><li><b>📓 Le carnet</b> : ${VP.carnet === 'auto' ? 'le jeu y note tes cartes, celles qu\'on t\'a montrées et ceux qui ont dit non. Les déductions sont pour toi' : VP.carnet === 'tout' ? 'option choisie : le jeu y note aussi toutes les déductions sûres' : 'option choisie : tu notes tout toi-même, sauf tes propres cartes'}. Touche une case pour la marquer. Il est aussi sous tes yeux quand tu fais une hypothèse, tu peux le relire à la fin de l'enquête, et chaque carte y porte une étiquette quand on sait où elle est : « à toi », « chez O2 », « enveloppe ».</li>
-        <li><b>Les hypothèses</b>, sous le tableau du carnet : tout ce qui a été dit, numéroté. Quand un joueur montre une carte à un autre, celles qu'il ne peut pas avoir sont barrées d'après ton carnet : il a montré l'une des autres. Les ordinateurs attendent pendant que tu lis.</li><li><b>💡</b> : une déduction que tu peux faire avec ce que tu sais.</li></ul>
+        <li><b>Les hypothèses</b>, sous le tableau du carnet : tout ce qui a été dit, numéroté : qui n'a rien, qui a montré une carte. Les ordinateurs attendent pendant que tu lis.</li><li><b>La case à cocher</b> : coche une hypothèse quand il n'y a plus rien à en tirer, son fond devient gris.${VP.carnet === 'moi' ? '' : ' Le jeu coche déjà celles où tu sais quelle carte a été montrée ; touche la case pour changer.'}</li>${VP.carnet === 'tout' ? '' : '<li><b>🔍 Aide à la déduction</b> : ce bouton, au-dessus de la liste, te dit ce que l\'ordinateur en conclut : les cartes impossibles sont barrées, et « Noter » met la carte trouvée dans ton carnet et coche l\'hypothèse. Sans ce bouton, le jeu ne déduit rien à ta place.</li>'}<li><b>💡</b> : une déduction que tu peux faire avec ce que tu sais.</li></ul>
     <h4>Lire le carnet</h4><ul><li>✓ : il l'a. ✗ : il ne l'a pas. ? : ta marque « peut-être ». La colonne ✉️ est l'enveloppe. À côté de chaque choriste, le nom du joueur qui le joue, s'il y en a un : pratique pour savoir qui tu déplaces en le nommant.</li>
         ${VP.carnet === 'moi' ? '<li>Option choisie : tu notes tout toi-même. Avec les autres réglages du carnet, le jeu met aussi des ✗ rouges et des petits chiffres, expliqués ici.</li>' : `<li><b style="color:#c62828">✗ rouge</b> : ce joueur n'a rien montré quand on a demandé cette carte. ✗ gris : tu sais que la carte est ailleurs.</li>
         <li><b>Les petits chiffres</b> sont des numéros d'hypothèses : la liste est sous le tableau. Un 7 chez Ordi 2 veut dire : à l'hypothèse n° 7, Ordi 2 a montré une carte, et c'est <b>peut-être</b> celle-là.</li></ul>
     <p>Exemple : à l'hypothèse n° 7, Ordi 1 propose Colette, l'accordéon et la buvette, et Ordi 2 lui montre une carte. Tu ne sais pas laquelle : un petit 7 se met aux trois. <b>Ordi 2 a au moins une des cartes marquées 7.</b></p>
     <table class="vpcar" style="width:auto;margin:6px auto"><tr><th></th><th>D'abord</th><th>Plus tard</th></tr>${[['Colette', '✗', 'x xr'], ['L\'accordéon', '✗', 'x'], ['La buvette', '✓', 'v']].map(([n, m, c]) => `<tr><td>${n}</td><td style="width:70px"><small>7</small></td><td style="width:70px" class="${c}"><b>${m}</b></td></tr>`).join('')}</table>
-    <p>Plus tard, Ordi 2 ne montre rien quand on demande Colette, et tu vois l'accordéon chez Ordi 3. Il ne reste que la buvette, et le 7 y passe en vert : <b>c'est Ordi 2 qui l'a</b>. La liste te le dit aussi, avec le bouton « Noter ».</p>
+    <p>Plus tard, Ordi 2 ne montre rien quand on demande Colette, et tu vois l'accordéon chez Ordi 3. Il ne reste que la buvette avec un 7 : <b>c'est Ordi 2 qui l'a</b>.${VP.carnet === 'tout' ? '' : ' À toi de le trouver et de le marquer ; l\'aide à la déduction le montre en vert, avec le bouton « Noter ».'}</p>
     <ul><li>Deux chiffres (3, 7) : la carte est possible pour ces deux hypothèses.</li>
         <li>Un chiffre avec un « ? » sous ✉️ (9?) : à l'hypothèse n° 9, personne n'a montré de carte. Celle-ci est chez celui qui a proposé, ou dans l'enveloppe. Même s'il n'en reste qu'un, on ne peut rien en conclure.</li>
-        <li><b>Pourquoi ?</b> Touche un ✓ ou un ✗ mis par le jeu : il explique d'où ça vient. Dans la liste, touche « Pourquoi ? » sous une conclusion.</li>
-        <li>⚠ : une de tes marques contredit ce qui est sûr. Touche-la pour la changer.</li>
-        <li>Pas de chiffre, alors qu'il a montré une carte : tu lui connais déjà une des trois, c'est peut-être elle qu'il a montrée. Ou bien un autre chiffre t'en dit déjà plus.</li>`}</ul>
+        <li><b>Pourquoi ?</b> Touche un ✓ ou un ✗ mis par le jeu : il explique d'où ça vient. Avec l'aide, touche « Pourquoi ? » sous une conclusion.</li>
+        <li>Le même chiffre à côté d'un ✓ : tu lui connais déjà cette carte, c'est peut-être elle qu'il a montrée. Les autres 7 ne prouvent alors plus rien.</li>
+        <li>Avec l'aide, ⚠ : une de tes marques contredit ce qui est sûr. Touche-la pour la changer. Et les chiffres qui n'apprennent plus rien disparaissent.</li>`}</ul>
     <h4>Les ordinateurs</h4><p>Ils ne trichent pas : ils ne connaissent que leurs cartes, celles qu'on leur montre et ce que tout le monde entend. Facile : ils ne retiennent que les cartes vues. Normal : aussi ceux qui disent non. Difficile : ils déduisent aussi quelle carte a été montrée aux autres.</p>
     <h4>Conseils</h4><ul><li>Personne ne répond à ton hypothèse ? Les cartes que tu n'as pas toi-même sont dans l'enveloppe !</li><li>Nomme une de tes propres cartes (entourées de bleu dans la fenêtre d'hypothèse) : personne d'autre ne peut la montrer, et la réponse porte sur les deux autres.</li>
         <li>Quelqu'un montre une carte à un autre : c'est l'une des trois. Si tu sais que celui qui demande a déjà l'une d'elles, c'est l'une des deux autres. Si tu en élimines deux, c'est forcément la troisième.</li></ul>`;
