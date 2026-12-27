@@ -2211,13 +2211,15 @@
     #chinois { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 46px; --ch: 67px; --tw: 50px; --th: 73px; --mw: 24px; --mh: 32px; }
     #chinois[hidden] { display: none; }
     #cz-stats .chip { white-space: nowrap; }
-    #cz-info { display: flex; align-items: center; justify-content: center; gap: 8px; height: 34px; flex-shrink: 0; font-size: 13px; white-space: nowrap; background: rgba(0,0,0,0.2); padding: 0 8px; }
+    #cz-info { display: flex; align-items: center; justify-content: center; gap: 5px; height: 40px; flex-shrink: 0; background: rgba(0,0,0,0.2); padding: 0 8px; cursor: pointer; }
+    .czt0 { font-size: 12px; opacity: 0.85; } .czt1 { flex: 1 1 0; max-width: 130px; min-width: 0; text-align: center; background: rgba(255,255,255,0.1); border-radius: 7px; line-height: 15px; padding: 1px 2px 2px; } .czt1 small { display: block; font-size: 11px; line-height: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .czt1 b { display: block; font-size: 15px; line-height: 17px; } .czt1.un { background: #ffd54f; color: #222; }
     #cz-tab { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 6px; }
     /* ranger : les autres en haut, tes trois mains au milieu */
     .czgens { display: flex; gap: 6px; justify-content: center; } .czg { flex: 1 1 0; max-width: 170px; min-width: 0; background: rgba(0,0,0,0.25); border-radius: 9px; padding: 3px 4px; text-align: center; font-size: 12px; line-height: 17px; } .czg b { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .czrg { display: grid; grid-template-columns: 74px auto; justify-content: center; align-items: center; gap: 8px; border-radius: 10px; padding: 3px 4px; } .czrg.ok { background: rgba(255,255,255,0.07); } .czrg.non { background: rgba(255,112,67,0.28); }
     .czrg .t { font-size: 13px; line-height: 1.2; text-align: right; } .czrg .t b { font-size: 14px; } .czrg .t small { display: block; font-size: 11px; line-height: 1.15; color: #ffe082; min-height: 2.3em; }
     .czcs { display: flex; gap: 4px; width: calc(var(--cw) * 5 + 16px); height: var(--ch); } .czcs .vide { width: var(--cw); height: var(--ch); border: 2px dashed rgba(255,255,255,0.28); border-radius: 7px; box-sizing: border-box; } .czcs .card { cursor: pointer; flex-shrink: 0; }
+    .czech { flex: 1; min-width: 0; margin-left: 2px; border: 0; border-radius: 9px; background: rgba(255,255,255,0.18); color: #fff; font-size: 12px; font-weight: 700; line-height: 1.2; padding: 0 2px; cursor: pointer; display: grid; grid-template-columns: auto auto; justify-content: center; align-content: center; align-items: center; column-gap: 4px; text-align: left; } .czech span { font-size: 20px; } .czech.oui { background: #ffd54f; color: #222; }
     #cz-tas { position: relative; height: calc(var(--th) + 18px); margin: 0 6px; flex-shrink: 0; } #cz-tas .card { position: absolute; top: 15px; width: var(--tw); height: var(--th); --w: var(--tw); cursor: pointer; transition: transform 0.1s; } #cz-tas .card.sel, .czcs .card.sel { outline: 3px solid #ffd54f; outline-offset: -1px; } #cz-tas .card.sel { transform: translateY(-12px); }
     #cz-bas { flex-shrink: 0; display: flex; flex-direction: column; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
     #cz-msg { text-align: center; font-size: 14px; line-height: 1.28; padding: 2px 10px; height: 4em; display: flex; flex-direction: column; justify-content: center; overflow: hidden; } #cz-msg.err { color: #ffe082; } #cz-msg.petit { font-size: 12.5px; height: calc(14px * 4); line-height: 1.2; }
@@ -2234,12 +2236,12 @@
     .czcpt { font-size: 13px; } .czcpt .r { color: #c62828; } .czcpt .g { color: #2e7d32; } table.sheet.czt td, table.sheet.czt th { text-align: center !important; } table.sheet.czt td:first-child { text-align: left !important; }
     .czex { display: inline-flex; gap: 1px; --mw: 22px; --mh: 30px; } .czex .czk { border-color: #999; }
     @media (min-width: 390px) and (min-height: 760px) { #chinois { --cw: 54px; --ch: 78px; --tw: 56px; --th: 81px; --mw: 27px; --mh: 36px; } }
-    @media (max-width: 345px), (max-height: 600px) { #chinois { --cw: 36px; --ch: 52px; --tw: 42px; --th: 61px; --mw: 21px; --mh: 27px; } #cz-tab { gap: 4px; padding: 3px 4px; } .czrg { padding: 1px 3px; grid-template-columns: 78px auto; } #cz-msg { font-size: 13px; height: 3.9em; } #cz-msg.petit { font-size: 12px; height: calc(13px * 3.9); } #cz-acts { height: 40px; } #cz-acts .act { padding: 7px 9px; font-size: 13px; } .czg { font-size: 11px; line-height: 15px; padding: 1px 3px; } .czb .h { height: 18px; line-height: 18px; font-size: 12px; } .czb { padding: 2px 5px 3px; } #cz-tab.abat { gap: 5px 8px; } #cz-info { height: 30px; font-size: 12px; } }
+    @media (max-width: 345px), (max-height: 600px) { #chinois { --cw: 36px; --ch: 52px; --tw: 42px; --th: 61px; --mw: 21px; --mh: 27px; } #cz-tab { gap: 4px; padding: 3px 4px; } .czrg { padding: 1px 3px; grid-template-columns: 78px auto; } #cz-msg { font-size: 13px; height: 3.9em; } #cz-msg.petit { font-size: 12px; height: calc(13px * 3.9); } #cz-acts { height: 40px; } #cz-acts .act { padding: 7px 9px; font-size: 13px; } .czg { font-size: 11px; line-height: 15px; padding: 1px 3px; } .czb .h { height: 18px; line-height: 18px; font-size: 12px; } .czb { padding: 2px 5px 3px; } #cz-tab.abat { gap: 5px 8px; } #cz-info { height: 36px; } }
     @media (min-width: 700px) and (min-height: 700px) { #chinois { --cw: 70px; --ch: 101px; --tw: 72px; --th: 104px; --mw: 34px; --mh: 45px; } .czrg { grid-template-columns: 130px auto; } .czrg .t small { font-size: 13px; } }
     /* téléphone couché : la table à gauche, tes cartes et les boutons à droite */
     @media (min-width: 560px) and (max-height: 500px) {
         #chinois { display: grid; grid-template-columns: 1fr 48%; grid-template-rows: auto auto minmax(0, 1fr); --cw: 36px; --ch: 52px; --tw: 44px; --th: 64px; --mw: 17px; --mh: 24px; } #chinois[hidden] { display: none; }
-        #chinois header, #cz-info { grid-column: 1 / 3; } #cz-info { height: 28px; } #cz-bas { align-self: center; } #cz-tab { gap: 3px; padding: 2px 4px; } .czrg { grid-template-columns: 84px auto; } .czb .h { height: 16px; line-height: 16px; font-size: 11.5px; } .czb { padding: 1px 4px 2px; width: calc(var(--mw) * 5 + 32px); } #cz-tab.abat { gap: 4px 5px; } .czl .x { font-size: 12px; min-width: 20px; }
+        #chinois header, #cz-info { grid-column: 1 / 3; } #cz-info { height: 36px; } #cz-bas { align-self: center; } #cz-tab { gap: 3px; padding: 2px 4px; } .czrg { grid-template-columns: 84px auto; } .czb .h { height: 16px; line-height: 16px; font-size: 11.5px; } .czb { padding: 1px 4px 2px; width: calc(var(--mw) * 5 + 32px); } #cz-tab.abat { gap: 4px 5px; } .czl .x { font-size: 12px; min-width: 20px; }
         #chinois.vue { grid-template-columns: 62% 1fr; --mw: 19px; --mh: 27px; } #cz-tab.abat.n4 { grid-template-areas: "p1 p2 p3" "p0 p0 p0"; }
     }
     @media (min-width: 560px) and (max-width: 640px) and (max-height: 500px) { #chinois.vue { --mw: 16px; --mh: 23px; } .vue #cz-acts { gap: 4px; padding: 2px; } .vue #cz-acts .act { font-size: 12px; padding: 7px 6px; } .vue #cz-msg { font-size: 12.5px; } .czb { width: calc(var(--mw) * 5 + 30px); padding: 1px 3px 2px; } }
@@ -4973,7 +4975,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.62';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.64';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -29399,16 +29401,18 @@ function czRender(neuf = -1) {
     if (!CZ.active || !S) return;
     const range = S.ph === 'range', T = $('cz-tab');
     $('cz-stats').innerHTML = `<span class="chip">donne ${CZ.donne}/${CZ.O.donnes}</span>`; $('chinois').classList.toggle('vue', !range);
-    $('cz-info').innerHTML = `<span>${range ? 'Derrière ≥ milieu ≥ devant' : S.vu < 3 ? `On compare : <b>${['devant', 'milieu', 'derrière'][S.vu]}</b>` : 'Les points de la donne'}</span>${infoBtn('cz-i')}`;
+    const tete = Math.max(...CZ.J), jeu = CZ.J.some(x => x);                              // les totaux de la partie, toujours visibles ; en jaune, celui qui mène
+    $('cz-info').innerHTML = `<div class="czt0">Total</div>${CZ.J.map((x, p) => `<div class="czt1${jeu && x === tete ? ' un' : ''}"><small>${czName(p)}</small><b>${czSg(x) || 0}</b></div>`).join('')}${infoBtn('cz-i')}`;
     T.className = range ? 'range' : `abat n${S.n}`; T.innerHTML = '';
     if (range) {
-        T.innerHTML = `<div class="czgens">${Array.from({ length: S.n - 1 }, (_, i) => `<div class="czg"><b>${czName(i + 1)}</b>${czSg(CZ.J[i + 1]) || 0} · ${S.rg[i + 1] ? 'prêt' : 'range…'}</div>`).join('')}</div>`;
+        T.innerHTML = `<div class="czgens">${Array.from({ length: S.n - 1 }, (_, i) => `<div class="czg"><b>${czName(i + 1)}</b>${S.rg[i + 1] ? '✓ prêt' : 'range…'}</div>`).join('')}</div>`;
         const f = CZ_RG.some(k => CZ.R[k].length) ? czAlerte() : '';
         for (const k of CZ_RG) {
             const L = CZ.R[k], plein = L.length === CZ_NB[k], d = document.createElement('div');
             d.className = 'czrg' + (plein ? (f === k ? ' non' : ' ok') : ''); d.dataset.rg = k;
             d.innerHTML = `<div class="t"><b>${ucf(CZ_NOM[k])}</b><small>${plein ? czNomMain(czEval(L)) : `${L.length}/${CZ_NB[k]}`}</small></div><div class="czcs"></div>`;
             const C = d.lastChild; (plein ? czOrd(L) : czTri(L)).forEach(c => C.appendChild(czCardEl(c))); for (let i = L.length; i < CZ_NB[k]; i++) C.insertAdjacentHTML('beforeend', '<div class="vide"></div>');
+            if (k === 'd' && czPeut() && (CZ.R.m.length || CZ.R.a.length)) C.insertAdjacentHTML('beforeend', `<button class="czech${f === 'm' ? ' oui' : ''}" data-czech="1" title="Échanger le milieu et derrière"><span>⇅</span>Milieu<br>Derrière</button>`);
             T.appendChild(d);
         }
     } else for (let p = 0; p < S.n; p++) {
@@ -29451,7 +29455,7 @@ function czAlerte() {
 }
 function czInvite() {
     const S = CZ.S, tas = czTas(), a = czAlerte(), n = CZ.sel.length;
-    if (a) { const plus = a === 'm' ? 'a' : CZ.R.m.length === 5 ? 'm' : 'a'; czMsg(`❌ ${a === 'm' ? 'Le milieu est plus fort' : 'La main de devant est plus forte'} que ${plus === 'a' ? 'celle de derrière' : 'le milieu'} : change des cartes.`, true); return; }
+    if (a) { const plus = a === 'm' ? 'a' : CZ.R.m.length === 5 ? 'm' : 'a'; czMsg(`❌ ${a === 'm' ? 'Le milieu est plus fort' : 'La main de devant est plus forte'} que ${a === 'm' ? 'la main de derrière' : plus === 'a' ? 'celle de derrière' : 'le milieu'} : ${a === 'm' ? 'échange-les avec ⇅, ou ' : ''}change des cartes.`, true); return; }
     if (n) { const nom = n === 5 ? czNomMain(czEval(CZ.sel)) : n === 3 && czCat(czEval(CZ.sel)) ? czNomMain(czEval(CZ.sel)) : ''; czMsg(`${n} carte${n > 1 ? 's' : ''} choisie${n > 1 ? 's' : ''}${nom ? ` : <b>${nom}</b>` : ''}. Où ${n > 1 ? 'les' : 'la'} mettre ?`); return; }
     if (!tas.length) { czMsg('<b>Tout est rangé.</b> Touche une carte pour la reprendre, ou « C\'est prêt ! ».'); return; }
     const x = CZ.O.spec && czSpeciale(S.hands[0]);
@@ -29549,7 +29553,7 @@ function czDonne() {
     if (!czHumain(0)) { czSuite(); return; }
     czInvite();
     const g = CZ.gen; let p = 1;                                                           // les ordinateurs rangent pendant que tu réfléchis
-    const un = () => { if (HALTED || g !== CZ.gen || p >= CZ.n || CZ.S.ph !== 'range') return; if (!CZ.S.rg[p]) { const a = czAi(p); czPrepare(CZ.S, p, a.R, a.spec); czSave(); document.querySelectorAll('.czg').forEach((e, i) => { if (CZ.S.rg[i + 1]) e.innerHTML = `<b>${czName(i + 1)}</b>${czSg(CZ.J[i + 1]) || 0} · prêt`; }); } p++; setTimeout(un, ms(900)); };
+    const un = () => { if (HALTED || g !== CZ.gen || p >= CZ.n || CZ.S.ph !== 'range') return; if (!CZ.S.rg[p]) { const a = czAi(p); czPrepare(CZ.S, p, a.R, a.spec); czSave(); document.querySelectorAll('.czg').forEach((e, i) => { if (CZ.S.rg[i + 1]) e.innerHTML = `<b>${czName(i + 1)}</b>✓ prêt`; }); } p++; setTimeout(un, ms(900)); };
     setTimeout(un, ms(1500));
 }
 function czPartie() { Object.assign(CZ, { J: Array(CZ.n).fill(0), donne: 0, history: [], over: false }); czDonne(); }
@@ -29594,11 +29598,14 @@ function czRulesHTML() {
     <h4>Les points</h4><ul><li>Chaque joueur compare ses mains à celles de <b>chaque</b> adversaire : devant contre devant, milieu contre milieu, derrière contre derrière. La meilleure prend <b>1 point</b> à l'autre. Égalité : rien.</li>${O.points === 'simple' ? '<li>Option choisie : pas de bonus en plus.</li>' : `<li>${czBonusTxt()}</li>`}${O.primes ? '<li>Une belle main gagnée rapporte sa <b>prime</b>, à la place du point :</li>' : '<li>Option choisie : pas de primes.</li>'}</ul>${O.primes ? czPrimesHTML() : ''}
     ${O.spec ? `<h4>★ Les mains spéciales</h4><p>Tes 13 cartes forment une de ces figures ? Tu peux l'annoncer au lieu de ranger. Elle gagne d'office contre une main normale :</p>${czSpecHTML()}<p>Deux mains spéciales face à face : la plus forte gagne ses points (dans l'ordre de la liste). Tu peux aussi ne rien dire et ranger normalement.</p>` : ''}
     <h4>La partie</h4><ul><li>${O.donnes} donnes. Le plus de points gagne. Ce que l'un gagne, les autres le perdent.</li></ul>
-    <h4>Sur cet écran</h4><ul><li>Touche des cartes, puis « Devant », « Milieu » ou « Derrière ». Une carte rangée revient quand tu la touches.</li><li>Le nom de chaque main s'affiche ; une main trop forte pour sa place passe en orange.</li><li>À la fin, les chiffres à côté de tes mains : ce que tu gagnes ou perds contre tous. À côté de celles des autres : ce qu'ils te prennent ou te donnent.</li><li>💡 range à ta place, et tu peux corriger. Les ordinateurs ne voient que leurs cartes.</li></ul>
+    <h4>Sur cet écran</h4><ul><li>Touche des cartes, puis « Devant », « Milieu » ou « Derrière ». Une carte rangée revient quand tu la touches.</li><li><b>⇅</b>, à droite de la main de devant, échange le milieu et derrière.</li><li>Le nom de chaque main s'affiche ; une main trop forte pour sa place passe en orange.</li><li>En haut, le <b>total de chacun</b> depuis le début de la partie ; en jaune, celui qui mène.</li><li>À la fin, les chiffres à côté de tes mains : ce que tu gagnes ou perds contre tous. À côté de celles des autres : ce qu'ils te prennent ou te donnent. Le nombre à côté de chaque nom : ses points de la donne, contre tout le monde.</li><li>💡 range à ta place, et tu peux corriger. Les ordinateurs ne voient que leurs cartes.</li></ul>
     <h4>Conseils</h4><ul><li>Ne mets pas tout derrière : une couleur derrière et une paire devant valent souvent mieux qu'un full et rien devant.</li><li>Une paire de Dames ou mieux gagne souvent devant.</li><li>Un carré ? Regarde s'il ne vaut pas mieux le couper en deux paires.</li></ul>`;
 }
 $('cz-tas').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) czTouche(+c.dataset.id); });
-$('cz-tab').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) czTouche(+c.dataset.id); });
+$('cz-tab').addEventListener('click', e => {
+    if (e.target.closest('[data-czech]')) { if (czPeut()) { [CZ.R.m, CZ.R.a] = [CZ.R.a, CZ.R.m]; czSave(); czRender(); czInvite(); } return; }      // le milieu et derrière changent de place
+    const c = e.target.closest('.card'); if (c) czTouche(+c.dataset.id);
+});
 $('cz-acts').addEventListener('click', e => {
     const b = e.target.closest('[data-cz]'), S = CZ.S; if (!b) return; const d = b.dataset.cz;
     if (d === 'voir') { if (S.ph === 'abat') { while (S.vu < 3) czVoir(); } }
